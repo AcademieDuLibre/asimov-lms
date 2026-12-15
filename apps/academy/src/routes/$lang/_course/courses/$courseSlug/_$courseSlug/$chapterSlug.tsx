@@ -31,6 +31,8 @@ import { DiplomaPanel } from '#src/features/diploma/diploma-page.tsx';
 import { FinalStepCard } from '#src/features/final-steps/final-step-card.tsx';
 import { finalStepOf } from '#src/features/final-steps/final-steps.ts';
 import { FeatureToolSlot } from '#src/features/hooks.tsx';
+// The sources feature's numbers in the text
+import { useSourceMarks } from '#src/features/sources/source-marks.tsx';
 import { useDisclosure } from '#src/hooks/use-disclosure.ts';
 import { useGreater } from '#src/hooks/use-greater.js';
 import { useAuthModal } from '#src/providers/auth.tsx';
@@ -350,6 +352,7 @@ const BottomButton = ({ chapter }: { chapter: CourseChapterResponse }) => {
 
 const MarkdownContent = memo(
   ({ chapter }: { chapter: CourseChapterResponse }) => {
+    const sourceMarks = useSourceMarks(chapter); // None when off
     return (
       <Suspense fallback={<Loader size={'s'} />}>
         <CoursesMarkdownBody
@@ -358,6 +361,7 @@ const MarkdownContent = memo(
           supportInlineLatex={COURSES_WITH_INLINE_LATEX_SUPPORT.includes(
             chapter.course.id,
           )}
+          extension={sourceMarks} // The sources feature's numbers
         />
       </Suspense>
     );

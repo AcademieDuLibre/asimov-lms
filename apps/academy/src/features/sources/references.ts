@@ -55,6 +55,18 @@ export const citationParts = (c: Citation): CitationPart[] => {
   return parts;
 };
 
+/**
+ * A link short enough for one line: its host and its last step
+ * (`host/…/page.html`); a link with a single step is shown whole.
+ */
+export const shortUrl = (url: string): string => {
+  const bare = url.trim().replace(/^https?:\/\/(www\.)?/i, '');
+  const [path] = bare.split(/[?#]/);
+  const steps = path.replace(/\/+$/, '').split('/');
+  if (steps.length <= 2) return bare.replace(/\/+$/, '');
+  return `${steps[0]}/…/${steps.at(-1)}${bare.slice(path.length)}`;
+};
+
 export interface NumberedCitation {
   /** Its number in the whole list, from 1. */
   n: number;

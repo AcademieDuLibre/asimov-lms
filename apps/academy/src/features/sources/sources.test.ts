@@ -33,6 +33,8 @@ import {
   citedLinks,
   factsByChapter,
   hasSourceFacts,
+  headingKey,
+  kindLabel,
   lastChecked,
   publicationDate,
   sourcesFeature,
@@ -310,9 +312,10 @@ describe('sources: the verified facts', () => {
     assert.ok(
       !everything.includes('CLAIM') &&
         !everything.includes('NOTE') &&
-        !everything.includes('disputed') &&
-        !everything.includes('primary'),
+        !everything.includes('disputed'),
     );
+    // a work keeps its kind (primary or secondary): the reference says it
+    assert.ok(everything.includes('"type":"primary"'));
     const en = sourcesText(translateIn('de'));
     assert.strictEqual(en.title, 'Sources and references');
     assert.strictEqual(referencesLine(1, null, en, 'de'), en.ref);
@@ -638,5 +641,15 @@ describe('sources: the tab route and the page', () => {
     assert.equal(at(false, false, 3), 'loading');
     assert.equal(at(true, false, 0), 'course-home');
     assert.equal(at(true, false, 3), 'list');
+  });
+
+  it("a work's kind, and one key per chapter heading", () => {
+    const text = { primary: 'primary source', secondary: 'secondary source' };
+    assert.equal(kindLabel({ type: 'primary' }, text), 'primary source');
+    assert.equal(kindLabel({ type: 'secondary' }, text), 'secondary source');
+    assert.equal(kindLabel({ type: null }, text), null);
+    assert.equal(kindLabel({}, text), null);
+    assert.equal(headingKey({ number: '2.1', title: 'Keys' }), '2.1|Keys');
+    assert.equal(headingKey({ number: null, title: 'Keys' }), '|Keys');
   });
 });

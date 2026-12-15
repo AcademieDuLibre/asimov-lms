@@ -58,6 +58,7 @@ export interface CourseLocalized {
   courseId: string;
   goal: string;
   language: string;
+  lastSync: Date;
   name: string;
   objectives: string[];
   rawDescription: string;

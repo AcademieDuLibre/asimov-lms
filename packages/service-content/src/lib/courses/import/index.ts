@@ -750,7 +750,7 @@ export const createUpdateCourses = ({
 
             await transaction`
               INSERT INTO content.courses_localized (
-                course_id, language, name, goal, objectives, raw_description
+                course_id, language, name, goal, objectives, raw_description, last_sync
               )
               VALUES (
                 ${courseId},
@@ -758,13 +758,15 @@ export const createUpdateCourses = ({
                 ${data.name},
                 ${data.goal?.trim()},
                 ${data.objectives || []},
-                ${header.excerpt}
+                ${header.excerpt},
+                NOW()
               )
               ON CONFLICT (course_id, language) DO UPDATE SET
                 name = EXCLUDED.name,
                 goal = EXCLUDED.goal,
                 objectives = EXCLUDED.objectives,
-                raw_description = EXCLUDED.raw_description
+                raw_description = EXCLUDED.raw_description,
+                last_sync = NOW()
               `;
 
             const parts = extractParts(header.content);
@@ -1032,6 +1034,12 @@ export const createDeleteCourses = ({
 
       await postgres.exec(
         sql`DELETE FROM content.course_parts WHERE last_sync < ${sync_date}`,
+      );
+
+      // The translations whose language file left the repository (their
+      // parts and chapters go with them, by cascade).
+      await postgres.exec(
+        sql`DELETE FROM content.courses_localized WHERE last_sync < ${sync_date}`,
       );
 
       await postgres.exec(

@@ -1055,6 +1055,7 @@ export const contentCoursesLocalized = content.table(
       }),
     goal: t.text().notNull(),
     language: t.varchar({ length: 10 }).notNull(),
+    lastSync: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
 
     // Per translation
     name: t.text().notNull(),

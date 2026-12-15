@@ -35,6 +35,8 @@ export const base64ToBlob = (
 
 export const PEERTUBE_HOST = 'peertube.planb.academy';
 const PEERTUBE_LEGACY_HOSTS = ['peertube.planb.network'];
+// Longest first: `/videos/` is also the start of `/videos/watch/`.
+const PEERTUBE_WATCH_PREFIXES = ['/videos/watch/', '/videos/', '/w/'];
 
 export const normalizePeertubeHost = (src: string) =>
   PEERTUBE_LEGACY_HOSTS.reduce(
@@ -71,10 +73,17 @@ export const fixEmbedUrl = (src: string) => {
       return src.replace('youtube.com/', 'youtube.com/embed/');
     }
     case src.includes(PEERTUBE_HOST): {
-      return src.replace(
-        `${PEERTUBE_HOST}/videos/`,
-        `${PEERTUBE_HOST}/videos/embed/`,
+      // A PeerTube video has three page URLs (`/w/<id>`, `/videos/watch/<id>`
+      // and the bare `/videos/<id>`); all embed at `/videos/embed/<id>`.
+      const prefix = PEERTUBE_WATCH_PREFIXES.find((candidate) =>
+        src.includes(`${PEERTUBE_HOST}${candidate}`),
       );
+      return prefix
+        ? src.replace(
+            `${PEERTUBE_HOST}${prefix}`,
+            `${PEERTUBE_HOST}/videos/embed/`,
+          )
+        : src;
     }
     case src.includes('makertube.net'): {
       return src.replace('makertube.net/w/', 'makertube.net/videos/embed/');

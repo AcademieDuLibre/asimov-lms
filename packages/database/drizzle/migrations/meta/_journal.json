@@ -1149,6 +1149,13 @@
       "when": 1769786025879,
       "tag": "0163_glossy_the_call",
       "breakpoints": true
+    },
+    {
+      "idx": 164,
+      "version": "7",
+      "when": 1796893577183,
+      "tag": "0164_courses_localized_last_sync",
+      "breakpoints": true
     }
   ]
 }

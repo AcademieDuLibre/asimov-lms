@@ -53,6 +53,7 @@ import { Route as LangMiscPlanBLabsIndexRouteImport } from './routes/$lang/_misc
 import { Route as LangMiscLegalIndexRouteImport } from './routes/$lang/_misc/legal/index';
 import { Route as LangCourseProgramsIndexRouteImport } from './routes/$lang/_course/programs/index';
 import { Route as LangCourseMyCoursesIndexRouteImport } from './routes/$lang/_course/my-courses/index';
+import { Route as LangCourseMyLibraryIndexRouteImport } from './routes/$lang/_course/my-library/index';
 import { Route as LangCourseLiveClassesIndexRouteImport } from './routes/$lang/_course/live-classes/index';
 import { Route as LangCourseLearnAnytimeIndexRouteImport } from './routes/$lang/_course/learn-anytime/index';
 import { Route as LangCourseCoursesIndexRouteImport } from './routes/$lang/_course/courses/index';
@@ -355,6 +356,12 @@ const LangCourseMyCoursesIndexRoute =
   LangCourseMyCoursesIndexRouteImport.update({
     id: '/$lang/_course/my-courses/',
     path: '/$lang/my-courses/',
+    getParentRoute: () => rootRouteImport,
+  } as any);
+const LangCourseMyLibraryIndexRoute =
+  LangCourseMyLibraryIndexRouteImport.update({
+    id: '/$lang/_course/my-library/',
+    path: '/$lang/my-library/',
     getParentRoute: () => rootRouteImport,
   } as any);
 const LangCourseLiveClassesIndexRoute =
@@ -817,6 +824,7 @@ export interface FileRoutesByFullPath {
   '/$lang/learn-anytime/': typeof LangCourseLearnAnytimeIndexRoute;
   '/$lang/live-classes/': typeof LangCourseLiveClassesIndexRoute;
   '/$lang/my-courses/': typeof LangCourseMyCoursesIndexRoute;
+  '/$lang/my-library/': typeof LangCourseMyLibraryIndexRoute;
   '/$lang/programs/': typeof LangCourseProgramsIndexRoute;
   '/$lang/legal/': typeof LangMiscLegalIndexRoute;
   '/$lang/plan-b-labs/': typeof LangMiscPlanBLabsIndexRoute;
@@ -929,6 +937,7 @@ export interface FileRoutesByTo {
   '/$lang/learn-anytime': typeof LangCourseLearnAnytimeIndexRoute;
   '/$lang/live-classes': typeof LangCourseLiveClassesIndexRoute;
   '/$lang/my-courses': typeof LangCourseMyCoursesIndexRoute;
+  '/$lang/my-library': typeof LangCourseMyLibraryIndexRoute;
   '/$lang/programs': typeof LangCourseProgramsIndexRoute;
   '/$lang/legal': typeof LangMiscLegalIndexRoute;
   '/$lang/plan-b-labs': typeof LangMiscPlanBLabsIndexRoute;
@@ -1042,6 +1051,7 @@ export interface FileRoutesById {
   '/$lang/_course/learn-anytime/': typeof LangCourseLearnAnytimeIndexRoute;
   '/$lang/_course/live-classes/': typeof LangCourseLiveClassesIndexRoute;
   '/$lang/_course/my-courses/': typeof LangCourseMyCoursesIndexRoute;
+  '/$lang/_course/my-library/': typeof LangCourseMyLibraryIndexRoute;
   '/$lang/_course/programs/': typeof LangCourseProgramsIndexRoute;
   '/$lang/_misc/legal/': typeof LangMiscLegalIndexRoute;
   '/$lang/_misc/plan-b-labs/': typeof LangMiscPlanBLabsIndexRoute;
@@ -1156,6 +1166,7 @@ export interface FileRouteTypes {
     | '/$lang/learn-anytime/'
     | '/$lang/live-classes/'
     | '/$lang/my-courses/'
+    | '/$lang/my-library/'
     | '/$lang/programs/'
     | '/$lang/legal/'
     | '/$lang/plan-b-labs/'
@@ -1268,6 +1279,7 @@ export interface FileRouteTypes {
     | '/$lang/learn-anytime'
     | '/$lang/live-classes'
     | '/$lang/my-courses'
+    | '/$lang/my-library'
     | '/$lang/programs'
     | '/$lang/legal'
     | '/$lang/plan-b-labs'
@@ -1380,6 +1392,7 @@ export interface FileRouteTypes {
     | '/$lang/_course/learn-anytime/'
     | '/$lang/_course/live-classes/'
     | '/$lang/_course/my-courses/'
+    | '/$lang/_course/my-library/'
     | '/$lang/_course/programs/'
     | '/$lang/_misc/legal/'
     | '/$lang/_misc/plan-b-labs/'
@@ -1493,6 +1506,7 @@ export interface RootRouteChildren {
   LangCourseLearnAnytimeIndexRoute: typeof LangCourseLearnAnytimeIndexRoute;
   LangCourseLiveClassesIndexRoute: typeof LangCourseLiveClassesIndexRoute;
   LangCourseMyCoursesIndexRoute: typeof LangCourseMyCoursesIndexRoute;
+  LangCourseMyLibraryIndexRoute: typeof LangCourseMyLibraryIndexRoute;
   LangCourseProgramsIndexRoute: typeof LangCourseProgramsIndexRoute;
   LangMiscLegalIndexRoute: typeof LangMiscLegalIndexRoute;
   LangMiscPlanBLabsIndexRoute: typeof LangMiscPlanBLabsIndexRoute;
@@ -1831,6 +1845,13 @@ declare module '@tanstack/react-router' {
       path: '/$lang/my-courses';
       fullPath: '/$lang/my-courses/';
       preLoaderRoute: typeof LangCourseMyCoursesIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/$lang/_course/my-library/': {
+      id: '/$lang/_course/my-library/';
+      path: '/$lang/my-library';
+      fullPath: '/$lang/my-library/';
+      preLoaderRoute: typeof LangCourseMyLibraryIndexRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/$lang/_course/live-classes/': {
@@ -2456,6 +2477,7 @@ const rootRouteChildren: RootRouteChildren = {
   LangCourseLearnAnytimeIndexRoute: LangCourseLearnAnytimeIndexRoute,
   LangCourseLiveClassesIndexRoute: LangCourseLiveClassesIndexRoute,
   LangCourseMyCoursesIndexRoute: LangCourseMyCoursesIndexRoute,
+  LangCourseMyLibraryIndexRoute: LangCourseMyLibraryIndexRoute,
   LangCourseProgramsIndexRoute: LangCourseProgramsIndexRoute,
   LangMiscLegalIndexRoute: LangMiscLegalIndexRoute,
   LangMiscPlanBLabsIndexRoute: LangMiscPlanBLabsIndexRoute,

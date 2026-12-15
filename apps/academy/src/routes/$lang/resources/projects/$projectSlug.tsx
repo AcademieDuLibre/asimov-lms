@@ -156,6 +156,7 @@ function Project() {
       {project && (
         <>
           <ResourceDetails
+            resourceId={params.projectId}
             title={project.name}
             imgSrc={resourceImgUrl(project, 'logo.webp')}
             subtitle={project.addressLine1 || undefined}

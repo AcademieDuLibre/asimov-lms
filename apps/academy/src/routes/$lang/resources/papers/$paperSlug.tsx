@@ -13,6 +13,7 @@ import {
 } from 'react-icons/tb';
 import { z } from 'zod';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { WithLibraryButton } from '#src/features/library/library-button.tsx';
 import { getNameAndIdFromUrl } from '#src/services/utils.tsx';
 import { trpc } from '#src/utils/index.js';
 import { ListElement2 } from '../../_course/courses/$courseSlug/_$courseSlug/summer-school.tsx';
@@ -78,9 +79,11 @@ function Paper() {
       )}
       {paper && (
         <div className="flex flex-col w-full">
-          <h1 className="display-base md:display-semibold-40px">
-            {paper.title}
-          </h1>
+          <WithLibraryButton item={{ id: params.paperId, kind: 'resource' }}>
+            <h1 className="display-base md:display-semibold-40px">
+              {paper.title}
+            </h1>
+          </WithLibraryButton>
           <p className="mt-1 md:mt-4 body-small md:label text-neutral-800">
             {paper.authors.join(', ')}
             {paper.publicationDate ? (

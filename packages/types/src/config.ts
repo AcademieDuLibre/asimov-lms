@@ -83,6 +83,7 @@ export interface EnvConfig {
   contentReportsSecret: string | null; // Signs content.contentReports challenges
   contentReportsProxyHops: number; // Proxies appending to X-Forwarded-For
   accountDeletion: boolean; // user.accountDeletion.request served
+  library: boolean; // user.library served
 }
 
 export interface OpenTimestampsConfig {

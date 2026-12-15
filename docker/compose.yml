@@ -69,6 +69,7 @@ services:
       GITHUB_ACCESS_TOKEN:
       GITHUB_PR_TOKEN:
       GROQ_API_KEY:
+      LIBRARY:
       LT_BASE_URL:
       LT_CLIENT_ID:
       LT_CLIENT_SECRET:

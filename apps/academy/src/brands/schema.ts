@@ -180,6 +180,13 @@ export interface Features {
    */
   accountDeletion: boolean;
   /**
+   * A user keeps courses, tutorials and resources for later: a bookmark
+   * button on their pages and a « My library » page next to « My courses »
+   * (`src/features/library/`). The API serves it with `LIBRARY=true`.
+   * `false`: no button, no page.
+   */
+  library: boolean;
+  /**
    * Origins serving the simulator engine, e.g. `https://simulator.example`.
    * A mission link to one of them opens the simulator beside the course;
    * empty: every mission link stays a plain link.
@@ -268,6 +275,7 @@ export const DEFAULT_FEATURES: Features = {
   glossaryBubbles: false,
   contentReports: false,
   accountDeletion: false,
+  library: false,
   simulatorOrigins: [],
   mentor: true,
   teacherPage: 'planb',

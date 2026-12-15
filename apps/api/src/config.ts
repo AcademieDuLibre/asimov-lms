@@ -98,6 +98,13 @@ export const sitemapExclude: string[] = getenv('SITEMAP_EXCLUDE', '')
  */
 export const accountDeletion: boolean = getenv('ACCOUNT_DELETION', false);
 
+/**
+ * Let users keep courses, tutorials and resources in their library
+ * (`user.library`), with the academy's `library` option. Off unless
+ * `LIBRARY=true`.
+ */
+export const library: boolean = getenv('LIBRARY', false);
+
 // Readers' reports of an error on a page
 /**
  * Take readers' reports (`content.contentReports.challenge` and `create`).

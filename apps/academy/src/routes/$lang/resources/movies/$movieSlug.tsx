@@ -83,6 +83,7 @@ function Movie() {
       )}
       {movie && (
         <ResourceDetails
+          resourceId={params.movieId}
           title={movie.title}
           subtitle={movie.author || ''}
           language={movie.language}

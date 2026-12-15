@@ -30,7 +30,9 @@ import {
   UserRole,
   VideoProvider,
 } from '@blms/constants';
+import { sql } from 'drizzle-orm';
 import {
+  check,
   customType,
   foreignKey,
   index,
@@ -2403,6 +2405,46 @@ export const contentReportEvents = content.table(
     note: t.text(),
   }),
   (table) => [index().on(table.reportId)],
+);
+
+// A user's library: the courses, tutorials and resources kept for later.
+// One target per row; it leaves with its content.
+export const usersSavedItems = users.table(
+  'saved_items',
+  (t) => ({
+    id: t.uuid().primaryKey().defaultRandom(),
+    uid: t
+      .uuid()
+      .notNull()
+      .references(() => usersAccounts.uid, { onDelete: 'cascade' }),
+    courseId: t.varchar({ length: 100 }).references(() => contentCourses.id, {
+      onDelete: 'cascade',
+      onUpdate: 'cascade',
+    }),
+    tutorialId: t
+      .uuid()
+      .references(() => contentTutorials.id, { onDelete: 'cascade' }),
+    resourceId: t.uuid().references(() => contentResources.id, {
+      onDelete: 'cascade',
+      onUpdate: 'cascade',
+    }),
+    createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
+  }),
+  (table) => [
+    unique('saved_items_uid_course_id_unique').on(table.uid, table.courseId),
+    unique('saved_items_uid_tutorial_id_unique').on(
+      table.uid,
+      table.tutorialId,
+    ),
+    unique('saved_items_uid_resource_id_unique').on(
+      table.uid,
+      table.resourceId,
+    ),
+    check(
+      'saved_items_one_target',
+      sql`num_nonnulls(${table.courseId}, ${table.tutorialId}, ${table.resourceId}) = 1`,
+    ),
+  ],
 );
 
 export const notificationTypeEnum = pgNativeEnum(

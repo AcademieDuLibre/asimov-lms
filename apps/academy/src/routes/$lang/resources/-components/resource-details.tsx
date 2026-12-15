@@ -19,6 +19,7 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { IconType } from 'react-icons/lib';
+import { WithLibraryButton } from '#src/features/library/library-button.tsx';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { fixEmbedUrl } from '#src/utils/misc.ts';
 import { SuggestedHeader } from './suggested-header.tsx';
@@ -45,6 +46,8 @@ interface ResourceDetailsProps {
   suggestedHeaderText?: string;
   suggestedResources?: { title: string; imgSrc: string; href: string }[];
   socials?: ReactNode;
+  /** The resource kept by the library's bookmark (option `library`). */
+  resourceId?: string;
 }
 
 export const ResourceDetails = ({
@@ -61,6 +64,7 @@ export const ResourceDetails = ({
   suggestedHeaderText,
   suggestedResources,
   socials,
+  resourceId,
 }: ResourceDetailsProps) => {
   const isMobile = useSmaller('md');
 
@@ -78,28 +82,34 @@ export const ResourceDetails = ({
           />
           <div className="flex flex-col gap-6 md:gap-5.5 w-full">
             <div className="flex flex-col md:gap-1.5 w-full max-md:order-2">
-              <h1 className="max-md:display-small-32px max-md:!font-semibold md:display-medium flex gap-4 w-full items-center">
-                {title}
-                {language &&
-                  (Array.isArray(language) ? (
-                    <div className="flex gap-1 shrink-0 max-md:!hidden">
-                      {language.slice(0, 2).map((lang) => (
-                        <Flag
-                          key={lang}
-                          code={lang}
-                          size="l"
-                          className="shrink-0"
-                        />
-                      ))}
-                    </div>
-                  ) : (
-                    <Flag
-                      code={language}
-                      size="l"
-                      className="shrink-0 max-md:!hidden"
-                    />
-                  ))}
-              </h1>
+              <WithLibraryButton
+                item={
+                  resourceId ? { id: resourceId, kind: 'resource' } : undefined
+                }
+              >
+                <h1 className="max-md:display-small-32px max-md:!font-semibold md:display-medium flex gap-4 w-full items-center">
+                  {title}
+                  {language &&
+                    (Array.isArray(language) ? (
+                      <div className="flex gap-1 shrink-0 max-md:!hidden">
+                        {language.slice(0, 2).map((lang) => (
+                          <Flag
+                            key={lang}
+                            code={lang}
+                            size="l"
+                            className="shrink-0"
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <Flag
+                        code={language}
+                        size="l"
+                        className="shrink-0 max-md:!hidden"
+                      />
+                    ))}
+                </h1>
+              </WithLibraryButton>
               {subtitle && (
                 <span className="body-small md:title-medium text-neutral-600">
                   {subtitle}

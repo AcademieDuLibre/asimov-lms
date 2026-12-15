@@ -83,6 +83,7 @@ function Channel() {
       )}
       {channel && (
         <ResourceDetails
+          resourceId={params.channelId}
           title={channel.name}
           imgSrc={resourceImgUrl(channel)}
           language={channel.language}

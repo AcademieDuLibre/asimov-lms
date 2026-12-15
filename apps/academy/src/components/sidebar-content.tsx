@@ -6,7 +6,7 @@ import { cva } from 'class-variance-authority';
 import { type JSX, useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { IconType } from 'react-icons/lib';
-import { TbFlag, TbPointFilled, TbUserX } from 'react-icons/tb';
+import { TbBookmark, TbFlag, TbPointFilled, TbUserX } from 'react-icons/tb';
 import BookCover from '#src/assets/icons/pixelated/navbar/book_cover.svg?react';
 import BookOpen from '#src/assets/icons/pixelated/navbar/book_open.svg?react';
 import Discount from '#src/assets/icons/pixelated/navbar/discount.svg?react';
@@ -133,6 +133,18 @@ export const SideBarContent = ({
                   isSidebarOpen={isSidebarOpen}
                   isMain
                 />
+                {/* The library, when the option is on */}
+                {academy.features.library && (
+                  <SideBarItem
+                    icon={TbBookmark}
+                    iconColor="orange"
+                    label={t('features.library.title')}
+                    link="/my-library"
+                    isActive={window.location.pathname.includes('/my-library')}
+                    isSidebarOpen={isSidebarOpen}
+                    isMain
+                  />
+                )}
               </div>
               <div className="w-full max-w-[209px] mx-auto h-px bg-[#E8E8E8]" />
             </>

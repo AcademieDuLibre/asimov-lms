@@ -80,6 +80,7 @@ function Book() {
       {book && (
         <div className="w-full">
           <ResourceDetails
+            resourceId={params.bookId}
             title={book.title}
             subtitle={`${book.author} • ${book.publicationYear}`}
             button={

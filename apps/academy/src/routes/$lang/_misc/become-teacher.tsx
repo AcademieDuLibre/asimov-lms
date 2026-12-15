@@ -1,6 +1,6 @@
 import { Button } from '@blms/ui';
 import { getCalApi } from '@calcom/embed-react';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import type { IconType } from 'react-icons/lib';
@@ -12,11 +12,24 @@ import {
 } from 'react-icons/tb';
 import BitcoinPixel from '#src/assets/icons/pixelated/bitcoin-pixel.svg?react';
 import WorldPixel from '#src/assets/icons/world-pixelated.svg?react';
+import { academy } from '#src/brands/academy.ts';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { TeacherGuidePage } from '#src/features/teacher-guide/teacher-guide-page.tsx';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 
 export const Route = createFileRoute('/$lang/_misc/become-teacher')({
-  component: BecomeTeacher,
+  // An academy without the page sends its URL back home
+  beforeLoad: () => {
+    if (academy.features.teacherPage === 'off') {
+      throw redirect({ replace: true, to: '/' });
+    }
+  },
+  component: () =>
+    academy.features.teacherPage === 'guide' ? (
+      <TeacherGuidePage />
+    ) : (
+      <BecomeTeacher />
+    ),
 });
 
 function BecomeTeacher() {

@@ -11,6 +11,7 @@ import {
 } from 'react-icons/bs';
 import Nostr from '#src/assets/icons/nostr.svg?react';
 import Rumble from '#src/assets/icons/rumble.svg?react';
+import { academy } from '#src/brands/academy.ts';
 import { isSectionHidden } from '#src/brands/sections.ts';
 import { SITE_NAME } from '#src/utils/meta.js';
 
@@ -71,6 +72,9 @@ export const Footer = ({
   showBecomeTeacherButton?: boolean;
 }) => {
   const { t } = useTranslation();
+  // An academy without the teacher page shows no pill
+  const showTeacher =
+    showBecomeTeacherButton && academy.features.teacherPage !== 'off';
 
   const backgroundClass = 'bg-white text-neutral-900';
   const textSecondaryClass = 'text-neutral-600';
@@ -86,7 +90,7 @@ export const Footer = ({
     <footer className="pt-3 md:pt-6 w-full">
       {/* Desktop */}
       <div className={cn('w-full max-md:hidden', backgroundClass)}>
-        {showBecomeTeacherButton && (
+        {showTeacher && (
           <>
             <div className="flex justify-center py-4.5">
               <BecomeTeacherButton />
@@ -122,7 +126,7 @@ export const Footer = ({
 
       {/* Mobile */}
       <div className={cn('flex w-full flex-col md:hidden', backgroundClass)}>
-        {showBecomeTeacherButton && (
+        {showTeacher && (
           <>
             <div className="flex justify-center py-4.5">
               <BecomeTeacherButton />

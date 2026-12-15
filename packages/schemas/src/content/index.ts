@@ -5,6 +5,7 @@ export * from './book.js';
 export * from './calendar.js';
 export * from './channels.js';
 export * from './conference.js';
+export * from './content-reports.js';
 export * from './coupon.js';
 export * from './course-sources.js';
 export * from './course.js';

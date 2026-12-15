@@ -350,6 +350,65 @@
       "seeInCourse": "Reference {{n}}: see it in the course",
       "tab": "Sources",
       "title": "Sources and references"
+    },
+    "report": {
+      "flag": "Report a problem",
+      "pill": "Report",
+      "selecting": "Select the passage on the page",
+      "selected": "Passage selected",
+      "back": "Back to the form",
+      "selectPassage": "Select a passage",
+      "changePassage": "Change the passage",
+      "continue": "Continue",
+      "cancel": "Cancel",
+      "title": "Spotted something wrong?",
+      "intro": "Let us know and help us make this course better.",
+      "introPage": "Let us know and help us make this site better.",
+      "kind": "What's wrong?",
+      "kindPlaceholder": "Select an option",
+      "kinds": {
+        "typo": "A typo or a spelling mistake",
+        "wrong": "Something is wrong",
+        "unclear": "It is unclear",
+        "translation": "A translation problem",
+        "link": "A broken link or image",
+        "bug": "The site does not work",
+        "other": "Something else"
+      },
+      "details": "Details (optional)",
+      "detailsPlaceholder": "What is wrong, and what would be right?",
+      "email": "Email, if we need to ask you about it (optional)",
+      "emailPlaceholder": "name@example.org",
+      "send": "Send",
+      "sending": "Sending…",
+      "close": "Close",
+      "thanks": "Thank you! Your report was sent.",
+      "error": "The report could not be sent. Please try again.",
+      "tooMany": "Too many reports for now. Please try again later.",
+      "review": {
+        "title": "Readers' reports",
+        "menu": "Readers' reports",
+        "intro": "What readers flagged on the site, newest first. Set the status as you go: a report fixed or closed leaves the open view.",
+        "views": {
+          "open": "Open",
+          "fixed": "Fixed",
+          "closed": "Closed",
+          "all": "All"
+        },
+        "empty": "No report here.",
+        "status": "Status",
+        "statuses": {
+          "new": "New",
+          "triaged": "Triaged",
+          "accepted": "Accepted",
+          "fixed": "Fixed",
+          "duplicate": "Duplicate",
+          "rejected": "Rejected",
+          "spam": "Spam"
+        },
+        "readers": "{{count}} readers",
+        "statusError": "The status could not be changed. Try again."
+      }
     }
   },
   "auth": {

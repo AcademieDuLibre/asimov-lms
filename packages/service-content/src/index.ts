@@ -1,5 +1,7 @@
 export * from './lib/bcert/services/index.js';
 export * from './lib/blogs/services/index.js';
+// Readers' reports of an error in a chapter
+export * from './lib/content-reports/services/index.js';
 export * from './lib/coupon/index.js';
 export * from './lib/courses/services/index.js';
 export * from './lib/dependencies.js';

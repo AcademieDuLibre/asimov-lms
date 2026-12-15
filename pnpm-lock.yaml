@@ -59,6 +59,9 @@ importers:
       '@hookform/resolvers':
         specifier: ^5.2.2
         version: 5.2.2(react-hook-form@7.71.1(react@19.2.4))
+      '@noble/hashes':
+        specifier: ^1.8.0
+        version: 1.8.0
       '@react-hooks-library/core':
         specifier: ^0.6.2
         version: 0.6.2(react@19.2.4)

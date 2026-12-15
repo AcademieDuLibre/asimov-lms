@@ -4,6 +4,7 @@ import { useContext, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TbCalendarMonth, TbMenu, TbSearch, TbX } from 'react-icons/tb';
 import { isSectionHidden } from '#src/brands/sections.ts';
+import { ReportFlag } from '#src/features/report/report-flag.tsx';
 import { AppContext } from '#src/providers/context.js';
 import { SideBarContent } from '../sidebar-content.tsx';
 import { LanguageSelectorMobile } from './language-selector.tsx';
@@ -62,6 +63,8 @@ export const MobileMenu = ({
           <BrandLogo className="h-5 w-auto" />
         </Link>
         <div className="flex items-center gap-2">
+          {/* The report flag, on every page (nothing when off) */}
+          <ReportFlag />
           {isLoggedIn ? (
             <div className="flex items-center gap-3">
               <NotificationsPanel />

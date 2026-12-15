@@ -8,6 +8,7 @@ export type * from './book.js';
 export type * from './calendar.js';
 export type * from './channels.js';
 export type * from './conference.js';
+export type * from './content-reports.js';
 export type * from './coupon.js';
 export type * from './course-sources.js';
 export type * from './course.js';

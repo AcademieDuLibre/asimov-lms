@@ -318,6 +318,11 @@
       "newTab": "Nouvel onglet",
       "open": "Ouvrir le simulateur"
     },
+    "glossary": {
+      "label": "Glossaire",
+      "word": "{{term}} dans le glossaire",
+      "see": "Voir dans le glossaire"
+    },
     "sources": {
       "checkedOn": "Liens consultés le {{date}}.",
       "close": "Fermer",

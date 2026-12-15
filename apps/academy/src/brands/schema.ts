@@ -142,6 +142,11 @@ export interface Features {
   /** The further reading course tab (`src/features/further/`). */
   furtherReading: boolean;
   /**
+   * Glossary words of a chapter show their short definition in a bubble
+   * (`src/features/glossary/`). `false`: upstream's glossary links.
+   */
+  glossaryBubbles: boolean;
+  /**
    * Origins serving the simulator engine, e.g. `https://simulator.example`.
    * A mission link to one of them opens the simulator beside the course;
    * empty: every mission link stays a plain link.
@@ -194,6 +199,7 @@ export const DEFAULT_FEATURES: Features = {
   aiPack: false,
   sources: false,
   furtherReading: false,
+  glossaryBubbles: false,
   simulatorOrigins: [],
   mentor: true,
 };

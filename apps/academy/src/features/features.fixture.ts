@@ -30,4 +30,5 @@ export const ALL_ON: Features = {
   aiPack: true,
   sources: true,
   furtherReading: true,
+  glossaryBubbles: true,
 };

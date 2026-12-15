@@ -323,6 +323,11 @@
       "newTab": "New tab",
       "open": "Open the simulator"
     },
+    "glossary": {
+      "label": "Glossary",
+      "word": "{{term}} in the glossary",
+      "see": "See in the glossary"
+    },
     "sources": {
       "checkedOn": "Links consulted on {{date}}.",
       "close": "Close",

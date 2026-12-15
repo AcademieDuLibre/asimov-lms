@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
+import { academy } from '#src/brands/academy.ts';
 import { VideoRenderer } from '#src/components/video-renderer.tsx';
+import {
+  FIT_BUTTON,
+  FIT_IMAGE,
+  fitFigureStyle,
+} from '#src/features/image-style/image-style.ts';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { isUrlFromValidVideoPlatform } from '#src/utils/misc.ts';
 
@@ -41,17 +47,22 @@ export const ImageVideoRenderer = ({
     );
   }
 
+  // The academy chooses how an image fits the screen (`imageStyle`); Plan ₿'s
+  // shows it at its own size.
+  const fit = academy.features.imageStyle === 'fit';
   return (
-    <figure className="m-0">
+    <figure className="m-0" style={fit ? fitFigureStyle : undefined}>
       <button
         type="button"
-        className={`mx-auto flex justify-center rounded-lg md:pt-4 p-0 bg-transparent border-0 cursor-zoom-in focus:outline-none ${
-          title ? 'pb-2' : 'pb-6 last:pb-0 last:md:pb-4'
-        }`}
+        className={`${
+          fit
+            ? FIT_BUTTON
+            : 'mx-auto flex justify-center rounded-lg md:pt-4 p-0 bg-transparent border-0 cursor-zoom-in focus:outline-none'
+        } ${title ? 'pb-2' : 'pb-6 last:pb-0 last:md:pb-4'}`}
         onClick={() => (isMobile ? undefined : setIsOpen(true))}
         aria-label={`Open image${alt ? `: ${alt}` : ''}`}
       >
-        <img src={src} alt={alt} className="rounded-lg" />
+        <img src={src} alt={alt} className={fit ? FIT_IMAGE : 'rounded-lg'} />
       </button>
       {title && (
         <figcaption className="mx-auto max-w-3xl px-2 pb-6 text-center text-sm italic opacity-70">

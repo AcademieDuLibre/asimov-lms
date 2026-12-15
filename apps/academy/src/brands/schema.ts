@@ -136,6 +136,12 @@ export interface Features {
    */
   quoteStyle: 'planb' | 'book';
   /**
+   * Chapter images. `'planb'`: shown at their own size. `'fit'`: on a phone
+   * the whole text width, on a wider screen at most the column wide and 70%
+   * of the screen high, centred (`src/features/image-style/`).
+   */
+  imageStyle: 'planb' | 'fit';
+  /**
    * Book and film covers on resource cards. `'square'`: fitted in a framed
    * square, title on hover. `'book'`: the cover in its own shape, title and
    * author under it.
@@ -252,6 +258,7 @@ export const DEFAULT_FEATURES: Features = {
   diploma: 'account',
   finalSteps: 'chapters',
   quoteStyle: 'planb',
+  imageStyle: 'planb',
   coverStyle: 'square',
   tutorialNav: 'back',
   book: false,

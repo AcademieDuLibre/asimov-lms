@@ -24,6 +24,7 @@ export const ALL_ON: Features = {
   diploma: 'browser',
   finalSteps: 'tabs',
   quoteStyle: 'book',
+  imageStyle: 'fit',
   coverStyle: 'book',
   tutorialNav: 'tabs',
   book: true,

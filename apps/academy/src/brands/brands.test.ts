@@ -24,6 +24,7 @@ describe('academy config: defaults', () => {
     assert.strictEqual(DEFAULT_FEATURES.diploma, 'account');
     assert.strictEqual(DEFAULT_FEATURES.finalSteps, 'chapters');
     assert.strictEqual(DEFAULT_FEATURES.quoteStyle, 'planb');
+    assert.strictEqual(DEFAULT_FEATURES.imageStyle, 'planb');
     assert.strictEqual(DEFAULT_FEATURES.coverStyle, 'square');
     assert.strictEqual(DEFAULT_FEATURES.tutorialNav, 'back');
     const tabs = ['book', 'aiPack', 'sources', 'furtherReading'] as const;

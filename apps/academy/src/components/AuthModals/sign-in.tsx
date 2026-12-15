@@ -14,6 +14,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { TbExternalLink } from 'react-icons/tb';
 import { z } from 'zod';
+import { academy } from '#src/brands/academy.ts';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { isPearApp } from '../../env.ts';
 import { trpc } from '../../utils/trpc.ts';
@@ -52,15 +53,17 @@ export const SignIn = ({ onClose, goTo, redirectTo }: SignInProps) => {
 
   const credentialsLogin = useMutation(
     trpc.auth.credentials.login.mutationOptions({
-      onError: () => {
-        methods.setError('username', {
-          message: t('auth.errors.invalidCredentials'),
-          type: 'manual',
-        });
-        methods.setError('password', {
-          message: t('auth.errors.invalidCredentials'),
-          type: 'manual',
-        });
+      onError: (error) => {
+        // A deleted account says so, for a user who would undo it
+        const deleted =
+          academy.features.accountDeletion && error.data?.code === 'FORBIDDEN';
+        const message = t(
+          deleted
+            ? 'features.accountDeletion.loginRefused'
+            : 'auth.errors.invalidCredentials',
+        );
+        methods.setError('username', { message, type: 'manual' });
+        methods.setError('password', { message, type: 'manual' });
       },
       onSuccess: () => {
         onClose();

@@ -19,6 +19,8 @@ export const EMAIL_NAMES: Record<string, string> = {
   'd-ad7678aeeb9a42a3aee5a2d7303865c8': 'educator-content-submitted',
   'd-2eed756bce434e0aa6867796d12ef96d': 'educator-content-approved',
   'd-bb9db36e39d54e18853e4377400b81cd': 'educator-content-rejected',
+  // Emails added since, sent under their name
+  'account-deleted': 'account-deleted',
 };
 
 /** An email's words in one language: `{{key}}` stands for a value of its data. */
@@ -139,6 +141,26 @@ export const EMAIL_TEXTS: Record<string, Record<string, EmailText>> = {
         'Le mois dernier dans le cours {{courseName}} :',
         'Nouveaux élèves : {{newStudentsCount}}\nÉlèves qui ont réussi l’examen : {{newGraduatedStudentsCount}}\nNouveaux avis : {{newReviewsCount}} (note moyenne : {{averageRating}})',
         'Vos cours : {{dashboardLink}}',
+      ],
+    },
+  },
+  'account-deleted': {
+    en: {
+      subject: 'Your account has been deleted',
+      lines: [
+        'Hello {{username}},',
+        'Your {{platform}} account has been deleted, as you asked: you can no longer log in to it.',
+        'All its data will be permanently erased within {{days}} days, except invoices, which the law requires us to keep. If this was a mistake, write to us before then: {{contact}}',
+        'Thank you for having been part of {{platform}}.',
+      ],
+    },
+    fr: {
+      subject: 'Votre compte a été supprimé',
+      lines: [
+        'Bonjour {{username}},',
+        'Votre compte {{platform}} a été supprimé, comme vous l’avez demandé : vous ne pouvez plus vous y connecter.',
+        'Toutes ses données seront définitivement effacées d’ici {{days}} jours, sauf les factures, que la loi nous oblige à garder. Si c’est une erreur, écrivez-nous avant : {{contact}}',
+        'Merci d’avoir pris part à {{platform}}.',
       ],
     },
   },

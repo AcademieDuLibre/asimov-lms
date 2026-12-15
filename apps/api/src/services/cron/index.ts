@@ -12,6 +12,7 @@ import {
 } from '@blms/service-content';
 import {
   createAssignSingleAssignmentToCourseStudents,
+  createEraseDeletedAccounts,
   createExamTimestampService,
   createGetPendingCoursePayments,
   createGetPendingEventPayments,
@@ -323,6 +324,15 @@ export const registerCronTasks = async (ctx: Dependencies) => {
   ctx.crons.addTask('1day', async () => {
     await userNotificationsService.deleteOldReadNotifications();
   });
+
+  // Every hour, erase the deleted accounts whose grace period is over
+  {
+    const eraseDeletedAccounts = createEraseDeletedAccounts(ctx);
+    ctx.crons.addTask('1hour', async () => {
+      const erased = await eraseDeletedAccounts();
+      if (erased > 0) console.log('[cron] erased deleted accounts:', erased);
+    });
+  }
 
   // Every week (Sunday at 4pm), send a weekly recap of the upcoming week to Plan B School enrolled students
   // Only send a mail if there are chapters starting in the next 7 days

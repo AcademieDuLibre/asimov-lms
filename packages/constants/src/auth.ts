@@ -28,3 +28,9 @@ export enum UserPermission {
   ContributeReviewer = 'contribute:reviewer',
   ContributeAssign = 'contribute:assign',
 }
+
+// Days between an account's deletion and the erasure of its data
+export const ACCOUNT_DELETION_GRACE_DAYS = 7;
+
+// The longest answer to why a user deletes the account
+export const ACCOUNT_DELETION_FEEDBACK_MAX = 2000;

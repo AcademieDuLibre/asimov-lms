@@ -17,10 +17,11 @@ export const getUserByIdQuery = (uid: string) => {
   `;
 };
 
+// The recipients of the platform's emails: a deleted account is left out
 export const getUsersByIdsQuery = (uids: string[]) => {
   return sql<UserAccount[]>`
     SELECT * FROM users.accounts
-    WHERE uid = ANY(${uids});
+    WHERE uid = ANY(${uids}) AND deletion_requested_at IS NULL;
   `;
 };
 

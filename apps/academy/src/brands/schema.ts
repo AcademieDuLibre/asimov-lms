@@ -154,6 +154,12 @@ export interface Features {
    */
   contentReports: boolean;
   /**
+   * A user may delete the account from the settings: a short survey, the
+   * word to type, then the account is closed and its data erased after a
+   * grace period (`src/features/account-deletion/`). `false`: no block.
+   */
+  accountDeletion: boolean;
+  /**
    * Origins serving the simulator engine, e.g. `https://simulator.example`.
    * A mission link to one of them opens the simulator beside the course;
    * empty: every mission link stays a plain link.
@@ -208,6 +214,7 @@ export const DEFAULT_FEATURES: Features = {
   furtherReading: false,
   glossaryBubbles: false,
   contentReports: false,
+  accountDeletion: false,
   simulatorOrigins: [],
   mentor: true,
 };

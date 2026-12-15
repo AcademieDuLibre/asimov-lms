@@ -48,6 +48,7 @@ services:
       HOST: 0.0.0.0
       PORT: 3000
       # Read by apps/api/src/config.ts and packages/*; passed through from .env.
+      ACCOUNT_DELETION:
       ALLOWED_DOWNLOAD_HOSTNAMES:
       CDN_PATH:
       CONTENT_REPORTS:
@@ -63,6 +64,7 @@ services:
       EMAIL_FROM:
       EMAIL_FROM_NAME:
       EMAIL_LANGUAGE:
+      EMAIL_REPLY_TO:
       EMAIL_TRANSPORT:
       GITHUB_ACCESS_TOKEN:
       GITHUB_PR_TOKEN:

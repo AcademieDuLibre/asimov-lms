@@ -114,4 +114,24 @@ describe('email templates', () => {
       assert.deepEqual(Object.keys(texts).sort(), ['en', 'fr'], name);
     }
   });
+
+  it('writes the account deletion email with the platform and where to write', () => {
+    const email = renderEmail({
+      data: {
+        contact: 'help@example.org',
+        days: 7,
+        platform: 'Example Academy',
+        username: 'alice',
+      },
+      language: 'fr',
+      subject: 'Your account has been deleted',
+      template: 'account-deleted',
+    });
+    assert.ok(email);
+    assert.equal(email.subject, 'Votre compte a été supprimé');
+    assert.match(email.text, /Votre compte Example Academy a été supprimé/);
+    assert.match(email.text, /d’ici 7 jours/);
+    assert.match(email.text, /help@example\.org/);
+    assert.match(email.text, /Merci d’avoir pris part à Example Academy\./);
+  });
 });

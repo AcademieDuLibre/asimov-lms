@@ -404,6 +404,48 @@
         "readers": "{{count}} lecteurs",
         "statusError": "Le statut n'a pas pu être changé. Réessayez."
       }
+    },
+    "accountDeletion": {
+      "personalData": "Données personnelles",
+      "title": "Suppression du compte",
+      "explanation": "Supprimer votre compte efface définitivement toutes vos données, vos préférences et votre progression.",
+      "open": "Supprimer le compte",
+      "surveyTitle": "Nous sommes désolés de vous voir partir",
+      "surveyQuestion": "Merci d’avoir pris part à {{site}}. Qu’aurions-nous pu faire pour améliorer votre expérience ? (facultatif)",
+      "surveyPlaceholder": "Dites-nous ce qui vous a décidé à supprimer votre compte.",
+      "skip": "Passer",
+      "sendFeedback": "Envoyer",
+      "confirmTitle": "Voulez-vous vraiment supprimer votre compte ?",
+      "confirmText": "Vous perdrez toute votre progression, vos diplômes, vos cours terminés et vos examens. Votre compte sera fermé tout de suite, et ses données effacées d’ici {{days}} jours, sauf les factures, que la loi nous oblige à garder.",
+      "confirmLabel": "Confirmation",
+      "confirmHint": "Tapez {{word}} pour confirmer",
+      "word": "SUPPRIMER",
+      "cancel": "Annuler",
+      "deletePermanently": "Supprimer définitivement",
+      "deleting": "Suppression…",
+      "error": "Votre compte n’a pas pu être supprimé. Réessayez.",
+      "doneTitle": "Compte supprimé",
+      "doneText": "Votre compte est fermé. Toutes ses données seront définitivement effacées d’ici {{days}} jours.",
+      "doneMistake": "Si c’est une erreur, écrivez-nous avant :",
+      "doneMistakeLater": "Si c’est une erreur, écrivez-nous avant.",
+      "doneThanks": "Merci d’avoir pris part à {{site}}.",
+      "doneGuest": "Vous pouvez toujours suivre la plupart des cours en invité.",
+      "doneCourses": "Voir les cours",
+      "loginRefused": "Ce compte a été supprimé. Si c’est une erreur, écrivez-nous.",
+      "review": {
+        "menu": "Comptes supprimés",
+        "title": "Comptes supprimés",
+        "intro": "Les comptes fermés par leurs utilisateurs. Chacun est effacé à la fin de son délai ; d’ici là, on peut le rétablir, quand son utilisateur écrit que c’était une erreur.",
+        "pending": "En attente d’effacement",
+        "pendingEmpty": "Aucun compte n’attend d’être effacé.",
+        "dates": "Supprimé le {{deleted}} · effacé le {{erased}}",
+        "noEmail": "Pas d’adresse e-mail",
+        "restore": "Rétablir",
+        "restored": "Le compte est rétabli : son utilisateur peut de nouveau se connecter.",
+        "restoreError": "Le compte n’a pas pu être rétabli.",
+        "feedback": "Pourquoi ils sont partis",
+        "feedbackEmpty": "Personne n’a encore dit pourquoi."
+      }
     }
   },
   "auth": {

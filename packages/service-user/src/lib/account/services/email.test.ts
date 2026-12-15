@@ -15,6 +15,7 @@ const smtp: EmailConfig = {
   from: 'no-reply@example.org',
   fromName: null,
   language: 'en',
+  replyTo: null,
   smtpUrl: 'smtp://user:password@smtp.example.org:587',
   transport: 'smtp',
 };

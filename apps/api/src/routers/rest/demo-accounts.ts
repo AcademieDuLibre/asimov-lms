@@ -4,6 +4,7 @@ import { randomBytes } from 'node:crypto';
 import { UserPermission, UserRole } from '@blms/constants';
 import { sql } from '@blms/database';
 import {
+  createCancelAccountDeletion,
   createChangePermission,
   createChangeRole,
   createGetUserByUsername,
@@ -78,6 +79,7 @@ const samePermissions = (a: readonly string[], b: readonly string[]) =>
   a.length === b.length && a.every((permission) => b.includes(permission));
 
 export interface DemoAccountServices {
+  cancelDeletion: ReturnType<typeof createCancelAccountDeletion>;
   changePermission: ReturnType<typeof createChangePermission>;
   changeRole: ReturnType<typeof createChangeRole>;
   getUser: ReturnType<typeof createGetUserByUsername>;
@@ -120,6 +122,11 @@ export const createEnsureDemoAccount =
     // A name someone registered is never taken over
     if (user.contributorId !== contributorId) return null;
 
+    // A visitor who tried account deletion gets the account back
+    if (user.deletionRequestedAt) {
+      await services.cancelDeletion(user.uid);
+    }
+
     // No professor profile: a real professor's courses and students stay theirs
     if (user.role !== role || user.professorId !== null) {
       await services.changeRole({ professorId: null, role, uid: user.uid });
@@ -131,6 +138,7 @@ export const createEnsureDemoAccount =
 
     return {
       ...user,
+      deletionRequestedAt: null,
       permissions,
       professorId: null,
       role,
@@ -156,6 +164,7 @@ export const createRestDemoAccountsRoutes = (
   );
 
   const ensureAccount = createEnsureDemoAccount({
+    cancelDeletion: createCancelAccountDeletion(dependencies),
     changePermission: createChangePermission(dependencies),
     changeRole: createChangeRole(dependencies),
     getUser: createGetUserByUsername(dependencies),

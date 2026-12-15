@@ -1,3 +1,4 @@
+export * from './account-deletion.js';
 export * from './api-key.js';
 export * from './change-certificate-name.js';
 export * from './change-display-name.js';

@@ -76,6 +76,9 @@ export const usersAccounts = users.table('accounts', (t) => ({
   contributorId: t.varchar({ length: 63 }).unique().notNull(),
   createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
   currentEmailChecked: t.boolean().default(false).notNull(),
+  // Set when the user deletes the account; it is closed at once and
+  // its data erased after a grace period
+  deletionRequestedAt: t.timestamp({ withTimezone: true }),
   displayName: t.varchar({ length: 255 }),
   email: t.varchar({ length: 255 }).unique(),
   lastEmailChangeRequest: t.timestamp({ withTimezone: true }),
@@ -94,6 +97,17 @@ export const usersAccounts = users.table('accounts', (t) => ({
   updatedAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
   username: t.varchar({ length: 255 }).unique().notNull(),
 }));
+
+// Why users deleted their account, when they said so; kept with no
+// link to the account
+export const usersAccountDeletionFeedback = users.table(
+  'account_deletion_feedback',
+  (t) => ({
+    id: t.uuid().defaultRandom().primaryKey().notNull(),
+    createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
+    feedback: t.text().notNull(),
+  }),
+);
 
 export const usersAccountSettings = users.table('account_settings', (t) => ({
   createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),

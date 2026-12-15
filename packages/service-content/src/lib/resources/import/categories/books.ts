@@ -138,6 +138,7 @@ export const createProcessChangedBook = (
                 ${parsed.download_url}
               )
               ON CONFLICT (book_id, language) DO UPDATE SET
+                original = EXCLUDED.original,
                 title = EXCLUDED.title,
                 translator = EXCLUDED.translator,
                 description = EXCLUDED.description,

@@ -477,6 +477,10 @@
       "copy": "Copier",
       "copied": "Copié",
       "copySelect": "Sélectionné : copiez-le avec Ctrl+C (⌘+C sur Mac)."
+    },
+    "bookLinks": {
+      "buy": "Où l'acheter",
+      "download": "Télécharger"
     }
   },
   "auth": {

@@ -55,7 +55,7 @@ const createCaller = (
   const executed: ExecutedQuery[] = [];
 
   const dependencies = {
-    config: { sendgrid: { enable: false } },
+    config: { email: { transport: 'none' }, sendgrid: { enable: false } },
     postgres: {
       exec: async (query: FakeQuery) => {
         const flat = flatten(query);

@@ -61,4 +61,29 @@ describe('configuration', function () {
       assert.equal(result.status, 0, result.stderr);
     }
   });
+
+  it('refuses to start with an email transport it cannot use', () => {
+    const smtp = { SMTP_URL: 'smtp://smtp.example.invalid:587' };
+    const cases: [Record<string, string>, RegExp][] = [
+      [{ EMAIL_TRANSPORT: 'postfix' }, /EMAIL_TRANSPORT must be one of/],
+      [{ EMAIL_TRANSPORT: 'smtp' }, /SMTP_URL and EMAIL_FROM/],
+      [{ EMAIL_TRANSPORT: 'smtp', ...smtp }, /SMTP_URL and EMAIL_FROM/],
+      [{ EMAIL_TRANSPORT: 'sendgrid' }, /SENDGRID_ENABLE/],
+    ];
+    for (const [env, error] of cases) {
+      const result = loadConfig({ NODE_ENV: 'development', ...env });
+      assert.notEqual(result.status, 0, JSON.stringify(env));
+      assert.match(result.stderr, error);
+    }
+  });
+
+  it('starts with SMTP set up', () => {
+    const result = loadConfig({
+      NODE_ENV: 'development',
+      EMAIL_FROM: 'no-reply@example.invalid',
+      EMAIL_TRANSPORT: 'smtp',
+      SMTP_URL: 'smtp://smtp.example.invalid:587',
+    });
+    assert.equal(result.status, 0, result.stderr);
+  });
 });

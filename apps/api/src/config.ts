@@ -3,6 +3,7 @@ import process from 'node:process';
 
 import type { PostgresClientConfig } from '@blms/database';
 import type {
+  EmailConfig,
   GitHubSyncConfig,
   GroqConfig,
   OpenTimestampsConfig,
@@ -115,6 +116,38 @@ export const sendgrid: SendGridConfig = {
   enable: getenv('SENDGRID_ENABLE', false),
   key: getenv('SENDGRID_KEY', null),
 };
+
+// How the instance sends its emails (see `EmailConfig`). Without
+// `EMAIL_TRANSPORT`, upstream's behaviour: SendGrid when it is enabled,
+// else nothing is sent.
+const emailTransports = ['sendgrid', 'smtp', 'none'] as const;
+const emailTransport = getenv('EMAIL_TRANSPORT', '');
+if (
+  emailTransport &&
+  !(emailTransports as readonly string[]).includes(emailTransport)
+) {
+  throw new Error(
+    `EMAIL_TRANSPORT must be one of: ${emailTransports.join(', ')}`,
+  );
+}
+
+export const email: EmailConfig = {
+  transport: (emailTransport ||
+    (sendgrid.enable ? 'sendgrid' : 'none')) as EmailConfig['transport'],
+  smtpUrl: getenv('SMTP_URL', null),
+  from: getenv('EMAIL_FROM', null),
+  fromName: getenv('EMAIL_FROM_NAME', null),
+  language: getenv('EMAIL_LANGUAGE', 'en'),
+};
+
+// A transport chosen but not set up stops the API at startup, not at the
+// first email
+if (email.transport === 'smtp' && !(email.smtpUrl && email.from)) {
+  throw new Error('EMAIL_TRANSPORT=smtp needs SMTP_URL and EMAIL_FROM');
+}
+if (email.transport === 'sendgrid' && !sendgrid.enable) {
+  throw new Error('EMAIL_TRANSPORT=sendgrid needs SENDGRID_ENABLE=true');
+}
 
 export const postgres: PostgresClientConfig = {
   database: getenv('POSTGRES_DB'),

@@ -15,6 +15,23 @@ export interface SendGridConfig {
   enable: boolean;
 }
 
+// How the instance sends its emails. `sendgrid`: SendGrid's API and
+// its templates (upstream's way); `smtp`: any SMTP server, with the templates
+// kept in the repository; `none`: nothing is sent, the email is logged.
+export interface EmailConfig {
+  transport: 'sendgrid' | 'smtp' | 'none';
+  /**
+   * `smtp://user:password@host:port`, upgraded with STARTTLS (required unless
+   * `?requireTLS=false`), or `smtps://` for TLS from the start.
+   */
+  smtpUrl: string | null;
+  /** The sender's address, and the name shown with it (SMTP only). */
+  from: string | null;
+  fromName: string | null;
+  /** The language of the emails written in the repository (`fr`, `fr-FR`). */
+  language: string;
+}
+
 export interface SessionConfig {
   cookieName: string;
   secret: string;
@@ -40,6 +57,7 @@ export interface EnvConfig {
   domain: string;
   domainUrl: string;
   sendgrid: SendGridConfig;
+  email: EmailConfig; // The instance's email transport
   sync: GitHubSyncConfig;
   session: SessionConfig;
   stripe: StripeConfig;

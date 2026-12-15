@@ -6,6 +6,8 @@
 export interface Brand {
   /** Tab title, footer, meta tags. */
   siteName: string;
+  /** The academy in one sentence (shared links, page descriptions), or null for none. */
+  description: string | null;
   /** Horizontal logo (header, footer, modals), for light and dark backgrounds. */
   logo: { black: string; white: string };
   /**

@@ -12,7 +12,10 @@ export const createRestMetadataRoutes = (
 ) => {
   // curl "localhost:3000/api/metadata?uri=/" -I
   router.get('/metadata', async (req, res) => {
-    const getMetadata = createGetMetadata(injectLogContext(dependencies, req));
+    const getMetadata = createGetMetadata(
+      injectLogContext(dependencies, req),
+      dependencies.config.site,
+    );
 
     try {
       const proto = (req.headers['x-forwarded-proto'] as string) ?? 'http';
@@ -23,6 +26,11 @@ export const createRestMetadataRoutes = (
 
       req.log('Metadata query', url.toString());
       const metadata = await getMetadata(parts);
+      // No card of its own: no headers, the page keeps the academy's card
+      if (!metadata.title) {
+        res.status(204).end();
+        return;
+      }
       const imageUrl = dependencies.config.domainUrl + metadata.image;
 
       res.setHeader('X-Title', b64enc(metadata.title));

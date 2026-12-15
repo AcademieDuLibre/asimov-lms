@@ -23,6 +23,10 @@ const academy = path.resolve(
 
 const PAGE =
   '<title>Plan ₿ Academy</title>' +
+  '<meta name="description" content="Plan ₿ sentence" />\n    ' +
+  '<meta property="og:site_name" content="Plan ₿ Academy" />' +
+  '<meta property="og:title" content="Plan ₿ Academy" />' +
+  '<meta property="og:description" content="Plan ₿ sentence" />' +
   '<link rel="icon" type="image/x-icon" href="/favicon.svg" />' +
   '<img loading="lazy" alt="Loading" data-loading-mark="boot" ' +
   'src="../../packages/ui/src/assets/icons/loading_pill.svg" />';
@@ -58,6 +62,7 @@ describe('brand slot', () => {
       assert.ok(code.includes(`"/app/src/brands/x/${name}.svg"`), name);
     }
     assert.ok(code.includes('siteName: "X"'));
+    assert.ok(code.includes('description: null'), 'no Plan ₿ sentence');
     assert.ok(
       code.includes('progressMarker: {"kind":"line","color":"#123456"}'),
     );
@@ -76,6 +81,19 @@ describe('brand slot', () => {
     );
     assert.ok(code.includes('logo: planb_logo'));
     assert.ok(code.includes('siteName: "X"'));
+  });
+
+  it("keeps Plan ₿'s sentence only with Plan ₿'s name", () => {
+    assert.ok(
+      brandModule({}, '/app', 'x').includes('description: planb_description'),
+    );
+    assert.ok(
+      brandModule(
+        { siteName: 'X', description: 'Learn' },
+        '/app',
+        'x',
+      ).includes('description: "Learn"'),
+    );
   });
 
   it('imports an image progress marker as a file', () => {
@@ -101,6 +119,21 @@ describe('brandPage', () => {
     assert.ok(out.includes('src="./src/brands/x/boot.svg"'));
     assert.ok(out.includes('alt="X"'));
     assert.ok(!out.includes('loading_pill') && !out.includes('/favicon.svg'));
+  });
+
+  it("names the share card after the academy, without Plan ₿'s sentence", () => {
+    const out = brandPage(PAGE, { siteName: 'A & "B"' }, 'x');
+    assert.ok(out.includes('<title>A &amp; &quot;B&quot;</title>'));
+    assert.ok(out.includes('og:site_name" content="A &amp; &quot;B&quot;"'));
+    assert.ok(out.includes('og:title" content="A &amp; &quot;B&quot;"'));
+    assert.ok(!out.includes('description'), out);
+  });
+
+  it("puts the academy's sentence in the share card", () => {
+    const out = brandPage(PAGE, { siteName: 'X', description: 'Learn' }, 'x');
+    assert.ok(out.includes('<meta name="description" content="Learn" />'));
+    assert.ok(out.includes('og:description" content="Learn"'));
+    assert.ok(!out.includes('Plan ₿ sentence'));
   });
 
   it('recolours the orange scale with the accent, in the head', () => {
@@ -148,6 +181,7 @@ const identityFiles = (identity: Identity): string[] =>
       : undefined,
     identity.dialogCorner ?? undefined,
     identity.bookCover?.mark,
+    identity.shareImage,
   ].filter((file): file is string => Boolean(file));
 
 describe('every academy', () => {
@@ -164,6 +198,9 @@ describe('every academy', () => {
       const out = brandPage(page, identity, id);
       if (identity.siteName !== undefined) {
         assert.ok(out.includes(`<title>${identity.siteName}</title>`));
+        assert.ok(out.includes(`og:title" content="${identity.siteName}"`));
+        // a name of its own brings its own picture, never Plan ₿'s
+        assert.ok(identity.shareImage?.endsWith('.png'), 'shareImage');
       }
     });
   }

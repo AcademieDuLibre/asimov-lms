@@ -10,6 +10,7 @@ import type {
   S3Config,
   SendGridConfig,
   SessionConfig,
+  SiteConfig,
   StripeConfig,
   SwissBitcoinPayConfig,
   TypesenseConfig,
@@ -165,6 +166,17 @@ if (email.transport === 'smtp' && !(email.smtpUrl && email.from)) {
 if (email.transport === 'sendgrid' && !sendgrid.enable) {
   throw new Error('EMAIL_TRANSPORT=sendgrid needs SENDGRID_ENABLE=true');
 }
+
+// The academy's name and sentence on a shared link whose page card has no
+// title (a diploma). Plan ₿ Academy's sentence only goes with its name.
+const siteName = getenv('SITE_NAME', '');
+export const site: SiteConfig = {
+  name: siteName || 'Plan ₿ Academy',
+  description: getenv(
+    'SITE_DESCRIPTION',
+    siteName ? null : "Let's build together the Bitcoin educational layer",
+  ),
+};
 
 export const postgres: PostgresClientConfig = {
   database: getenv('POSTGRES_DB'),

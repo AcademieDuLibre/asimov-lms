@@ -76,6 +76,10 @@ describe('academy config: defaults', () => {
       [{ features: { aiAgent: true } }, /unknown feature "aiAgent"/],
       [{ features: { sections: { lab: false } } }, /unknown section "lab"/],
       [{ identity: { logos: {} } }, /unknown identity key "logos"/],
+      [
+        { identity: { shareImage: 'a.jpg' } },
+        /shareImage: "a.jpg" is not a PNG/,
+      ],
       [{ identity: { accent: 'blue' } }, /accent "blue" is not a #rrggbb/],
       [{ colors: {} }, /unknown key "colors"/],
       [

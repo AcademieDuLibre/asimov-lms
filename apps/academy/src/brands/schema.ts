@@ -22,6 +22,18 @@ export interface Identity {
   /** Tab title, footer, meta tags. */
   siteName?: string;
   /**
+   * The academy in one sentence: under its name when a link is shared, and
+   * the page description where a page has none. Left out with a `siteName`
+   * of its own: no sentence (Plan ₿ Academy's is its own).
+   */
+  description?: string;
+  /**
+   * The picture of a shared link whose page has none of its own (home,
+   * glossary): a PNG, 1200 × 630, served at `/share-default.png`. Left out:
+   * Plan ₿ Academy's.
+   */
+  shareImage?: string;
+  /**
    * The academy's main colour, `#rrggbb`, in place of Plan ₿'s orange: every
    * orange shade of the UI is derived from it (`accent.ts`).
    */
@@ -272,6 +284,8 @@ export const defineBrand = (input: BrandInput): BrandInput => input;
 
 const IDENTITY_KEYS: readonly (keyof Identity)[] = [
   'siteName',
+  'description',
+  'shareImage',
   'accent',
   'logo',
   'logoMark',
@@ -320,6 +334,10 @@ export const brandErrors = (
     ...unknownKeys(input.identity, IDENTITY_KEYS).map(
       (key) => `unknown identity key "${key}"`,
     ),
+    ...(input.identity?.shareImage !== undefined &&
+    !input.identity.shareImage.endsWith('.png')
+      ? [`shareImage: "${input.identity.shareImage}" is not a PNG`]
+      : []),
     ...unknownKeys(input.features, Object.keys(DEFAULT_FEATURES)).map(
       (key) => `unknown feature "${key}"`,
     ),

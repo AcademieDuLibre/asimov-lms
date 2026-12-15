@@ -43,6 +43,15 @@ export interface SessionConfig {
   domain: string | undefined;
 }
 
+/**
+ * How the instance names itself in a shared link's card that has no title
+ * (a diploma, `/api/metadata`). `description` null: none.
+ */
+export interface SiteConfig {
+  name: string;
+  description: string | null;
+}
+
 export interface StripeConfig {
   publicKey: string;
   secret: string;
@@ -60,6 +69,7 @@ export interface EnvConfig {
   domainUrl: string;
   sendgrid: SendGridConfig;
   email: EmailConfig; // The instance's email transport
+  site: SiteConfig; // The instance's name, for shared links
   sync: GitHubSyncConfig;
   session: SessionConfig;
   stripe: StripeConfig;

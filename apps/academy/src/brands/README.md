@@ -13,7 +13,7 @@ One code base, several academies. Each academy is a folder here: `<id>/config.ts
 
 ## A config
 
-- `identity`: site name, accent colour (`#rrggbb`, in place of Plan ₿'s orange: `accent.ts`), logo (light and dark), favicon, loading marks, progress marker, dialog corner, book
+- `identity`: site name, accent colour (`#rrggbb`, in place of Plan ₿'s orange: `accent.ts`), logo (light and dark) and its mark alone (`logoMark`, shown while the sidebar is folded), favicon, loading marks, progress marker, dialog corner, book
   cover colours and mark. Files are named relative to the academy's folder. A slot left out keeps Plan ₿
   Academy's value (`packages/ui/src/brand/planb.ts`).
 - `features`: Plan ₿ sections on/off (`sections`), the course tab row (`courseTabs`), `diploma`, `finalSteps`,

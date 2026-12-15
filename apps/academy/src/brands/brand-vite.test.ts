@@ -30,6 +30,7 @@ const PAGE =
 const FULL: Identity = {
   siteName: 'X',
   logo: { black: 'lb.svg', white: 'lw.svg' },
+  logoMark: 'lm.svg',
   favicon: 'fav.svg',
   loadingMark: { black: 'b.svg', orange: 'o.svg', boot: 'boot.svg' },
   progressMarker: { kind: 'line', color: '#123456' },
@@ -53,7 +54,7 @@ describe('brand slot', () => {
 
   it('holds the brand files for every slot the brand sets', () => {
     const code = brandModule(FULL, '/app', 'x');
-    for (const name of ['lb', 'lw', 'fav', 'b', 'o', 'boot', 'mark']) {
+    for (const name of ['lb', 'lw', 'lm', 'fav', 'b', 'o', 'boot', 'mark']) {
       assert.ok(code.includes(`"/app/src/brands/x/${name}.svg"`), name);
     }
     assert.ok(code.includes('siteName: "X"'));
@@ -69,7 +70,7 @@ describe('brand slot', () => {
     const code = brandModule({ siteName: 'X' }, '/repo/apps/academy', 'x');
     assert.ok(
       code.includes(
-        'import { logo as planb_logo, favicon as planb_favicon, loadingMark as planb_loadingMark, progressMarker as planb_progressMarker, dialogCorner as planb_dialogCorner, bookCover as planb_bookCover } from "/repo/packages/ui/src/brand/planb.ts";',
+        'import { logo as planb_logo, logoMark as planb_logoMark, favicon as planb_favicon, loadingMark as planb_loadingMark, progressMarker as planb_progressMarker, dialogCorner as planb_dialogCorner, bookCover as planb_bookCover } from "/repo/packages/ui/src/brand/planb.ts";',
       ),
       code,
     );
@@ -137,6 +138,7 @@ const identityFiles = (identity: Identity): string[] =>
   [
     identity.logo?.black,
     identity.logo?.white,
+    identity.logoMark,
     identity.favicon,
     identity.loadingMark?.black,
     identity.loadingMark?.orange,

@@ -72,6 +72,14 @@ export const requestLogging: boolean = getenv('REQUEST_LOGGING', false);
  */
 export const courseQuizPool: boolean = getenv('COURSE_QUIZ_POOL', false);
 
+// Demo accounts of a preview instance
+/**
+ * Serve `/api/demo/login-as/:role` (student, professor, admin, superadmin):
+ * one click opens a session in a demo account, without a password. Off unless
+ * `DEMO_ACCOUNTS` names this instance's own `DOMAIN`.
+ */
+export const demoAccounts: string = getenv('DEMO_ACCOUNTS', '');
+
 // Readers' reports of an error on a page
 /**
  * Take readers' reports (`content.contentReports.challenge` and `create`).

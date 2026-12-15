@@ -1,9 +1,12 @@
 import { Router } from 'express';
 
+// Demo accounts of a preview instance (off by default)
+import { demoAccounts, domain } from '#src/config.js';
 import type { Dependencies } from '#src/dependencies.js';
 
 import { createRestCalendarRoutes } from './calendar.js';
 import { createRestCouponsRoutes } from './coupons.js';
+import { createRestDemoAccountsRoutes } from './demo-accounts.js';
 import { createRestEventRoutes } from './events.js';
 import { createRestFilesRoutes } from './files.js';
 import { createRestMentorRoutes } from './mentor.js';
@@ -38,6 +41,11 @@ export const createRestRouter = async (
   createRestCouponsRoutes(dependencies, router);
   createRestCalendarRoutes(dependencies, router);
   createRestVersionRoutes(dependencies, router);
+  // Demo accounts of a preview instance (off by default)
+  createRestDemoAccountsRoutes(dependencies, router, {
+    demoHost: demoAccounts,
+    domain,
+  });
 
   return router;
 };

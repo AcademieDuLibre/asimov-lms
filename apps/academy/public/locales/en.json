@@ -285,8 +285,6 @@
     "finalSteps": {
       "diploma": "Diploma",
       "exam": "Exam",
-      "examAction": "Take the final exam →",
-      "examCard": "The final exam and its result are in the « Exam » tab, your certificate in the « Diploma » tab once you pass.",
       "review": "Review",
       "reviewAction": "Give your feedback →",
       "reviewCard": "Tell us what you thought of the course: the form is in the « Review » tab."

@@ -13,6 +13,7 @@ import { TbVideo } from 'react-icons/tb';
 import ReactPlayer from 'react-player';
 import { fixEmbedUrl, PEERTUBE_HOST } from '#src/utils/misc.ts';
 import { trpc } from '#src/utils/trpc.ts';
+import { videosForLanguage } from '#src/utils/videos.ts';
 import { isPearApp } from '../env.ts';
 
 export const VideoSelector = ({
@@ -43,10 +44,7 @@ export const VideoSelector = ({
       return [];
     }
 
-    let filteredVideos = _videos;
-    if (!_videos.find((v) => v.language === language)) {
-      filteredVideos = _videos.filter((v) => v.language === 'en');
-    }
+    const filteredVideos = videosForLanguage(_videos, language);
 
     if (!isPearApp) {
       return filteredVideos;

@@ -18,8 +18,10 @@
  *   unchanged: saving a review needs an account, so a logged-out reader sees
  *   the form disabled and the app's sign-in prompt when touching it.
  * - The review and exam chapters stay in the chapter list (numbering,
- *   progress, previous / next) as short cards that lead to the tabs; the
- *   conclusion stays the last chapter, its steps lead to the tabs.
+ *   progress, previous / next): the exam chapter shows the exam, as its
+ *   tab does (the tab is for a reader who skips the course), the review
+ *   chapter is a short card that leads to its tab; the conclusion stays
+ *   the last chapter, its steps lead to the tabs.
  *
  * Plain TypeScript, no React: the unit tests import it as is.
  */
@@ -88,8 +90,6 @@ export interface FinalStepsText {
   exam: string;
   diploma: string;
   review: string;
-  examCard: string;
-  examAction: string;
   reviewCard: string;
   reviewAction: string;
 }
@@ -99,29 +99,23 @@ export const finalStepsText = (t: Translate): FinalStepsText => ({
   exam: t('features.finalSteps.exam'),
   diploma: t('features.finalSteps.diploma'),
   review: t('features.finalSteps.review'),
-  examCard: t('features.finalSteps.examCard'),
-  examAction: t('features.finalSteps.examAction'),
   reviewCard: t('features.finalSteps.reviewCard'),
   reviewAction: t('features.finalSteps.reviewAction'),
 });
 
-/** What the card of a final-step chapter says and where it leads. */
+/**
+ * What the card of a final-step chapter says and where it leads: only the
+ * review chapter is a card, the exam chapter shows the exam itself.
+ */
 export const finalStepCard = (
-  step: ChapterStep,
+  step: 'review',
   courseId: string,
   text: FinalStepsText,
-): { text: string; action: string; href: string } =>
-  step === 'exam'
-    ? {
-        text: text.examCard,
-        action: text.examAction,
-        href: finalStepHref(courseId, 'exam'),
-      }
-    : {
-        text: text.reviewCard,
-        action: text.reviewAction,
-        href: finalStepHref(courseId, 'review'),
-      };
+): { text: string; action: string; href: string } => ({
+  text: text.reviewCard,
+  action: text.reviewAction,
+  href: finalStepHref(courseId, step),
+});
 
 /**
  * The three course tabs, for a brand (a tab only applies when the final

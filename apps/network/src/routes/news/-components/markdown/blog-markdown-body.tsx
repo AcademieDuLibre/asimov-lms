@@ -59,8 +59,12 @@ const BlogMarkdownBody = ({
         li: ({ children }) => (
           <li className="leading-relaxed mb-5 text-start">{children}</li>
         ),
-        ol: ({ children }) => (
-          <ol className="flex list-decimal flex-col pl-10 body-base md:text-justify">
+        // A list keeps its first number (`3.` starts at 3)
+        ol: ({ children, start }) => (
+          <ol
+            start={start}
+            className="flex list-decimal flex-col pl-10 body-base md:text-justify"
+          >
             {children}
           </ol>
         ),

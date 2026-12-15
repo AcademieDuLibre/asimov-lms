@@ -921,7 +921,12 @@
 
 @layer components {
   mjx-container {
-    @apply bg-white/20 p-1 rounded-lg leading-loose;
+    @apply bg-white/20 p-1 rounded-lg;
+  }
+  /* Only display math gets a loose line: inline math keeps its text's line
+     height, else each line holding math stood apart from the others */
+  mjx-container[display='true'] {
+    @apply leading-loose;
   }
   mjx-container svg {
     @apply max-w-full inline-block;

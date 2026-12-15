@@ -283,31 +283,19 @@ describe('final steps as tabs: the tab row', () => {
 });
 
 describe('final steps as tabs: chapter cards', () => {
-  it('lead to the tabs the row shows', () => {
-    const tabs = row(TABS);
-    for (const step of ['exam', 'review'] as const) {
-      const card = finalStepCard(step, 'c-1', words('fr'));
-      assert.strictEqual(card.href, finalStepHref('c-1', step));
-      assert.strictEqual(
-        card.href,
-        tabs.find((t) => t.id === step)?.href,
-        step,
-      );
-    }
+  it('lead to the tab the row shows', () => {
+    const card = finalStepCard('review', 'c-1', words('fr'));
+    assert.strictEqual(card.href, finalStepHref('c-1', 'review'));
+    assert.strictEqual(
+      card.href,
+      row(TABS).find((t) => t.id === 'review')?.href,
+    );
   });
 
-  it('say "Passer l’examen final →" and "Donner votre avis →"', () => {
-    assert.strictEqual(
-      finalStepCard('exam', 'c', words('fr')).action,
-      'Passer l’examen final →',
-    );
+  it('say "Donner votre avis →"', () => {
     assert.strictEqual(
       finalStepCard('review', 'c', words('fr')).action,
       'Donner votre avis →',
-    );
-    assert.strictEqual(
-      finalStepCard('exam', 'c', words('en')).action,
-      'Take the final exam →',
     );
     assert.strictEqual(
       finalStepCard('review', 'c', words('en-GB')).action,
@@ -385,11 +373,12 @@ describe('final steps as tabs: guard', () => {
         name,
       );
     }
-    // the chapters: the card, never the exam nor the form
+    // the chapters: the exam chapter draws the exam part (as its tab), the
+    // review chapter is a card, never the form
     const chapter = read(path.join(pages, '$chapterSlug.tsx'));
     assert.match(
       chapter,
-      /const finalStepTab =\s*academy\.features\.finalSteps === 'tabs' \? finalStepOf\(chapter\) : null;/,
+      /const finalStep =\s*academy\.features\.finalSteps === 'tabs' \? finalStepOf\(chapter\) : null;\s*const finalStepTab = finalStep === 'review' \? finalStep : null;/,
     );
     assert.match(
       chapter,
@@ -400,13 +389,18 @@ describe('final steps as tabs: guard', () => {
       assert.match(
         chapter,
         new RegExp(
-          `\\{chapter\\.${flag} &&\\s*!finalStepTab &&\\s*\\(academy\\.features\\.diploma === 'browser'`,
+          `\\{chapter\\.${flag} &&\\s*\\(academy\\.features\\.diploma === 'browser'`,
         ),
         flag,
       );
     }
-    // the chapters keep the whole diploma (part 'all'), only when the final steps are chapters
-    assert.strictEqual(chapter.match(/<DiplomaPanel \/>/g)?.length, 2);
+    // the exam chapters: the exam part when the final steps are tabs, the
+    // whole diploma (part 'all') when they are chapters
+    assert.strictEqual(
+      chapter.match(/<DiplomaPanel part=\{finalStep \? 'exam' : 'all'\} \/>/g)
+        ?.length,
+      2,
+    );
     // the card and the pages draw no exam
     for (const name of [
       'final-step-card.tsx',

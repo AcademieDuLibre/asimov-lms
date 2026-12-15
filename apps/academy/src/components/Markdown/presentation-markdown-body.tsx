@@ -51,8 +51,12 @@ const PresentationMarkdownBody = ({
         li: ({ children }) => (
           <li className="my-1 body-16px last:mb-0">{children}</li>
         ),
-        ol: ({ children }) => (
-          <ol className="flex list-decimal flex-col pl-10 body-16px">
+        // A list keeps its first number (`3.` starts at 3)
+        ol: ({ children, start }) => (
+          <ol
+            start={start}
+            className="flex list-decimal flex-col pl-10 body-16px"
+          >
             {children}
           </ol>
         ),

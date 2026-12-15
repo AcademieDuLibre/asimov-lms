@@ -280,8 +280,6 @@
     "finalSteps": {
       "diploma": "Diplôme",
       "exam": "Examen",
-      "examAction": "Passer l’examen final →",
-      "examCard": "L’examen final et son résultat sont dans l’onglet « Examen », votre attestation dans l’onglet « Diplôme » une fois l’examen réussi.",
       "review": "Évaluation",
       "reviewAction": "Donner votre avis →",
       "reviewCard": "Dites-nous ce que vous avez pensé du cours : le formulaire est dans l’onglet « Évaluation »."

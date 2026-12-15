@@ -77,6 +77,12 @@ export default defineConfig({
     port: 8181,
     proxy: {
       '/api': `http://${process.env.DOCKER ? 'api' : 'localhost'}:3000`,
+      // The sitemap and the robots.txt that names it, served by the API as in
+      // production
+      '^/(robots\\.txt|sitemap\\.xml|sitemaps/)': {
+        target: `http://${process.env.DOCKER ? 'api' : 'localhost'}:3000`,
+        rewrite: (path) => `/api${path}`,
+      },
       '/cdn': {
         target: `http://${process.env.DOCKER ? 'cdn:80' : 'localhost:8080'}`,
       },

@@ -17,6 +17,8 @@ export * from './lib/proofreadings/services/index.js';
 export * from './lib/quizzes/questions/services/index.js';
 export * from './lib/resources/services/index.js';
 export * from './lib/search.js';
+// The sitemap, so that search engines find every page
+export * from './lib/sitemap/services/index.js';
 export * from './lib/translations/services/index.js';
 export * from './lib/tutorials/services/index.js';
 export * from './lib/videos/services/index.js';

@@ -81,6 +81,16 @@ export const courseQuizPool: boolean = getenv('COURSE_QUIZ_POOL', false);
  */
 export const demoAccounts: string = getenv('DEMO_ACCOUNTS', '');
 
+/**
+ * The sections of the content the sitemap leaves out, those the
+ * academy does not show (`SITEMAP_EXCLUDE=conferences,lectures`). Empty by
+ * default: every public page is listed.
+ */
+export const sitemapExclude: string[] = getenv('SITEMAP_EXCLUDE', '')
+  .split(',')
+  .map((section) => section.trim())
+  .filter(Boolean);
+
 // Readers' reports of an error on a page
 /**
  * Take readers' reports (`content.contentReports.challenge` and `create`).

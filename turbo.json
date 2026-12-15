@@ -54,7 +54,8 @@
     "LT_CLIENT_SECRET",
     "ALLOWED_DOWNLOAD_HOSTNAMES",
     "CONVERT_API_SECRET",
-    "ONLYOFFICE_URL"
+    "ONLYOFFICE_URL",
+    "SITEMAP_EXCLUDE"
   ],
   "tasks": {
     "//#lint": {},

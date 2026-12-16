@@ -32,7 +32,10 @@ export const SearchResult = ({ item }: SearchResultProps) => {
       target="_blank"
       rel="noreferrer"
     >
-      <div className="flex flex-col gap-1 md:gap-2">
+      {/* min-w-0 lets the column shrink inside the link, so a long unbroken
+          string in a snippet (a script in hexadecimal) wraps instead of
+          pushing the result out of the page */}
+      <div className="flex min-w-0 flex-col gap-1 break-words md:gap-2">
         <div className="flex gap-2.5 items-center">
           <TextTag
             mode="light"
@@ -45,14 +48,16 @@ export const SearchResult = ({ item }: SearchResultProps) => {
 
           {item.highlight.title ? (
             <div
-              className="body-base md:label"
+              className="min-w-0 body-base md:label"
               // biome-ignore lint/security/noDangerouslySetInnerHtml: html is sanitized
               dangerouslySetInnerHTML={{
                 __html: DOMPurify.sanitize(item.highlight.title?.snippet ?? ''),
               }}
             />
           ) : (
-            <div className="body-base md:label">{item.document.title}</div>
+            <div className="min-w-0 body-base md:label">
+              {item.document.title}
+            </div>
           )}
         </div>
 

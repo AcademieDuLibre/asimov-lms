@@ -5,6 +5,7 @@ import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TbCalendarMonth, TbSearch } from 'react-icons/tb';
 import { isSectionHidden } from '#src/brands/sections.ts';
+import { ReportFlag } from '#src/features/report/report-flag.tsx';
 import { useGreater } from '#src/hooks/use-greater.js';
 import { useSmaller } from '#src/hooks/use-smaller.js';
 import { AppContext } from '#src/providers/context.js';
@@ -29,6 +30,8 @@ export const MetaElements = ({ onClickLogin }: MetaElementsProps) => {
 
   return (
     <div className="flex flex-row place-items-center gap-6 md:gap-4 ml-auto max-lg:mx-auto">
+      {/* The report flag, on every page (nothing when off) */}
+      <ReportFlag />
       <Link to={`/${i18n.language}/search`}>
         <TbSearch size={24} strokeWidth={1.5} className="text-neutral-500" />
       </Link>

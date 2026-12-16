@@ -49,6 +49,9 @@ export interface EnvConfig {
   groq: GroqConfig;
   protectSyncRoute: boolean;
   courseQuizPool: boolean; // content.getCourseQuizQuestions served
+  contentReports: boolean; // content.contentReports challenge and create served
+  contentReportsSecret: string | null; // Signs content.contentReports challenges
+  contentReportsProxyHops: number; // Proxies appending to X-Forwarded-For
 }
 
 export interface OpenTimestampsConfig {

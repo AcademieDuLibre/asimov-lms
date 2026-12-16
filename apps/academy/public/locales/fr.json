@@ -345,6 +345,65 @@
       "seeInCourse": "Référence {{n}} : la voir dans le cours",
       "tab": "Sources",
       "title": "Sources et références"
+    },
+    "report": {
+      "flag": "Signaler un problème",
+      "pill": "Signaler",
+      "selecting": "Sélectionnez le passage sur la page",
+      "selected": "Passage sélectionné",
+      "back": "Revenir au formulaire",
+      "selectPassage": "Sélectionner un passage",
+      "changePassage": "Changer le passage",
+      "continue": "Continuer",
+      "cancel": "Annuler",
+      "title": "Vous avez repéré une erreur ?",
+      "intro": "Dites-le-nous et aidez-nous à améliorer ce cours.",
+      "introPage": "Dites-le-nous pour nous aider à améliorer ce site.",
+      "kind": "Quel est le problème ?",
+      "kindPlaceholder": "Choisissez une option",
+      "kinds": {
+        "typo": "Une faute de frappe ou d'orthographe",
+        "wrong": "Quelque chose est faux",
+        "unclear": "Ce n'est pas clair",
+        "translation": "Un problème de traduction",
+        "link": "Un lien ou une image cassés",
+        "bug": "Le site ne marche pas",
+        "other": "Autre chose"
+      },
+      "details": "Détails (facultatif)",
+      "detailsPlaceholder": "Qu'est-ce qui est faux, et qu'est-ce qui serait juste ?",
+      "email": "E-mail, si nous avons une question (facultatif)",
+      "emailPlaceholder": "nom@exemple.org",
+      "send": "Envoyer",
+      "sending": "Envoi…",
+      "close": "Fermer",
+      "thanks": "Merci ! Votre signalement est envoyé.",
+      "error": "Le signalement n'a pas pu être envoyé. Réessayez.",
+      "tooMany": "Trop de signalements pour le moment. Réessayez plus tard.",
+      "review": {
+        "title": "Signalements des lecteurs",
+        "menu": "Signalements",
+        "intro": "Ce que les lecteurs ont signalé sur le site, les plus récents d'abord. Changez le statut au fil de l'eau : un signalement corrigé ou fermé quitte la vue des ouverts.",
+        "views": {
+          "open": "Ouverts",
+          "fixed": "Corrigés",
+          "closed": "Fermés",
+          "all": "Tous"
+        },
+        "empty": "Aucun signalement ici.",
+        "status": "Statut",
+        "statuses": {
+          "new": "Nouveau",
+          "triaged": "Trié",
+          "accepted": "Accepté",
+          "fixed": "Corrigé",
+          "duplicate": "Doublon",
+          "rejected": "Rejeté",
+          "spam": "Spam"
+        },
+        "readers": "{{count}} lecteurs",
+        "statusError": "Le statut n'a pas pu être changé. Réessayez."
+      }
     }
   },
   "auth": {

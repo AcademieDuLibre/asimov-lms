@@ -1,6 +1,8 @@
 import { mergeTRPCRouters } from '../../trpc/index.js';
 
 import { blogsRouter } from './blogs.js';
+// Readers' reports of an error (content.contentReports.*)
+import { contentReportsRouter } from './content-reports.js';
 import { couponRouter } from './coupon.js';
 import { coursesRouter } from './courses.js';
 import { educatorContentRouter } from './educator-content.js';
@@ -19,6 +21,7 @@ import { videosRouter } from './videos.js';
 // Create the content router by merging all sub-routers
 export const contentRouter = mergeTRPCRouters(
   blogsRouter,
+  contentReportsRouter,
   couponRouter,
   coursesRouter,
   educatorContentRouter,

@@ -147,6 +147,13 @@ export interface Features {
    */
   glossaryBubbles: boolean;
   /**
+   * A reader may report an error in a chapter: a flag in the header, a
+   * « Report » pill on a selection, a short form (`src/features/report/`).
+   * The API takes reports with `CONTENT_REPORTS=true`. `false`: no flag, no
+   * pill.
+   */
+  contentReports: boolean;
+  /**
    * Origins serving the simulator engine, e.g. `https://simulator.example`.
    * A mission link to one of them opens the simulator beside the course;
    * empty: every mission link stays a plain link.
@@ -200,6 +207,7 @@ export const DEFAULT_FEATURES: Features = {
   sources: false,
   furtherReading: false,
   glossaryBubbles: false,
+  contentReports: false,
   simulatorOrigins: [],
   mentor: true,
 };

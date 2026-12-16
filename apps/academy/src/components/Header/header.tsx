@@ -1,5 +1,6 @@
 import { cn } from '@blms/ui';
 import { type ReactNode, useState } from 'react';
+import { ReportForms } from '#src/features/report/report-flag.tsx';
 import { useDisclosure } from '#src/hooks/use-disclosure.ts';
 import { AuthModal } from '../AuthModals/auth-modal.tsx';
 import { AuthModalState } from '../AuthModals/props.ts';
@@ -67,6 +68,9 @@ export const Header = ({
           initialState={authMode}
         />
       )}
+
+      {/* The report form, opened by the flag (nothing when off) */}
+      <ReportForms />
     </header>
   );
 };

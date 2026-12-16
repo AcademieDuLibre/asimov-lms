@@ -2336,6 +2336,61 @@ export const contentProofreadingContributor = content.table(
   ],
 );
 
+// Readers' reports of an error on a page (`content.contentReports`): its
+// path, and on a chapter the course and chapter ids. Status: new, triaged,
+// accepted, fixed, duplicate, rejected, spam. The ids are kept without a
+// foreign key so a report outlives the chapter.
+export const contentReports = content.table(
+  'content_reports',
+  (t) => ({
+    id: t.uuid().primaryKey().defaultRandom(),
+    createdAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
+    updatedAt: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
+    status: t.text().default('new').notNull(),
+    page: t.text().notNull(),
+    courseId: t.text(),
+    chapterId: t.text(),
+    language: t.text().notNull(),
+    kind: t.text().notNull(),
+    passageText: t.text(),
+    passageBefore: t.text(),
+    passageAfter: t.text(),
+    details: t.text(),
+    email: t.text(),
+    contentHash: t.text(),
+    device: t.text().notNull(),
+    userId: t.uuid().references(() => usersAccounts.uid, {
+      onDelete: 'set null',
+    }),
+    ipHash: t.text(),
+    count: t.integer().default(1).notNull(),
+  }),
+  (table) => [
+    index().on(table.chapterId, table.status),
+    index().on(table.status),
+  ],
+);
+
+// The status history of a report, written by the review side.
+export const contentReportEvents = content.table(
+  'content_report_events',
+  (t) => ({
+    id: t.uuid().primaryKey().defaultRandom(),
+    reportId: t
+      .uuid()
+      .notNull()
+      .references(() => contentReports.id, { onDelete: 'cascade' }),
+    at: t.timestamp({ withTimezone: true }).defaultNow().notNull(),
+    fromStatus: t.text(),
+    toStatus: t.text().notNull(),
+    byUserId: t.uuid().references(() => usersAccounts.uid, {
+      onDelete: 'set null',
+    }),
+    note: t.text(),
+  }),
+  (table) => [index().on(table.reportId)],
+);
+
 export const notificationTypeEnum = pgNativeEnum(
   'notification_type',
   NotificationType,

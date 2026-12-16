@@ -72,6 +72,31 @@ export const requestLogging: boolean = getenv('REQUEST_LOGGING', false);
  */
 export const courseQuizPool: boolean = getenv('COURSE_QUIZ_POOL', false);
 
+// Readers' reports of an error on a page
+/**
+ * Take readers' reports (`content.contentReports.challenge` and `create`).
+ * Off unless `CONTENT_REPORTS=true`.
+ */
+export const contentReports: boolean = getenv('CONTENT_REPORTS', false);
+
+/**
+ * Signs the proof-of-work challenges of `content.contentReports`. Unset, each
+ * API process draws its own random secret.
+ */
+export const contentReportsSecret: string | null = getenv(
+  'CONTENT_REPORTS_SECRET',
+  null,
+);
+
+/**
+ * The proxies in front of the API that append to `X-Forwarded-For`, for the
+ * reports' per-IP limits. Unset (0), the limits key on Express's `req.ip`.
+ */
+export const contentReportsProxyHops: number = getenv(
+  'CONTENT_REPORTS_PROXY_HOPS',
+  0,
+);
+
 /**
  * Real application domain (without trailing slash)
  */

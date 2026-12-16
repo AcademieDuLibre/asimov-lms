@@ -50,6 +50,9 @@ services:
       # Read by apps/api/src/config.ts and packages/*; passed through from .env.
       ALLOWED_DOWNLOAD_HOSTNAMES:
       CDN_PATH:
+      CONTENT_REPORTS:
+      CONTENT_REPORTS_PROXY_HOPS:
+      CONTENT_REPORTS_SECRET:
       CONVERT_API_SECRET:
       COURSE_QUIZ_POOL:
       DATA_REPOSITORY_BRANCH:

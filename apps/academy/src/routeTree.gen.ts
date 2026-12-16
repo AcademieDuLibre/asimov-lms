@@ -69,6 +69,7 @@ import { Route as LangDashboardProfessorTutorialsRouteImport } from './routes/$l
 import { Route as LangDashboardAdministrationTutorialsRouteImport } from './routes/$lang/dashboard/administration/tutorials';
 import { Route as LangDashboardAdministrationTranslationPanelRouteImport } from './routes/$lang/dashboard/administration/translation-panel';
 import { Route as LangDashboardAdministrationRoleRouteImport } from './routes/$lang/dashboard/administration/role';
+import { Route as LangDashboardAdministrationContentReportsRouteImport } from './routes/$lang/dashboard/administration/content-reports';
 import { Route as LangDashboardAdministrationCouponsRouteImport } from './routes/$lang/dashboard/administration/coupons';
 import { Route as LangDashboardAdministrationCareersRouteImport } from './routes/$lang/dashboard/administration/careers';
 import { Route as LangDashboardAdministrationBookingsRouteImport } from './routes/$lang/dashboard/administration/bookings';
@@ -450,6 +451,12 @@ const LangDashboardAdministrationRoleRoute =
     path: '/$lang/dashboard/administration/role',
     getParentRoute: () => rootRouteImport,
   } as any);
+const LangDashboardAdministrationContentReportsRoute =
+  LangDashboardAdministrationContentReportsRouteImport.update({
+    id: '/$lang/dashboard/administration/content-reports',
+    path: '/$lang/dashboard/administration/content-reports',
+    getParentRoute: () => rootRouteImport,
+  } as any);
 const LangDashboardAdministrationCouponsRoute =
   LangDashboardAdministrationCouponsRouteImport.update({
     id: '/$lang/dashboard/administration/coupons',
@@ -775,6 +782,7 @@ export interface FileRoutesByFullPath {
   '/$lang/validate-email/$token': typeof LangMiscValidateEmailTokenRoute;
   '/$lang/dashboard/administration/bookings': typeof LangDashboardAdministrationBookingsRoute;
   '/$lang/dashboard/administration/careers': typeof LangDashboardAdministrationCareersRoute;
+  '/$lang/dashboard/administration/content-reports': typeof LangDashboardAdministrationContentReportsRoute;
   '/$lang/dashboard/administration/coupons': typeof LangDashboardAdministrationCouponsRoute;
   '/$lang/dashboard/administration/role': typeof LangDashboardAdministrationRoleRoute;
   '/$lang/dashboard/administration/translation-panel': typeof LangDashboardAdministrationTranslationPanelRouteWithChildren;
@@ -884,6 +892,7 @@ export interface FileRoutesByTo {
   '/$lang/validate-email/$token': typeof LangMiscValidateEmailTokenRoute;
   '/$lang/dashboard/administration/bookings': typeof LangDashboardAdministrationBookingsRoute;
   '/$lang/dashboard/administration/careers': typeof LangDashboardAdministrationCareersRoute;
+  '/$lang/dashboard/administration/content-reports': typeof LangDashboardAdministrationContentReportsRoute;
   '/$lang/dashboard/administration/coupons': typeof LangDashboardAdministrationCouponsRoute;
   '/$lang/dashboard/administration/role': typeof LangDashboardAdministrationRoleRoute;
   '/$lang/dashboard/administration/translation-panel': typeof LangDashboardAdministrationTranslationPanelRouteWithChildren;
@@ -994,6 +1003,7 @@ export interface FileRoutesById {
   '/$lang/_misc/validate-email/$token': typeof LangMiscValidateEmailTokenRoute;
   '/$lang/dashboard/administration/bookings': typeof LangDashboardAdministrationBookingsRoute;
   '/$lang/dashboard/administration/careers': typeof LangDashboardAdministrationCareersRoute;
+  '/$lang/dashboard/administration/content-reports': typeof LangDashboardAdministrationContentReportsRoute;
   '/$lang/dashboard/administration/coupons': typeof LangDashboardAdministrationCouponsRoute;
   '/$lang/dashboard/administration/role': typeof LangDashboardAdministrationRoleRoute;
   '/$lang/dashboard/administration/translation-panel': typeof LangDashboardAdministrationTranslationPanelRouteWithChildren;
@@ -1105,6 +1115,7 @@ export interface FileRouteTypes {
     | '/$lang/validate-email/$token'
     | '/$lang/dashboard/administration/bookings'
     | '/$lang/dashboard/administration/careers'
+    | '/$lang/dashboard/administration/content-reports'
     | '/$lang/dashboard/administration/coupons'
     | '/$lang/dashboard/administration/role'
     | '/$lang/dashboard/administration/translation-panel'
@@ -1214,6 +1225,7 @@ export interface FileRouteTypes {
     | '/$lang/validate-email/$token'
     | '/$lang/dashboard/administration/bookings'
     | '/$lang/dashboard/administration/careers'
+    | '/$lang/dashboard/administration/content-reports'
     | '/$lang/dashboard/administration/coupons'
     | '/$lang/dashboard/administration/role'
     | '/$lang/dashboard/administration/translation-panel'
@@ -1323,6 +1335,7 @@ export interface FileRouteTypes {
     | '/$lang/_misc/validate-email/$token'
     | '/$lang/dashboard/administration/bookings'
     | '/$lang/dashboard/administration/careers'
+    | '/$lang/dashboard/administration/content-reports'
     | '/$lang/dashboard/administration/coupons'
     | '/$lang/dashboard/administration/role'
     | '/$lang/dashboard/administration/translation-panel'
@@ -1433,6 +1446,7 @@ export interface RootRouteChildren {
   LangMiscValidateEmailTokenRoute: typeof LangMiscValidateEmailTokenRoute;
   LangDashboardAdministrationBookingsRoute: typeof LangDashboardAdministrationBookingsRoute;
   LangDashboardAdministrationCareersRoute: typeof LangDashboardAdministrationCareersRoute;
+  LangDashboardAdministrationContentReportsRoute: typeof LangDashboardAdministrationContentReportsRoute;
   LangDashboardAdministrationCouponsRoute: typeof LangDashboardAdministrationCouponsRoute;
   LangDashboardAdministrationRoleRoute: typeof LangDashboardAdministrationRoleRoute;
   LangDashboardAdministrationTranslationPanelRoute: typeof LangDashboardAdministrationTranslationPanelRouteWithChildren;
@@ -1904,6 +1918,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangDashboardAdministrationRoleRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/$lang/dashboard/administration/content-reports': {
+      id: '/$lang/dashboard/administration/content-reports';
+      path: '/$lang/dashboard/administration/content-reports';
+      fullPath: '/$lang/dashboard/administration/content-reports';
+      preLoaderRoute: typeof LangDashboardAdministrationContentReportsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/$lang/dashboard/administration/coupons': {
       id: '/$lang/dashboard/administration/coupons';
       path: '/$lang/dashboard/administration/coupons';
@@ -2365,6 +2386,8 @@ const rootRouteChildren: RootRouteChildren = {
     LangDashboardAdministrationBookingsRoute,
   LangDashboardAdministrationCareersRoute:
     LangDashboardAdministrationCareersRoute,
+  LangDashboardAdministrationContentReportsRoute:
+    LangDashboardAdministrationContentReportsRoute,
   LangDashboardAdministrationCouponsRoute:
     LangDashboardAdministrationCouponsRoute,
   LangDashboardAdministrationRoleRoute: LangDashboardAdministrationRoleRoute,

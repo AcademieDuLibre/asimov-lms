@@ -6,7 +6,7 @@ import { cva } from 'class-variance-authority';
 import { type JSX, useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { IconType } from 'react-icons/lib';
-import { TbPointFilled } from 'react-icons/tb';
+import { TbFlag, TbPointFilled } from 'react-icons/tb';
 import BookCover from '#src/assets/icons/pixelated/navbar/book_cover.svg?react';
 import BookOpen from '#src/assets/icons/pixelated/navbar/book_open.svg?react';
 import Discount from '#src/assets/icons/pixelated/navbar/discount.svg?react';
@@ -21,6 +21,7 @@ import Replay from '#src/assets/icons/pixelated/navbar/replay.svg?react';
 import Target from '#src/assets/icons/pixelated/navbar/target.svg?react';
 import TasksList from '#src/assets/icons/pixelated/navbar/tasks_list.svg?react';
 import Ticket from '#src/assets/icons/pixelated/navbar/ticket.svg?react';
+import { academy } from '#src/brands/academy.ts';
 import { isSectionHidden } from '#src/brands/sections.ts';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { AppContext } from '#src/providers/context.tsx';
@@ -373,6 +374,20 @@ export const SideBarContent = ({
             isSidebarOpen={isSidebarOpen}
             isMain
           />
+          {/* Readers' reports, when the option is on */}
+          {academy.features.contentReports && (
+            <SideBarItem
+              icon={TbFlag}
+              iconColor="orange"
+              label={t('features.report.review.menu')}
+              link="/dashboard/administration/content-reports"
+              isActive={window.location.pathname.includes(
+                '/dashboard/administration/content-reports',
+              )}
+              isSidebarOpen={isSidebarOpen}
+              isMain
+            />
+          )}
           {canAccess(UserRole.Admin, UserPermission.EducatorContent)(user) ? (
             <SideBarItem
               icon={EducatorContentOrange}

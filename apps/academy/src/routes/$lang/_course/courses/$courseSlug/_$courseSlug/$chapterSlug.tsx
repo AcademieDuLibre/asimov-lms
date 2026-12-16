@@ -31,6 +31,7 @@ import { DiplomaPanel } from '#src/features/diploma/diploma-page.tsx';
 import { FinalStepCard } from '#src/features/final-steps/final-step-card.tsx';
 import { finalStepOf } from '#src/features/final-steps/final-steps.ts';
 import { FeatureToolSlot } from '#src/features/hooks.tsx';
+import { ReportArea } from '#src/features/report/report-area.tsx';
 // The sources feature's numbers in the text
 import { useSourceMarks } from '#src/features/sources/source-marks.tsx';
 import { useDisclosure } from '#src/hooks/use-disclosure.ts';
@@ -355,14 +356,22 @@ const MarkdownContent = memo(
     const sourceMarks = useSourceMarks(chapter); // None when off
     return (
       <Suspense fallback={<Loader size={'s'} />}>
-        <CoursesMarkdownBody
+        {/* A passage of the text can be reported (only `children` when off) */}
+        <ReportArea
+          courseId={chapter.course.id}
+          chapterId={chapter.chapterId}
+          language={chapter.language}
           content={chapter.rawContent}
-          assetPrefix={cdnUrl(`courses/${chapter.course.index}`)}
-          supportInlineLatex={COURSES_WITH_INLINE_LATEX_SUPPORT.includes(
-            chapter.course.id,
-          )}
-          extension={sourceMarks} // The sources feature's numbers
-        />
+        >
+          <CoursesMarkdownBody
+            content={chapter.rawContent}
+            assetPrefix={cdnUrl(`courses/${chapter.course.index}`)}
+            supportInlineLatex={COURSES_WITH_INLINE_LATEX_SUPPORT.includes(
+              chapter.course.id,
+            )}
+            extension={sourceMarks} // The sources feature's numbers
+          />
+        </ReportArea>
       </Suspense>
     );
   },

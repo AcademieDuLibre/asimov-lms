@@ -47,11 +47,12 @@ export type Stage =
 /**
  * Which part of the diploma a host shows. `'all'`: everything in one place
  * (the diploma tab or the exam chapter, when the final steps are chapters).
- * When they are tabs (`../final-steps/`), the exam tab shows `'exam'`
- * (presentation, exam, result, and the practice test of `practice.ts`)
- * and the diploma tab `'certificate'`
+ * When they are tabs (`../final-steps/`), the exam tab and the exam chapter
+ * show `'exam'` (presentation, exam, result, and the practice test of
+ * `practice.ts`) and the diploma tab `'certificate'`
  * (name, certificate, or a lock while the exam is not passed): the exam is
- * never drawn by the diploma tab, the certificate never by the exam tab.
+ * never drawn by the diploma tab, the certificate never by the exam tab or
+ * chapter.
  */
 export type DiplomaPart = 'all' | 'exam' | 'certificate';
 

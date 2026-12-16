@@ -78,8 +78,11 @@ const mentorMarkdownComponents: Components = {
   ul: ({ children }) => (
     <ul className="list-disc pl-4 mb-2 last:mb-0">{children}</ul>
   ),
-  ol: ({ children }) => (
-    <ol className="list-decimal pl-4 mb-2 last:mb-0">{children}</ol>
+  // A list keeps its first number (`3.` starts at 3)
+  ol: ({ children, start }) => (
+    <ol start={start} className="list-decimal pl-4 mb-2 last:mb-0">
+      {children}
+    </ol>
   ),
   li: ({ children }) => <li className="mb-1 last:mb-0">{children}</li>,
   table: ({ children }) => (

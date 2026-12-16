@@ -635,7 +635,7 @@ describe('diploma in the browser: guard', () => {
       assert.match(
         chapter,
         new RegExp(
-          `academy\\.features\\.diploma === 'browser' \\? \\(\\s*<DiplomaPanel />\\s*\\) : \\(\\s*<${workflow} `,
+          `academy\\.features\\.diploma === 'browser' \\? \\(\\s*<DiplomaPanel part=\\{finalStep \\? 'exam' : 'all'\\} />\\s*\\) : \\(\\s*<${workflow} `,
         ),
         workflow,
       );

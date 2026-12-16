@@ -54,8 +54,12 @@ const GlossaryMarkdownBody = ({
             {children}
           </li>
         ),
-        ol: ({ children }) => (
-          <ol className="flex list-decimal flex-col pl-4 md:pl-10 text-base text-black py-1">
+        // A list keeps its first number (`3.` starts at 3)
+        ol: ({ children, start }) => (
+          <ol
+            start={start}
+            className="flex list-decimal flex-col pl-4 md:pl-10 text-base text-black py-1"
+          >
             {children}
           </ol>
         ),

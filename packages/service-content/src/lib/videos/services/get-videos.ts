@@ -40,6 +40,10 @@ export const getVideosQuery = (id: string, language?: string) => {
         ) OR (
           NOT EXISTS(SELECT 1 FROM content.videos_localized vl2 WHERE vl2.id = v.id AND vl2.language = LOWER(${language})) AND
           vl.language = 'en'
+        ) OR (
+          -- A video recorded in one language only (often the course's original) is shown rather than nothing
+          NOT EXISTS(SELECT 1 FROM content.videos_localized vl2 WHERE vl2.id = v.id AND vl2.language IN (LOWER(${language}), 'en')) AND
+          vl.language = c.original_language
         )
       )`
           : sql``

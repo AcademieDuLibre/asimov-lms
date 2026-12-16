@@ -22,8 +22,9 @@ import { certificateText, diplomaText } from './text.ts';
  * grading, progress and the certificate stay in the browser.
  *
  * `part` (`flow.ts`): `'all'` (default) when the final steps are chapters;
- * `'exam'` only for the exam tab, `'certificate'` only for the
- * diploma tab when they are tabs. The two tabs lead to each other.
+ * when they are tabs, `'exam'` for the exam tab and the exam chapter (both
+ * share the same saved progress), `'certificate'` only for the diploma tab.
+ * The exam and diploma tabs lead to each other.
  */
 export const DiplomaPanel = ({ part = 'all' }: { part?: DiplomaPart }) => {
   const navigate = useNavigate();

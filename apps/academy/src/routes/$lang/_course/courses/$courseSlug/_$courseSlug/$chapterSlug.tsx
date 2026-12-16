@@ -529,9 +529,12 @@ function CourseChapter() {
     }
   }
 
-  // The review and exam chapters are cards to their tabs (feature `finalSteps`)
-  const finalStepTab =
+  // Final steps as tabs (feature `finalSteps`): the exam chapter shows the
+  // exam, as its tab does, for a reader who follows the course to its end;
+  // the review chapter is a card to its tab
+  const finalStep =
     academy.features.finalSteps === 'tabs' ? finalStepOf(chapter) : null;
+  const finalStepTab = finalStep === 'review' ? finalStep : null;
 
   const isSpecialChapter =
     chapter?.isCourseReview ||
@@ -806,9 +809,8 @@ function CourseChapter() {
                     </div>
                   )}
                   {chapter.isCourseExam &&
-                    !finalStepTab &&
                     (academy.features.diploma === 'browser' ? (
-                      <DiplomaPanel />
+                      <DiplomaPanel part={finalStep ? 'exam' : 'all'} />
                     ) : (
                       <CourseExamWorkflow chapter={chapter} />
                     ))}
@@ -816,9 +818,8 @@ function CourseChapter() {
                     <CourseConclusion chapter={chapter} />
                   )}
                   {chapter.isSingleTrialExam &&
-                    !finalStepTab &&
                     (academy.features.diploma === 'browser' ? (
-                      <DiplomaPanel />
+                      <DiplomaPanel part={finalStep ? 'exam' : 'all'} />
                     ) : (
                       <SingleTrialExamWorkflow chapter={chapter} />
                     ))}
@@ -854,7 +855,7 @@ function CourseChapter() {
                     </div>
                   )}
 
-                  {(!isSpecialChapter || finalStepTab) && // a card chapter goes on too
+                  {(!isSpecialChapter || finalStep) && // the final steps go on too
                     !displayLiveSection &&
                     displayNext && <BottomButton chapter={chapter} />}
                 </div>

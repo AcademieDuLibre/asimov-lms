@@ -98,6 +98,7 @@ function NewsletterDetail() {
 
       {newsletter && (
         <ResourceDetails
+          resourceId={params.newsletterId}
           title={newsletter.title}
           subtitle={newsletter.author}
           language={newsletter.language}

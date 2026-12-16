@@ -486,6 +486,41 @@
     "bookLinks": {
       "buy": "Where to buy",
       "download": "Download"
+    },
+    "library": {
+      "title": "My library",
+      "intro": "The courses, tutorials and resources you kept for later.",
+      "add": "Add to my library",
+      "remove": "Remove from my library",
+      "added": "Added to your library",
+      "error": "Something went wrong, please try again.",
+      "full": "Your library is full: remove an item to keep a new one.",
+      "loadError": "Your library could not be loaded. Please try again.",
+      "empty": "Nothing here yet",
+      "emptyHint": "Press the bookmark on a course, a tutorial or a resource to keep it here.",
+      "browseCourses": "Browse the courses",
+      "browseTutorials": "Browse the tutorials",
+      "browseResources": "Browse the resources",
+      "filters": {
+        "all": "All",
+        "course": "Courses",
+        "tutorial": "Tutorials",
+        "resource": "Resources"
+      },
+      "kinds": {
+        "course": "Course",
+        "tutorial": "Tutorial"
+      },
+      "categories": {
+        "books": "Book",
+        "channels": "YouTube channel",
+        "conferences": "Conference",
+        "movies": "Film",
+        "newsletters": "Newsletter",
+        "papers": "Research paper",
+        "podcasts": "Podcast",
+        "projects": "Project"
+      }
     }
   },
   "auth": {

@@ -40,6 +40,7 @@ import { AuthorCard } from '#src/components/author-card.tsx';
 import { LinkRenderer } from '#src/components/Markdown/Renderers/link-renderer.tsx';
 import { PageLayout } from '#src/components/page-layout.tsx';
 import { ProfessorCardReduced } from '#src/components/professor-card.tsx';
+import { LibraryButton } from '#src/features/library/library-button.tsx';
 import { useCourseFeatureData } from '#src/features/use-course-feature-data.ts';
 import { useDisclosure } from '#src/hooks/use-disclosure.js';
 import { CourseCurriculum } from '#src/patterns/course-curriculum.tsx';
@@ -275,6 +276,11 @@ function CourseDetails() {
           <h1 className="text-neutral-1000 max-md:text-center title-large-sb-24px md:display-large-med-48px">
             {course.name}
           </h1>
+          {/* The library's bookmark, when the option is on */}
+          <LibraryButton
+            item={{ id: course.id, kind: 'course' }}
+            className="max-md:mx-auto max-md:mt-3 md:mr-auto"
+          />
           {course.hasLogo ? (
             <Image
               src={assetUrl(

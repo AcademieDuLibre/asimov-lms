@@ -83,6 +83,7 @@ function Podcast() {
       )}
       {podcast && (
         <ResourceDetails
+          resourceId={params.podcastId}
           title={podcast.name}
           subtitle={`${podcast.host}`}
           language={podcast.language}

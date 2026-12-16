@@ -16,6 +16,7 @@ import { AuthorCard } from '#src/components/author-card.tsx';
 import { PageLayout } from '#src/components/page-layout.tsx';
 import { professorHasTipsAvailable } from '#src/components/professor-card.tsx';
 import { ProofreadingDesktop } from '#src/components/proofreading-progress.js';
+import { LibraryButton } from '#src/features/library/library-button.tsx';
 import { TutorialSubcategoryBar } from '#src/features/tutorial-nav/tutorial-subcategory-bar.tsx';
 import { useDisclosure } from '#src/hooks/use-disclosure.js';
 import { useNavigateMisc } from '#src/hooks/use-navigate-misc.ts';
@@ -99,6 +100,11 @@ const Header = ({ tutorial }: { tutorial: GetTutorialResponse }) => {
             className="shrink-0"
           />
         ) : null}
+        {/* The library's bookmark, when the option is on */}
+        <LibraryButton
+          item={{ id: tutorial.id, kind: 'tutorial' }}
+          className="md:ml-auto"
+        />
       </section>
 
       {tutorial.lastUpdateContent ? (

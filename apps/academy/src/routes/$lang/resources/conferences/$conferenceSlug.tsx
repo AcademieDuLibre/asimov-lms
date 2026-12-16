@@ -183,6 +183,7 @@ function Conference() {
       {conference && (
         <>
           <ResourceDetails
+            resourceId={params.conferenceId}
             title={conference.name}
             imgSrc={resourceImgUrl(conference)}
             subtitle={`${conference.location} · ${conference.year}`}

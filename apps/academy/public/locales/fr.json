@@ -481,6 +481,41 @@
     "bookLinks": {
       "buy": "Où l'acheter",
       "download": "Télécharger"
+    },
+    "library": {
+      "title": "Ma bibliothèque",
+      "intro": "Les cours, tutoriels et ressources que vous avez gardés pour plus tard.",
+      "add": "Ajouter à ma bibliothèque",
+      "remove": "Retirer de ma bibliothèque",
+      "added": "Ajouté à votre bibliothèque",
+      "error": "Une erreur est survenue, réessayez.",
+      "full": "Votre bibliothèque est pleine : retirez un élément pour en garder un nouveau.",
+      "loadError": "Votre bibliothèque n’a pas pu être chargée. Réessayez.",
+      "empty": "Rien pour l’instant",
+      "emptyHint": "Appuyez sur le signet d’un cours, d’un tutoriel ou d’une ressource pour le garder ici.",
+      "browseCourses": "Voir les cours",
+      "browseTutorials": "Voir les tutoriels",
+      "browseResources": "Voir les ressources",
+      "filters": {
+        "all": "Tout",
+        "course": "Cours",
+        "tutorial": "Tutoriels",
+        "resource": "Ressources"
+      },
+      "kinds": {
+        "course": "Cours",
+        "tutorial": "Tutoriel"
+      },
+      "categories": {
+        "books": "Livre",
+        "channels": "Chaîne YouTube",
+        "conferences": "Conférence",
+        "movies": "Film",
+        "newsletters": "Newsletter",
+        "papers": "Article de recherche",
+        "podcasts": "Podcast",
+        "projects": "Projet"
+      }
     }
   },
   "auth": {

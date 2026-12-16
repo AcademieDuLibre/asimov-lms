@@ -19,7 +19,7 @@ One code base, several academies. Each academy is a folder here: `<id>/config.ts
   (`packages/ui/src/brand/planb.ts`), except its sentence, which only goes with its name.
 - `features`: Plan ₿ sections on/off (`sections`), the course tab row (`courseTabs`), `diploma`, `finalSteps`,
   `quoteStyle`, `imageStyle` (chapter images fitted to the screen), `coverStyle`, `tutorialNav`, the `book`, `aiPack`, `sources` and `furtherReading` tabs,
-  `simulatorOrigins`, the chapter's `glossaryBubbles` (a glossary word explains itself in a bubble), the chapter `mentor` (an AI chat; upstream shows it on test environments only), `contentReports` (a reader reports an error on a page; admins review the reports), `accountDeletion` (a user deletes the account from the settings), and `teacherPage` and `teacherGuide` (Plan ₿'s teacher page, a guide to propose a course, or none). Every one is documented in `schema.ts`; every default is Plan ₿ Academy's behaviour.
+  `simulatorOrigins`, the chapter's `glossaryBubbles` (a glossary word explains itself in a bubble), the chapter `mentor` (an AI chat; upstream shows it on test environments only), `contentReports` (a reader reports an error on a page; admins review the reports), `accountDeletion` (a user deletes the account from the settings), `teacherPage` and `teacherGuide` (Plan ₿'s teacher page, a guide to propose a course, or none), and `library` (bookmarks and a « My library » page). Every one is documented in `schema.ts`; every default is Plan ₿ Academy's behaviour.
 
 ## Which academy is built
 

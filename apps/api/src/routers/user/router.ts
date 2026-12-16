@@ -68,6 +68,7 @@ import { userCalendarRouter } from './calendar.js';
 import { userCareerRouter } from './career.js';
 import { userCoursesRouter } from './courses.js';
 import { userEventsRouter } from './events.js';
+import { userLibraryRouter } from './library.js';
 import { userNotificationsRouter } from './notifications.js';
 import { userTranslationRouter } from './translation.js';
 import { userTutorialsRouter } from './tutorials.js';
@@ -293,6 +294,9 @@ export const userRouter = createTRPCRouter({
       uid: session.uid,
     };
   }),
+
+  // The library, served when `LIBRARY` is on
+  library: userLibraryRouter,
 
   getUsersRoles: superadminProcedure
     .input(

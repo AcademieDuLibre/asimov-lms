@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { BookLinks } from '#src/features/book-links/book-links.tsx';
 import { getNameAndIdFromUrl } from '#src/services/utils.tsx';
 import { assetUrl, trpc } from '#src/utils/index.js';
 import { useShuffleSuggestedContent } from '#src/utils/resources-hook.ts';
@@ -81,6 +82,12 @@ function Book() {
           <ResourceDetails
             title={book.title}
             subtitle={`${book.author} • ${book.publicationYear}`}
+            button={
+              <BookLinks
+                shopUrl={book.shopUrl}
+                downloadUrl={book.downloadUrl}
+              />
+            }
             tags={book.tags}
             imgSrc={book.cover ? assetUrl(book.path, book.cover) : ''}
             abstract={book.description || ''}

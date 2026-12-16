@@ -11,6 +11,9 @@ import type { Brand } from './types.ts';
 
 export const siteName: Brand['siteName'] = 'Plan ₿ Academy';
 
+export const description: Brand['description'] =
+  "Let's build together the Bitcoin educational layer";
+
 export const logo: Brand['logo'] = { black: logoBlack, white: logoWhite };
 
 // The full logo stays in the header when the sidebar is folded.

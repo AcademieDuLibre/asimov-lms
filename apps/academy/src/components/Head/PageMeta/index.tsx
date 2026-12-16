@@ -15,7 +15,7 @@ interface PageMetaProps {
 
 const PageMeta = ({
   title = SITE_NAME,
-  description = "Let's build together the Bitcoin educational layer",
+  description = brand.description ?? undefined,
   type = 'website',
   imageSrc = '/share-default.png',
 }: PageMetaProps) => {

@@ -1,3 +1,6 @@
+import { firstRow } from '@blms/database';
+import type { SiteConfig } from '@blms/types';
+
 import { createGetBlog } from './blogs/services/get-blog.js';
 import { createGetCourseChapterMeta } from './courses/services/get-course-chapter-meta.js';
 import { createGetCourseMeta } from './courses/services/get-course-meta.js';
@@ -5,6 +8,7 @@ import { createGetCertificateImgKeyByExamAttemptId } from './courses/services/ge
 import type { Dependencies } from './dependencies.js';
 import { createGetEducatorContent } from './educator-content/services/get-educator-content.js';
 import { createGetEvent } from './events/services/get-event.js';
+import { getProfessorQuery } from './professors/queries/get-professor.js';
 import { createGetBook } from './resources/services/get-book.js';
 import { createGetConferenceMeta } from './resources/services/get-conference-meta.js';
 import { createGetGlossaryWord } from './resources/services/get-glossary-word.js';
@@ -49,17 +53,10 @@ interface Metadata {
 const DEFAULT_IMAGE = '/share-default.png';
 const SHARE_PAPER_IMAGE = '/share-paper.png';
 
-const DEFAULT: Metadata = {
+/** Plan ₿ Academy's name and sentence, when the instance sets none. */
+const PLANB_SITE: SiteConfig = {
+  name: 'Plan ₿ Academy',
   description: "Let's build together the Bitcoin educational layer",
-  image: DEFAULT_IMAGE,
-  lang: 'en',
-  title: 'Plan ₿ Academy',
-};
-
-const defaultMeta = (lang: string): Metadata => ({ ...DEFAULT, lang });
-const defaultOnError = (lang: string) => (err: Error) => {
-  console.error('Error resolving metadata:', err?.message);
-  return defaultMeta(lang);
 };
 
 const ellipsis = (text: string, length = 200) =>
@@ -73,21 +70,49 @@ const escapeHtml = (value: string) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
 
-const meta = (
-  title?: string | null,
-  description?: string | null,
-  image?: string | null,
-  lang = 'en',
-) => ({
-  description: ellipsis(
-    description?.replaceAll(/<[^>]*>?/gm, '') || DEFAULT.description,
-  ),
-  image: image || DEFAULT_IMAGE,
-  lang,
-  title: title || DEFAULT.title,
-});
+/**
+ * What `/api/metadata` answers for a URL: the card a shared link shows, or
+ * an empty title when the page has none of its own. A card without a title
+ * (a diploma) takes the instance's name and sentence (`site`); a card
+ * without a picture, the share picture served at `/share-default.png`.
+ */
+export const createGetMetadata = (
+  dependencies: Dependencies,
+  site: SiteConfig = PLANB_SITE,
+) => {
+  const DEFAULT: Metadata = {
+    description: site.description ?? '',
+    image: DEFAULT_IMAGE,
+    lang: 'en',
+    title: site.name,
+  };
 
-export const createGetMetadata = (dependencies: Dependencies) => {
+  // A page without a card of its own: an empty title, and the page keeps
+  // the academy's card (the one its build wrote into index.html).
+  const defaultMeta = (lang: string): Metadata => ({
+    ...DEFAULT,
+    lang,
+    title: '',
+  });
+  const defaultOnError = (lang: string) => (err: Error) => {
+    console.error('Error resolving metadata:', err?.message);
+    return defaultMeta(lang);
+  };
+
+  // A page's card: without a description of its own it has no sentence,
+  // never the instance's under another page's title.
+  const meta = (
+    title?: string | null,
+    description?: string | null,
+    image?: string | null,
+    lang = 'en',
+  ) => ({
+    description: ellipsis(description?.replaceAll(/<[^>]*>?/gm, '') || ''),
+    image: image || DEFAULT_IMAGE,
+    lang,
+    title: title || DEFAULT.title,
+  });
+
   // courses
   const getCourseMeta = createGetCourseMeta(dependencies);
   const getChapterMeta = createGetCourseChapterMeta(dependencies);
@@ -366,6 +391,37 @@ export const createGetMetadata = (dependencies: Dependencies) => {
     );
   };
 
+  // A teacher's page: their name, short bio and picture, in the page's
+  // language when they have one.
+  const getProfessorMetadata = async (
+    lang: string,
+    parts: string[],
+  ): Promise<Metadata> => {
+    const id = extractUUID(parts.shift() || '');
+    if (!id) {
+      return defaultMeta(lang);
+    }
+
+    // else their English bio, else any
+    const professor =
+      (await dependencies.postgres
+        .exec(getProfessorQuery(id, lang))
+        .then(firstRow)) ??
+      (await dependencies.postgres
+        .exec(getProfessorQuery(id))
+        .then((rows) => rows.find((row) => row.language === 'en') ?? rows[0]));
+    if (!professor) {
+      return defaultMeta(lang);
+    }
+
+    return meta(
+      professor.name,
+      professor.shortBio,
+      cdn(professor.path, 'profile.webp', professor.lastCommit),
+      professor.language,
+    );
+  };
+
   const getEventMetadata = async (
     lang: string,
     parts: string[],
@@ -435,6 +491,10 @@ export const createGetMetadata = (dependencies: Dependencies) => {
         return getEventMetadata(lang, rest) //
           .catch(defaultOnError(lang));
       }
+      case 'professor': {
+        return getProfessorMetadata(lang, rest) //
+          .catch(defaultOnError(lang));
+      }
       default: {
         return defaultMeta(lang);
       }
@@ -444,6 +504,7 @@ export const createGetMetadata = (dependencies: Dependencies) => {
   // nginx pastes the result verbatim into the <head> of index.html with
   // sub_filter (apps/*/docker/nginx.conf). Titles, languages and covers can be
   // written by any user (educator content), so every field is HTML-escaped.
+  // An empty title: the page has no card of its own.
   return async (parts: string[]): Promise<Metadata> => {
     const metadata = await resolveMetadata(parts);
     return {

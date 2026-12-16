@@ -9,6 +9,7 @@
  */
 import {
   bookCover,
+  description,
   dialogCorner,
   favicon,
   loadingMark,
@@ -23,6 +24,7 @@ export type { BookCover, Brand } from './types.ts';
 
 export const brand: Brand = {
   siteName,
+  description,
   logo,
   logoMark,
   favicon,

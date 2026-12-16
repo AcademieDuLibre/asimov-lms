@@ -14,8 +14,9 @@ One code base, several academies. Each academy is a folder here: `<id>/config.ts
 ## A config
 
 - `identity`: site name, accent colour (`#rrggbb`, in place of Plan ₿'s orange: `accent.ts`), logo (light and dark) and its mark alone (`logoMark`, shown while the sidebar is folded), favicon, loading marks, progress marker, dialog corner, book
-  cover colours and mark. Files are named relative to the academy's folder. A slot left out keeps Plan ₿
-  Academy's value (`packages/ui/src/brand/planb.ts`).
+  cover colours and mark, and the card of a shared link (`description`, one sentence, and `shareImage`, a PNG of
+  1200 × 630). Files are named relative to the academy's folder. A slot left out keeps Plan ₿ Academy's value
+  (`packages/ui/src/brand/planb.ts`), except its sentence, which only goes with its name.
 - `features`: Plan ₿ sections on/off (`sections`), the course tab row (`courseTabs`), `diploma`, `finalSteps`,
   `quoteStyle`, `coverStyle`, `tutorialNav`, the `book`, `aiPack`, `sources` and `furtherReading` tabs,
   `simulatorOrigins`, the chapter's `glossaryBubbles` (a glossary word explains itself in a bubble), the chapter `mentor` (an AI chat; upstream shows it on test environments only), `contentReports` (a reader reports an error on a page; admins review the reports), `accountDeletion` (a user deletes the account from the settings), and `teacherPage` and `teacherGuide` (Plan ₿'s teacher page, a guide to propose a course, or none). Every one is documented in `schema.ts`; every default is Plan ₿ Academy's behaviour.
@@ -31,7 +32,11 @@ known academies.
 ## How the config reaches the screen
 
 - **Identity**: `brand.vite.ts` builds the `brand` module of `@blms/ui` from `identity` (the academy's files
-  where it sets a slot, `planb.ts` elsewhere) and writes the title, tab icon, boot mark and accent colour into `index.html`.
+  where it sets a slot, `planb.ts` elsewhere) and writes the title, share card, tab icon, boot mark and accent colour into `index.html`.
+  The share picture is served at `/share-default.png`, in place of Plan ₿'s. In production the server
+  (`docker/nginx.conf`) swaps the card for the page's own (a course, a book…) from `/api/metadata`; the API names
+  nothing for a page without one, which keeps the academy's card, and fills a card without a title (a diploma)
+  with `SITE_NAME` and `SITE_DESCRIPTION`, which a deployment sets to the same name and sentence.
   Pages draw it only through `@blms/ui`: `BrandLogo`, `ProgressMarker`, `Loader` / `InlineLoader` /
   `BootLoader`, the dialogs, and `brand.*` (from `@blms/ui`) for plain HTML and the site name.
 - **Features**: code reads `academy.features.*` from `#src/brands/academy.ts`. Helpers that hold a rule take the
@@ -42,7 +47,7 @@ known academies.
 
 1. Create `src/brands/<id>/config.ts` with `export default defineBrand({ identity: {…}, features: {…} })`,
    stating only what differs from Plan ₿ Academy.
-2. Put its files (logo, favicon, spinners, book cover mark) in `src/brands/<id>/assets/` and name them in
+2. Put its files (logo, favicon, spinners, book cover mark, share picture) in `src/brands/<id>/assets/` and name them in
    `identity` as `assets/<file>`.
 3. List it in `BRANDS` of `registry.ts` (the registry test fails until every folder is listed).
 4. Build it with `VITE_BRAND=<id>`, or make it the checkout's default in `selected.ts`.

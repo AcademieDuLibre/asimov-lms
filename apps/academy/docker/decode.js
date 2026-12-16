@@ -9,13 +9,10 @@ const safeDecode = (str, fallback) => {
   }
 };
 
+// The API names every field (an empty one is the academy's choice), and
+// nginx only uses these when it answered a title: no fallback text here.
 export default {
-  // Replace strings below with your actual default site description/title
-  desc: (r) =>
-    safeDecode(
-      r.variables.desc64,
-      "Plan ₿ Academy - Let's build together the Bitcoin educational layer",
-    ),
+  desc: (r) => safeDecode(r.variables.desc64, ''),
 
-  title: (r) => safeDecode(r.variables.title64, 'Plan ₿ Academy'),
+  title: (r) => safeDecode(r.variables.title64, ''),
 };

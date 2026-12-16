@@ -43,6 +43,23 @@ const sourceFiles = (dir: string): string[] =>
 const interpolations = (text: unknown) =>
   [...String(text).matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map((m) => m[1]).sort();
 
+/** i18next's plural suffixes; each language uses its own set of them. */
+const PLURAL = /_(zero|one|two|few|many|other)$/;
+
+/**
+ * The `en` key a key of another language translates: the same key, or, for a
+ * plural form `en` lacks (`x_few`), `en`'s `x_other`.
+ */
+const sourceKey = (
+  source: Map<string, unknown>,
+  key: string,
+): string | undefined => {
+  if (source.has(key)) return key;
+  const base = key.replace(PLURAL, '');
+  if (base === key) return undefined;
+  return source.has(`${base}_other`) ? `${base}_other` : undefined;
+};
+
 describe('feature locale keys', () => {
   const en = namespace('en');
   const fr = namespace('fr');
@@ -80,15 +97,68 @@ describe('feature locale keys', () => {
     assert.deepStrictEqual(missing, []);
   });
 
-  it('no other language has the namespace: they fall back to English', () => {
+  it('another language translates the namespace key by key, cleanly', () => {
+    // `en` is the source a translation tool (Weblate, as upstream uses)
+    // reads; any other language may hold any part of it, the rest falls
+    // back to English. The tool writes a key not yet translated as `''`,
+    // which falls back too (`returnEmptyString: false`). Each key is one
+    // `en` has, or a plural form of the language (`x_few` for `en`'s
+    // `x_other`); each text that is not empty carries the same values, or,
+    // for a plural form, any of `x_other`'s and the count (« {{count}}
+    // Bericht » for `en`'s « One report »).
     const others = readdirSync(LOCALES_DIR)
       .filter((name) => name.endsWith('.json'))
       .map((name) => name.slice(0, -5))
       .filter((lang) => lang !== 'en' && lang !== 'fr');
     assert.ok(others.length > 0);
     for (const lang of others) {
-      assert.strictEqual(namespace(lang).size, 0, lang);
+      for (const [key, text] of namespace(lang)) {
+        const source = sourceKey(en, key);
+        assert.ok(source, `${lang}: ${key} is not in en`);
+        assert.ok(typeof text === 'string', `${lang}: ${key}`);
+        if (text === '') continue;
+        const base = key.replace(PLURAL, '');
+        if (base !== key && en.has(`${base}_other`)) {
+          const allowed = new Set([
+            ...interpolations(en.get(`${base}_other`)),
+            'count',
+          ]);
+          for (const value of interpolations(text)) {
+            assert.ok(allowed.has(value), `${lang}: ${key} fills {{${value}}}`);
+          }
+          continue;
+        }
+        assert.deepStrictEqual(
+          interpolations(text),
+          interpolations(en.get(source)),
+          `${lang}: ${key}`,
+        );
+      }
     }
+  });
+
+  it('reads a plural form of another language as the en key', () => {
+    const source = new Map([
+      ['features.a.count_one', 'One'],
+      ['features.a.count_other', '{{count}}'],
+      ['features.a.title', 'Title'],
+    ]);
+    assert.strictEqual(
+      sourceKey(source, 'features.a.title'),
+      'features.a.title',
+    );
+    assert.strictEqual(
+      sourceKey(source, 'features.a.count_one'),
+      'features.a.count_one',
+    );
+    for (const suffix of ['zero', 'two', 'few', 'many']) {
+      assert.strictEqual(
+        sourceKey(source, `features.a.count_${suffix}`),
+        'features.a.count_other',
+      );
+    }
+    assert.strictEqual(sourceKey(source, 'features.a.title_few'), undefined);
+    assert.strictEqual(sourceKey(source, 'features.a.other'), undefined);
   });
 });
 

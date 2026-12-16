@@ -1,8 +1,10 @@
 /**
  * The words of the added features live in the app's locale files
  * (`public/locales/<lang>.json`), under one namespace, one sub-object per
- * feature: `features.<feature>.<key>`. Only `en` and `fr` have them; i18next
- * falls back to English (`fallbackLng: 'en'`) for every other language.
+ * feature: `features.<feature>.<key>`. A feature writes them in `en` (the
+ * source a translation tool such as Weblate reads) and `fr`; any other
+ * language may translate them, key by key, and i18next falls back to
+ * English (`fallbackLng: 'en'`) for a key it lacks.
  *
  * Each feature turns its keys into a typed text object (`bookText(t)`,
  * `diplomaText(t)`…) from a `Translate`: i18next's `t` in the app (see

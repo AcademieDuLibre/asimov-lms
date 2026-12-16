@@ -60,6 +60,10 @@ services:
       DEMO_ACCOUNTS:
       DOMAIN:
       DOMAIN_URL:
+      EMAIL_FROM:
+      EMAIL_FROM_NAME:
+      EMAIL_LANGUAGE:
+      EMAIL_TRANSPORT:
       GITHUB_ACCESS_TOKEN:
       GITHUB_PR_TOKEN:
       GROQ_API_KEY:
@@ -93,6 +97,7 @@ services:
       SESSION_COOKIE_NAME:
       SESSION_MAX_AGE:
       SESSION_SECRET:
+      SMTP_URL:
       STRIPE_ENDPOINT_SECRET:
       STRIPE_SECRET:
       SYNC_PATH:

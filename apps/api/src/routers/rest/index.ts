@@ -1,7 +1,13 @@
 import { Router } from 'express';
 
-// Demo accounts of a preview instance (off by default)
-import { demoAccounts, domain } from '#src/config.js';
+import {
+  // Demo accounts of a preview instance (off by default)
+  demoAccounts,
+  domain,
+  // The sitemap
+  domainUrl,
+  sitemapExclude,
+} from '#src/config.js';
 import type { Dependencies } from '#src/dependencies.js';
 
 import { createRestCalendarRoutes } from './calendar.js';
@@ -14,6 +20,8 @@ import { createRestMetadataRoutes } from './metadata.js';
 import { createRestPaymentRoutes } from './payment.js';
 import { createRestPlanbProgramRoutes } from './planb-program.js';
 import { createRestPngViewerRoutes } from './png-viewer.js';
+// The sitemap
+import { createRestSitemapRoutes } from './sitemap.js';
 import { createRestSyncRoutes } from './sync.js';
 import { createRestTranslationAudioRoutes } from './translation-audio.js';
 import { createRestTranslationDownloadRoutes } from './translation-downloads.js';
@@ -45,6 +53,11 @@ export const createRestRouter = async (
   createRestDemoAccountsRoutes(dependencies, router, {
     demoHost: demoAccounts,
     domain,
+  });
+  // The sitemap
+  createRestSitemapRoutes(dependencies, router, {
+    domain: domainUrl,
+    exclude: sitemapExclude,
   });
 
   return router;

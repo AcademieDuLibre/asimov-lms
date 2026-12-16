@@ -13,6 +13,9 @@ export const siteName: Brand['siteName'] = 'Plan ₿ Academy';
 
 export const logo: Brand['logo'] = { black: logoBlack, white: logoWhite };
 
+// The full logo stays in the header when the sidebar is folded.
+export const logoMark: Brand['logoMark'] = null;
+
 // `main` is the app's public/favicon.svg, served as is.
 export const favicon: Brand['favicon'] = {
   main: '/favicon.svg',

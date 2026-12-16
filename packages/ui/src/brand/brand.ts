@@ -1,6 +1,6 @@
 /**
  * The brand: the ONE module every visual identity slot is read from (logo,
- * tab icon and title, loading mark, progress marker, dialog corner).
+ * its mark alone, tab icon and title, loading mark, progress marker, dialog corner).
  *
  * As written, it is Plan ₿ Academy. An app with its own brand replaces this
  * module at build time with its options; each slot it leaves out keeps the
@@ -13,6 +13,7 @@ import {
   favicon,
   loadingMark,
   logo,
+  logoMark,
   progressMarker,
   siteName,
 } from './planb.ts';
@@ -23,6 +24,7 @@ export type { BookCover, Brand } from './types.ts';
 export const brand: Brand = {
   siteName,
   logo,
+  logoMark,
   favicon,
   loadingMark,
   progressMarker,

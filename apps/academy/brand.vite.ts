@@ -38,6 +38,7 @@ export const brandModule = (
   const {
     siteName,
     logo,
+    logoMark,
     favicon,
     loadingMark,
     progressMarker,
@@ -51,6 +52,7 @@ export const brandModule = (
     logo: logo
       ? `{ black: ${file(logo.black)}, white: ${file(logo.white)} }`
       : planb('logo'),
+    logoMark: logoMark ? file(logoMark) : planb('logoMark'),
     favicon: favicon
       ? ((icon) => `{ main: ${icon}, dev: ${icon} }`)(file(favicon))
       : planb('favicon'),

@@ -28,6 +28,8 @@ export interface Identity {
   accent?: string;
   /** Horizontal logo, for light (`black`) and dark (`white`) backgrounds. */
   logo?: { black: string; white: string };
+  /** The logo's mark alone (square, light background), in the header while the sidebar is folded. */
+  logoMark?: string;
   /** Tab icon, in production and on testnet. */
   favicon?: string;
   /** Every loading visual: spinners, and the full-screen mark while the app boots. */
@@ -226,6 +228,7 @@ const IDENTITY_KEYS: readonly (keyof Identity)[] = [
   'siteName',
   'accent',
   'logo',
+  'logoMark',
   'favicon',
   'loadingMark',
   'progressMarker',

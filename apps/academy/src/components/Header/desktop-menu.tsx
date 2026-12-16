@@ -44,7 +44,12 @@ export const DesktopMenu = ({
           />
         )}
         <Link to="/">
-          <BrandLogo className="h-auto w-31" />
+          {/* A brand with a mark shows it alone while the sidebar is folded */}
+          <BrandLogo
+            compact={!isSidebarOpen}
+            className="h-auto w-31"
+            compactClassName="h-6 w-auto"
+          />
         </Link>
       </div>
 

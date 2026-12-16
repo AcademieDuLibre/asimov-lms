@@ -8,6 +8,11 @@ export interface Brand {
   siteName: string;
   /** Horizontal logo (header, footer, modals), for light and dark backgrounds. */
   logo: { black: string; white: string };
+  /**
+   * The logo's mark alone, square, for a light background: the header shows
+   * it while the sidebar is folded. Null keeps the full logo there.
+   */
+  logoMark: string | null;
   /** Tab icon: `main` in production (set in `index.html`), `dev` on testnet. */
   favicon: { main: string; dev: string };
   /** Every loading visual: spinners, and the full-screen mark while the app boots. */

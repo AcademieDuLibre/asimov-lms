@@ -173,14 +173,46 @@ export interface Features {
    * `false`: never shown.
    */
   mentor: boolean;
+  /**
+   * The « Become a teacher » page and its footer pill. `'planb'`: Plan ₿
+   * Academy's page. `'guide'`: a guide to propose a course through the
+   * content repository (`src/features/teacher-guide/`, set by
+   * `teacherGuide`). `'off'`: no page, no pill, the URL sends back home.
+   */
+  teacherPage: 'planb' | 'guide' | 'off';
+  /** What the teacher guide points to, when `teacherPage` is `'guide'`. */
+  teacherGuide: TeacherGuide;
+}
+
+/** The facts of an academy's teacher guide. */
+export interface TeacherGuide {
+  /**
+   * The public content repository, e.g. `https://github.com/org/content`: a
+   * GitHub repository with Plan ₿'s content layout (`docs/`, `tutorials/`,
+   * `scripts/validate_all.py`), since the guide links to its files there.
+   */
+  contentRepository: string;
+  /** The branch a pull request targets. */
+  branch: string;
+  /** The licence every course is published under. */
+  licence: { name: string; url: string };
+  /** `false`: the guide says paid courses and commercial offers are not taken. */
+  paidCourses: boolean;
+  /** `false`: the guide stops at « write to us », no pull request steps. */
+  pullRequests: boolean;
+  /** The platform's public code, to run one's own academy; null hides it. */
+  codeRepository: string | null;
 }
 
 /** What an academy's `config.ts` writes: only what differs from the defaults. */
 export interface BrandInput {
   identity?: Identity;
-  features?: Partial<Omit<Features, 'sections' | 'courseTabs'>> & {
+  features?: Partial<
+    Omit<Features, 'sections' | 'courseTabs' | 'teacherGuide'>
+  > & {
     sections?: Partial<Sections>;
     courseTabs?: Partial<Features['courseTabs']>;
+    teacherGuide?: Partial<TeacherGuide>;
   };
 }
 
@@ -219,6 +251,20 @@ export const DEFAULT_FEATURES: Features = {
   accountDeletion: false,
   simulatorOrigins: [],
   mentor: true,
+  teacherPage: 'planb',
+  teacherGuide: {
+    contentRepository:
+      'https://github.com/PlanB-Network/bitcoin-educational-content',
+    branch: 'dev',
+    licence: {
+      name: 'CC BY-SA 4.0',
+      url: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    },
+    paidCourses: true,
+    pullRequests: true,
+    codeRepository:
+      'https://github.com/PlanB-Network/bitcoin-learning-management-system',
+  },
 };
 
 /** Typed config of an academy (`export default defineBrand({ … })`). */
@@ -253,6 +299,15 @@ const isOrigin = (origin: string): boolean => {
   }
 };
 
+const isWebUrl = (value: string): boolean => {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:';
+  } catch {
+    return false;
+  }
+};
+
 /** The mistakes of a resolved config, as short sentences (none = valid). */
 export const brandErrors = (
   input: BrandInput,
@@ -279,6 +334,21 @@ export const brandErrors = (
     ...features.simulatorOrigins
       .filter((origin) => !isOrigin(origin))
       .map((origin) => `simulatorOrigins: "${origin}" is not an origin`),
+    ...unknownKeys(
+      input.features?.teacherGuide,
+      Object.keys(DEFAULT_FEATURES.teacherGuide),
+    ).map((key) => `unknown teacherGuide key "${key}"`),
+    ...(
+      [
+        ['contentRepository', features.teacherGuide.contentRepository],
+        ['licence.url', features.teacherGuide.licence.url],
+        ['codeRepository', features.teacherGuide.codeRepository],
+      ] as const
+    )
+      .filter(([, url]) => url !== null && !isWebUrl(url))
+      .map(
+        ([key, url]) => `teacherGuide.${key}: "${url}" is not a web address`,
+      ),
   ];
   if (features.finalSteps === 'tabs' && features.diploma !== 'browser') {
     errors.push('finalSteps "tabs" needs diploma "browser"');
@@ -302,6 +372,10 @@ export const resolveBrand = (id: string, input: BrandInput): BrandConfig => {
     courseTabs: {
       ...DEFAULT_FEATURES.courseTabs,
       ...input.features?.courseTabs,
+    },
+    teacherGuide: {
+      ...DEFAULT_FEATURES.teacherGuide,
+      ...input.features?.teacherGuide,
     },
   };
   const errors = brandErrors(input, features);

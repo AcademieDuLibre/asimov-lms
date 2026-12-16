@@ -38,6 +38,7 @@ const configProcedure = publicProcedure
   .query(({ ctx }) => {
     return {
       stripePublicKey: ctx.dependencies.config.stripe.publicKey,
+      contact: ctx.dependencies.config.email.replyTo,
     };
   });
 

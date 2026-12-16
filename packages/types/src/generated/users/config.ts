@@ -3,4 +3,5 @@
 
 export interface EnvConfigEndpointResult {
   stripePublicKey: string | null;
+  contact: string | null;
 }

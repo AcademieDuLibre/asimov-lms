@@ -32,6 +32,7 @@ describe('academy config: defaults', () => {
     }
     assert.deepStrictEqual(DEFAULT_FEATURES.simulatorOrigins, []);
     assert.strictEqual(DEFAULT_FEATURES.mentor, true);
+    assert.strictEqual(DEFAULT_FEATURES.teacherPage, 'planb');
   });
 
   it('fill in whatever a config leaves out, section by section', () => {
@@ -51,6 +52,22 @@ describe('academy config: defaults', () => {
     });
   });
 
+  it('fill in the teacher guide key by key', () => {
+    const config = resolveBrand(
+      't',
+      defineBrand({
+        features: {
+          teacherPage: 'guide',
+          teacherGuide: { paidCourses: false },
+        },
+      }),
+    );
+    assert.deepStrictEqual(config.features.teacherGuide, {
+      ...DEFAULT_FEATURES.teacherGuide,
+      paidCourses: false,
+    });
+  });
+
   it('refuse a config they cannot read, naming the academy', () => {
     for (const [input, message] of [
       [{ features: { finalSteps: 'tabs' } }, /needs diploma "browser"/],
@@ -61,6 +78,14 @@ describe('academy config: defaults', () => {
       [{ identity: { logos: {} } }, /unknown identity key "logos"/],
       [{ identity: { accent: 'blue' } }, /accent "blue" is not a #rrggbb/],
       [{ colors: {} }, /unknown key "colors"/],
+      [
+        { features: { teacherGuide: { repo: 'x' } } },
+        /unknown teacherGuide key "repo"/,
+      ],
+      [
+        { features: { teacherGuide: { contentRepository: 'git@x:y' } } },
+        /contentRepository: "git@x:y" is not a web address/,
+      ],
     ] as const) {
       assert.throws(
         () => resolveBrand('t', input as never),

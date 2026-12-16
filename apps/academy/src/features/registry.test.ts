@@ -102,12 +102,18 @@ describe('findLinkUpgrade', () => {
       undefined,
       '',
       'https://planb.academy/courses/btc101',
-      'https://planb.academy/resources/glossary/utxo',
       'https://mempool.space/tx/abc',
       'image.webp',
     ]) {
       assert.strictEqual(findLinkUpgrade(href), null, String(href));
     }
+    assert.strictEqual(
+      findLinkUpgrade(
+        'https://planb.academy/resources/glossary/utxo',
+        featureList(PLANB),
+      ),
+      null,
+    );
   });
 });
 

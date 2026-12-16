@@ -6,6 +6,7 @@ import { aiPackFeature } from './ai-pack/ai-pack.ts';
 import { bookFeature } from './book/book.ts';
 import { finalStepFeatures } from './final-steps/final-steps.ts';
 import { furtherFeature } from './further/further.ts';
+import { glossaryFeature } from './glossary/glossary.ts';
 import { simulatorFeature } from './simulator/simulator.ts';
 import { sourcesFeature } from './sources/sources.ts';
 import type { CourseFeatureData, Feature, LinkParams } from './types.ts';
@@ -28,6 +29,7 @@ export const featureList = (
   aiPackFeature(features),
   furtherFeature(features),
   sourcesFeature(features),
+  glossaryFeature(features),
 ];
 
 /** The features of the academy this app is. */

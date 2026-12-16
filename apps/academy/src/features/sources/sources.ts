@@ -38,6 +38,21 @@ export interface SourcesText {
   otherChapter: string;
   loading: string;
   locked: string;
+  /** `{n}` filled in by the view: the name of a number in the text. */
+  mark: string;
+  seeAll: string;
+  /** `{n}` filled in by the view: what a reference of the list opens. */
+  seeInCourse: string;
+  inCourse: string;
+  hint: string;
+  openChapter: string;
+  /** `{n}` filled in by the view. */
+  reference: string;
+  primary: string;
+  secondary: string;
+  previous: string;
+  next: string;
+  close: string;
 }
 
 /** The page's words (`features.sources.*`), from the interface language's `t`. */
@@ -51,6 +66,18 @@ export const sourcesText = (t: Translate): SourcesText => ({
   otherChapter: t('features.sources.otherChapter'),
   loading: t('features.sources.loading'),
   locked: t('features.sources.locked'),
+  mark: placeholders(t, 'features.sources.mark', 'n'),
+  seeAll: t('features.sources.seeAll'),
+  seeInCourse: placeholders(t, 'features.sources.seeInCourse', 'n'),
+  inCourse: t('features.sources.inCourse'),
+  hint: t('features.sources.hint'),
+  openChapter: t('features.sources.openChapter'),
+  reference: placeholders(t, 'features.sources.reference', 'n'),
+  primary: t('features.sources.primary'),
+  secondary: t('features.sources.secondary'),
+  previous: t('features.sources.previous'),
+  next: t('features.sources.next'),
+  close: t('features.sources.close'),
 });
 
 // ------------------------------------------------- (a) the verified facts
@@ -69,6 +96,10 @@ export interface ChapterHeading {
   number: string | null;
   title: string;
 }
+
+/** A chapter heading as the bibliography compares it. */
+export const headingKey = (h: ChapterHeading): string =>
+  `${h.number ?? ''}|${h.title}`;
 
 export interface FactGroup {
   chapter: ChapterHeading;
@@ -209,7 +240,20 @@ export interface Citation {
   reference: string | null;
   url: string | null;
   domain: string | null;
+  /** A work of `sources.yml` says whether it is a primary source. */
+  type?: 'primary' | 'secondary' | null;
 }
+
+/** A work's kind as the views name it ("primary source"), or null. */
+export const kindLabel = (
+  citation: Pick<Citation, 'type'>,
+  text: Pick<SourcesText, 'primary' | 'secondary'>,
+): string | null =>
+  citation.type === 'primary'
+    ? text.primary
+    : citation.type === 'secondary'
+      ? text.secondary
+      : null;
 
 export interface CitationGroup {
   chapter: ChapterHeading;
@@ -226,17 +270,40 @@ export const publicationDate = (
   return d;
 };
 
-const urlKey = (url: string): string =>
+/** A URL as the bibliography compares it: no scheme, `www.`, trailing `/` or `#`, any case. */
+export const urlKey = (url: string): string =>
   url
     .trim()
     .replace(/^https?:\/\/(www\.)?/i, '')
     .replace(/[/#]+$/, '')
     .toLowerCase();
 
-const citationKey = (c: Citation): string =>
+/** What makes two references the same work (its URL, else title and reference). */
+export const citationKey = (c: Citation): string =>
   c.url
     ? `u:${urlKey(c.url)}`
     : `t:${(c.title ?? '').toLowerCase()}|${(c.reference ?? '').toLowerCase()}`;
+
+/** The reference of a work a verified fact rests on. */
+export const sourceCitation = (s: SourceRef): Citation => ({
+  author: s.author?.trim() || null,
+  date: publicationDate(s.date),
+  title: s.title?.trim() || null,
+  reference: s.reference && s.reference !== s.title ? s.reference : null,
+  url: s.url,
+  domain: s.url ? linkDomain(s.url) || null : null,
+  type: s.type,
+});
+
+/** The reference of an outside link the chapter text cites. */
+export const linkCitation = (l: CitedLink): Citation => ({
+  author: null,
+  date: null,
+  title: l.text,
+  reference: null,
+  url: l.href,
+  domain: l.domain || null,
+});
 
 /**
  * The bibliography of the course: for each chapter in reading order, the
@@ -251,9 +318,8 @@ export const bibliography = (
   const facts = factsByChapter(course, data);
   const links = citedLinks(course);
   const byChapter = new Map<string, Citation[]>();
-  const key = (h: ChapterHeading) => `${h.number ?? ''}|${h.title}`;
   const add = (heading: ChapterHeading, list: Citation[]) => {
-    const k = key(heading);
+    const k = headingKey(heading);
     const seen = new Set((byChapter.get(k) ?? []).map(citationKey));
     const out = byChapter.get(k) ?? [];
     for (const c of list) {
@@ -267,31 +333,11 @@ export const bibliography = (
   for (const group of facts) {
     add(
       group.chapter,
-      group.entries.flatMap((e) =>
-        e.sources.map((s) => ({
-          author: s.author?.trim() || null,
-          date: publicationDate(s.date),
-          title: s.title?.trim() || null,
-          reference:
-            s.reference && s.reference !== s.title ? s.reference : null,
-          url: s.url,
-          domain: s.url ? linkDomain(s.url) || null : null,
-        })),
-      ),
+      group.entries.flatMap((e) => e.sources.map(sourceCitation)),
     );
   }
   for (const group of links) {
-    add(
-      group.chapter,
-      group.links.map((l) => ({
-        author: null,
-        date: null,
-        title: l.text,
-        reference: null,
-        url: l.href,
-        domain: l.domain || null,
-      })),
-    );
+    add(group.chapter, group.links.map(linkCitation));
   }
   // the course's order, then the facts tied to no chapter
   const headings: ChapterHeading[] = [
@@ -303,7 +349,7 @@ export const bibliography = (
   ];
   const done = new Set<string>();
   return headings.flatMap((h) => {
-    const k = key(h);
+    const k = headingKey(h);
     const citations = byChapter.get(k);
     if (done.has(k) || !citations || citations.length === 0) return [];
     done.add(k);

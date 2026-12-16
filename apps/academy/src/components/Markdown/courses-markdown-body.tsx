@@ -1,4 +1,4 @@
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components, type Options } from 'react-markdown';
 import rehypeMathjax from 'rehype-mathjax/svg';
 import rehypeUnwrapImages from 'rehype-unwrap-images';
 import remarkGfm from 'remark-gfm';
@@ -16,10 +16,16 @@ const CoursesMarkdownBody = ({
   content,
   assetPrefix,
   supportInlineLatex = false,
+  extension, // A feature's remark step and renderers (sources marks)
 }: {
   content: string;
   assetPrefix: string;
   supportInlineLatex: boolean;
+  // Optional; without it the text is drawn as before
+  extension?: {
+    remarkPlugins?: Options['remarkPlugins'];
+    components?: Components;
+  };
 }) => {
   return (
     <ReactMarkdown
@@ -67,6 +73,7 @@ const CoursesMarkdownBody = ({
             {children}
           </ul>
         ),
+        ...extension?.components, // A feature's renderers
       }}
       remarkPlugins={[
         remarkGfm,
@@ -78,6 +85,7 @@ const CoursesMarkdownBody = ({
             singleDollarTextMath: supportInlineLatex,
           },
         ],
+        ...(extension?.remarkPlugins ?? []), // A feature's remark step
       ]}
       rehypePlugins={[rehypeMathjax]}
       urlTransform={(src) =>

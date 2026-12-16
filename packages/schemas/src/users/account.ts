@@ -1,5 +1,6 @@
 import { UserPermission, UserRole } from '@blms/constants';
 import {
+  usersAccountDeletionFeedback,
   usersAccountSettings,
   usersAccounts,
   usersApiKeys,
@@ -75,3 +76,26 @@ export const emailSettingsSchema = userAccountSettingsSchema.pick({
   emailNotifyCourses: true,
   emailNotifyGeneral: true,
 });
+
+// Account deletion
+export const accountDeletionFeedbackSchema = createSelectSchema(
+  usersAccountDeletionFeedback,
+);
+
+export const accountDeletionResultSchema = z.object({
+  contact: z.string().nullable(),
+});
+
+export const pendingAccountDeletionSchema = userAccountSchema
+  .pick({
+    displayName: true,
+    email: true,
+    uid: true,
+    username: true,
+  })
+  .merge(
+    z.object({
+      deletionRequestedAt: z.date(),
+      eraseAfter: z.date(),
+    }),
+  );

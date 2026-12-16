@@ -73,6 +73,14 @@ export const credentialsAuthRouter = createTRPCRouter({
         });
       }
 
+      // A deleted account is closed, even during its grace period
+      if (user.deletionRequestedAt) {
+        throw new TRPCError({
+          code: 'FORBIDDEN',
+          message: 'This account has been deleted',
+        });
+      }
+
       setSession(ctx.req, user);
 
       return {

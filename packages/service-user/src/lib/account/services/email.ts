@@ -53,6 +53,7 @@ export const smtpMessage = (
       : emailConfig.from,
     headers: { 'X-Email-Name': rendered.name },
     html: rendered.html,
+    replyTo: emailConfig.replyTo ?? undefined,
     subject: rendered.subject,
     text: rendered.text,
     to: email,

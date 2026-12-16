@@ -9,6 +9,7 @@ export interface UserAccount {
   contributorId: string;
   createdAt: Date;
   currentEmailChecked: boolean;
+  deletionRequestedAt: Date | null;
   displayName: string | null;
   email: string | null;
   lastEmailChangeRequest: Date | null;
@@ -92,4 +93,23 @@ export interface ApiKey {
 export interface EmailSettings {
   emailNotifyCourses: boolean;
   emailNotifyGeneral: boolean;
+}
+
+export interface AccountDeletionFeedback {
+  createdAt: Date;
+  feedback: string;
+  id: string;
+}
+
+export interface AccountDeletionResult {
+  contact: string | null;
+}
+
+export interface PendingAccountDeletion {
+  displayName: string | null;
+  email: string | null;
+  uid: string;
+  username: string;
+  deletionRequestedAt: Date;
+  eraseAfter: Date;
 }

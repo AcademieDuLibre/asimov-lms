@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { TbCheck } from 'react-icons/tb';
 import { z } from 'zod';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { AccountDeletionSection } from '#src/features/account-deletion/account-deletion-section.tsx';
 import { useDisclosure } from '#src/hooks/use-disclosure.ts';
 import { AppContext } from '#src/providers/context.js';
 import { trpc } from '#src/utils/trpc.ts';
@@ -110,6 +111,8 @@ function AccountSettings() {
         </div>
       </section>
       <NotificationSettings />
+      {/* Account deletion, when the option is on */}
+      <AccountDeletionSection />
 
       <ChangePasswordModal
         isOpen={isChangePasswordModalOpen}

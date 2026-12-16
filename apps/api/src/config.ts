@@ -91,6 +91,12 @@ export const sitemapExclude: string[] = getenv('SITEMAP_EXCLUDE', '')
   .map((section) => section.trim())
   .filter(Boolean);
 
+/**
+ * Let users delete their account (`user.accountDeletion.request`), with the
+ * academy's `accountDeletion` option. Off unless `ACCOUNT_DELETION=true`.
+ */
+export const accountDeletion: boolean = getenv('ACCOUNT_DELETION', false);
+
 // Readers' reports of an error on a page
 /**
  * Take readers' reports (`content.contentReports.challenge` and `create`).
@@ -147,6 +153,7 @@ export const email: EmailConfig = {
   smtpUrl: getenv('SMTP_URL', null),
   from: getenv('EMAIL_FROM', null),
   fromName: getenv('EMAIL_FROM_NAME', null),
+  replyTo: getenv('EMAIL_REPLY_TO', null),
   language: getenv('EMAIL_LANGUAGE', 'en'),
 };
 

@@ -1,18 +1,23 @@
 import {
+  ACCOUNT_DELETION_FEEDBACK_MAX,
   GeneralPaymentItem,
   SortDirection,
   UserPermission,
   UserRole,
 } from '@blms/constants';
 import {
+  accountDeletionFeedbackSchema,
+  accountDeletionResultSchema,
   checkoutDataSchema,
   emailSettingsSchema,
   generalPaymentLightSchema,
+  pendingAccountDeletionSchema,
   userAccountSettingsSchema,
   userDetailsSchema,
   userRolesSchema,
 } from '@blms/schemas';
 import {
+  createCancelAccountDeletion,
   createChangeCertificateName,
   createChangeDisplayName,
   createChangeEmailConfirmation,
@@ -22,27 +27,35 @@ import {
   createChangePermission,
   createChangeRole,
   createEmailValidationToken,
+  createGetAccountDeletionFeedback,
   createGetEmailSettings,
   createGetGeneralPayments,
+  createGetPendingAccountDeletions,
   createGetTokenInfo,
   createGetUserAccountSettings,
   createGetUserDetails,
   createGetUsersRoles,
   createPasswordReset,
   createPasswordResetToken,
+  createRequestAccountDeletion,
   createSaveGeneralPayment,
 } from '@blms/service-user';
 import type {
+  AccountDeletionFeedback,
+  AccountDeletionResult,
   CheckoutData,
   EmailSettings,
   GeneralPaymentLight,
+  PendingAccountDeletion,
   SessionData,
   UserAccountSettings,
   UserDetails,
   UserRoles,
 } from '@blms/types';
+import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 import {
+  adminProcedure,
   studentProcedure,
   superadminProcedure,
 } from '#src/procedures/protected.js';
@@ -60,6 +73,47 @@ import { userTranslationRouter } from './translation.js';
 import { userTutorialsRouter } from './tutorials.js';
 
 export const userRouter = createTRPCRouter({
+  // Account deletion; the user closes the account, an admin may undo
+  // it during the grace period
+  accountDeletion: createTRPCRouter({
+    cancel: adminProcedure
+      .input(z.object({ uid: z.string().uuid() }))
+      .output<Parser<void>>(z.void())
+      .mutation(({ ctx, input }) =>
+        createCancelAccountDeletion(ctx.dependencies)(input.uid),
+      ),
+    feedback: adminProcedure
+      .output<Parser<AccountDeletionFeedback[]>>(
+        accountDeletionFeedbackSchema.array(),
+      )
+      .query(({ ctx }) => createGetAccountDeletionFeedback(ctx.dependencies)()),
+    pending: adminProcedure
+      .output<Parser<PendingAccountDeletion[]>>(
+        pendingAccountDeletionSchema.array(),
+      )
+      .query(({ ctx }) => createGetPendingAccountDeletions(ctx.dependencies)()),
+    // Served only when `accountDeletion` is on (`ACCOUNT_DELETION`)
+    request: studentProcedure
+      .input(
+        z.object({
+          feedback: z.string().max(ACCOUNT_DELETION_FEEDBACK_MAX).optional(),
+        }),
+      )
+      .output<Parser<AccountDeletionResult>>(accountDeletionResultSchema)
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.dependencies.config.accountDeletion) {
+          throw new TRPCError({ code: 'NOT_FOUND' });
+        }
+        const result = await createRequestAccountDeletion(ctx.dependencies)({
+          feedback: input.feedback,
+          uid: ctx.user.uid,
+        });
+        await new Promise<void>((resolve) => {
+          ctx.req.session.destroy(() => resolve());
+        });
+        return result;
+      }),
+  }),
   bcert: userBCertRouter,
   billing: userBillingRouter,
   calendar: userCalendarRouter,

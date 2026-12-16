@@ -36,6 +36,7 @@ const HOST = 'preview.example';
 
 const account = (fields: Partial<UserAccount>) =>
   ({
+    deletionRequestedAt: null,
     permissions: [],
     professorId: null,
     role: UserRole.Student,
@@ -129,6 +130,9 @@ const fakeServices = (existing: UserAccount[] = []) => {
   const users = [...existing];
   const calls: string[] = [];
   const services = {
+    cancelDeletion: async (uid: string) => {
+      calls.push(`cancelDeletion ${uid}`);
+    },
     changePermission: async ({ permissions }: { permissions: string[] }) => {
       calls.push(`changePermission ${permissions.length}`);
     },
@@ -222,10 +226,11 @@ describe('demo accounts', () => {
     assert.ok(calls.includes('changeRole null'));
   });
 
-  it('puts back the role and the permissions', async () => {
+  it('puts back the role, the permissions and a cancelled deletion', async () => {
     const { calls, services } = fakeServices([
       account({
         contributorId: 'demo:admin',
+        deletionRequestedAt: new Date(),
         permissions: [],
         professorId: '1',
         role: UserRole.Student,
@@ -237,6 +242,7 @@ describe('demo accounts', () => {
     assert.strictEqual(user?.role, 'admin');
     assert.strictEqual(user?.professorId, null);
     assert.deepStrictEqual(calls, [
+      'cancelDeletion uid-demo-admin',
       'changeRole null',
       `changePermission ${Object.values(UserPermission).length}`,
     ]);

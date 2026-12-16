@@ -6,7 +6,7 @@ import { cva } from 'class-variance-authority';
 import { type JSX, useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { IconType } from 'react-icons/lib';
-import { TbFlag, TbPointFilled } from 'react-icons/tb';
+import { TbFlag, TbPointFilled, TbUserX } from 'react-icons/tb';
 import BookCover from '#src/assets/icons/pixelated/navbar/book_cover.svg?react';
 import BookOpen from '#src/assets/icons/pixelated/navbar/book_open.svg?react';
 import Discount from '#src/assets/icons/pixelated/navbar/discount.svg?react';
@@ -383,6 +383,20 @@ export const SideBarContent = ({
               link="/dashboard/administration/content-reports"
               isActive={window.location.pathname.includes(
                 '/dashboard/administration/content-reports',
+              )}
+              isSidebarOpen={isSidebarOpen}
+              isMain
+            />
+          )}
+          {/* Deleted accounts, when the option is on */}
+          {academy.features.accountDeletion && (
+            <SideBarItem
+              icon={TbUserX}
+              iconColor="orange"
+              label={t('features.accountDeletion.review.menu')}
+              link="/dashboard/administration/account-deletions"
+              isActive={window.location.pathname.includes(
+                '/dashboard/administration/account-deletions',
               )}
               isSidebarOpen={isSidebarOpen}
               isMain

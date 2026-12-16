@@ -409,6 +409,48 @@
         "readers": "{{count}} readers",
         "statusError": "The status could not be changed. Try again."
       }
+    },
+    "accountDeletion": {
+      "personalData": "Personal data",
+      "title": "Account deletion",
+      "explanation": "Deleting your account permanently erases all your data, preferences and progress.",
+      "open": "Delete account",
+      "surveyTitle": "We’re sorry to see you go",
+      "surveyQuestion": "Thank you for having been part of {{site}}. Is there anything we could have done to improve your experience? (optional)",
+      "surveyPlaceholder": "Share what made you decide to delete your account.",
+      "skip": "Skip",
+      "sendFeedback": "Send feedback",
+      "confirmTitle": "Are you sure you want to delete your account?",
+      "confirmText": "You will lose all your progress, diplomas, completed courses and exams. Your account will be closed at once, and its data erased within {{days}} days, except invoices, which the law requires us to keep.",
+      "confirmLabel": "Confirmation",
+      "confirmHint": "Type {{word}} to confirm",
+      "word": "DELETE",
+      "cancel": "Cancel",
+      "deletePermanently": "Delete permanently",
+      "deleting": "Deleting…",
+      "error": "Your account could not be deleted. Please try again.",
+      "doneTitle": "Account deleted",
+      "doneText": "Your account is closed. All its data will be permanently erased within {{days}} days.",
+      "doneMistake": "If this was a mistake, write to us before then:",
+      "doneMistakeLater": "If this was a mistake, write to us before then.",
+      "doneThanks": "Thank you for having been part of {{site}}.",
+      "doneGuest": "You can still follow most courses as a guest.",
+      "doneCourses": "See the courses",
+      "loginRefused": "This account has been deleted. If this was a mistake, write to us.",
+      "review": {
+        "menu": "Deleted accounts",
+        "title": "Deleted accounts",
+        "intro": "Accounts closed by their users. Each one is erased at the end of its grace period; until then it can be restored, when its user writes that it was a mistake.",
+        "pending": "Waiting to be erased",
+        "pendingEmpty": "No account is waiting to be erased.",
+        "dates": "Deleted on {{deleted}} · erased on {{erased}}",
+        "noEmail": "No email address",
+        "restore": "Restore",
+        "restored": "The account is restored: its user can log in again.",
+        "restoreError": "The account could not be restored.",
+        "feedback": "Why they left",
+        "feedbackEmpty": "Nobody has said why yet."
+      }
     }
   },
   "auth": {

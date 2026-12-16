@@ -35,6 +35,7 @@ import { Route as LangMiscUnderConstructionRouteImport } from './routes/$lang/_m
 import { Route as LangMiscManifestoRouteImport } from './routes/$lang/_misc/manifesto';
 import { Route as LangMiscBecomeTeacherRouteImport } from './routes/$lang/_misc/become-teacher';
 import { Route as LangMiscAboutRouteImport } from './routes/$lang/_misc/about';
+import { Route as LangMiscAccountDeletedRouteImport } from './routes/$lang/_misc/account-deleted';
 import { Route as LangTutorialsCategoryIndexRouteImport } from './routes/$lang/tutorials/$category/index';
 import { Route as LangResourcesProjectsIndexRouteImport } from './routes/$lang/resources/projects/index';
 import { Route as LangResourcesPodcastsIndexRouteImport } from './routes/$lang/resources/podcasts/index';
@@ -70,6 +71,7 @@ import { Route as LangDashboardAdministrationTutorialsRouteImport } from './rout
 import { Route as LangDashboardAdministrationTranslationPanelRouteImport } from './routes/$lang/dashboard/administration/translation-panel';
 import { Route as LangDashboardAdministrationRoleRouteImport } from './routes/$lang/dashboard/administration/role';
 import { Route as LangDashboardAdministrationContentReportsRouteImport } from './routes/$lang/dashboard/administration/content-reports';
+import { Route as LangDashboardAdministrationAccountDeletionsRouteImport } from './routes/$lang/dashboard/administration/account-deletions';
 import { Route as LangDashboardAdministrationCouponsRouteImport } from './routes/$lang/dashboard/administration/coupons';
 import { Route as LangDashboardAdministrationCareersRouteImport } from './routes/$lang/dashboard/administration/careers';
 import { Route as LangDashboardAdministrationBookingsRouteImport } from './routes/$lang/dashboard/administration/bookings';
@@ -252,6 +254,11 @@ const LangMiscBecomeTeacherRoute = LangMiscBecomeTeacherRouteImport.update({
 const LangMiscAboutRoute = LangMiscAboutRouteImport.update({
   id: '/$lang/_misc/about',
   path: '/$lang/about',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const LangMiscAccountDeletedRoute = LangMiscAccountDeletedRouteImport.update({
+  id: '/$lang/_misc/account-deleted',
+  path: '/$lang/account-deleted',
   getParentRoute: () => rootRouteImport,
 } as any);
 const LangTutorialsCategoryIndexRoute =
@@ -455,6 +462,12 @@ const LangDashboardAdministrationContentReportsRoute =
   LangDashboardAdministrationContentReportsRouteImport.update({
     id: '/$lang/dashboard/administration/content-reports',
     path: '/$lang/dashboard/administration/content-reports',
+    getParentRoute: () => rootRouteImport,
+  } as any);
+const LangDashboardAdministrationAccountDeletionsRoute =
+  LangDashboardAdministrationAccountDeletionsRouteImport.update({
+    id: '/$lang/dashboard/administration/account-deletions',
+    path: '/$lang/dashboard/administration/account-deletions',
     getParentRoute: () => rootRouteImport,
   } as any);
 const LangDashboardAdministrationCouponsRoute =
@@ -742,6 +755,7 @@ const LangCourseCoursesCourseSlugCourseSlugChapterSlugRoute =
 export interface FileRoutesByFullPath {
   '/$lang/': typeof LangIndexRoute;
   '/$lang/about': typeof LangMiscAboutRoute;
+  '/$lang/account-deleted': typeof LangMiscAccountDeletedRoute;
   '/$lang/become-teacher': typeof LangMiscBecomeTeacherRoute;
   '/$lang/manifesto': typeof LangMiscManifestoRoute;
   '/$lang/under-construction': typeof LangMiscUnderConstructionRoute;
@@ -783,6 +797,7 @@ export interface FileRoutesByFullPath {
   '/$lang/dashboard/administration/bookings': typeof LangDashboardAdministrationBookingsRoute;
   '/$lang/dashboard/administration/careers': typeof LangDashboardAdministrationCareersRoute;
   '/$lang/dashboard/administration/content-reports': typeof LangDashboardAdministrationContentReportsRoute;
+  '/$lang/dashboard/administration/account-deletions': typeof LangDashboardAdministrationAccountDeletionsRoute;
   '/$lang/dashboard/administration/coupons': typeof LangDashboardAdministrationCouponsRoute;
   '/$lang/dashboard/administration/role': typeof LangDashboardAdministrationRoleRoute;
   '/$lang/dashboard/administration/translation-panel': typeof LangDashboardAdministrationTranslationPanelRouteWithChildren;
@@ -852,6 +867,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/$lang': typeof LangIndexRoute;
   '/$lang/about': typeof LangMiscAboutRoute;
+  '/$lang/account-deleted': typeof LangMiscAccountDeletedRoute;
   '/$lang/become-teacher': typeof LangMiscBecomeTeacherRoute;
   '/$lang/manifesto': typeof LangMiscManifestoRoute;
   '/$lang/under-construction': typeof LangMiscUnderConstructionRoute;
@@ -893,6 +909,7 @@ export interface FileRoutesByTo {
   '/$lang/dashboard/administration/bookings': typeof LangDashboardAdministrationBookingsRoute;
   '/$lang/dashboard/administration/careers': typeof LangDashboardAdministrationCareersRoute;
   '/$lang/dashboard/administration/content-reports': typeof LangDashboardAdministrationContentReportsRoute;
+  '/$lang/dashboard/administration/account-deletions': typeof LangDashboardAdministrationAccountDeletionsRoute;
   '/$lang/dashboard/administration/coupons': typeof LangDashboardAdministrationCouponsRoute;
   '/$lang/dashboard/administration/role': typeof LangDashboardAdministrationRoleRoute;
   '/$lang/dashboard/administration/translation-panel': typeof LangDashboardAdministrationTranslationPanelRouteWithChildren;
@@ -963,6 +980,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/$lang/': typeof LangIndexRoute;
   '/$lang/_misc/about': typeof LangMiscAboutRoute;
+  '/$lang/_misc/account-deleted': typeof LangMiscAccountDeletedRoute;
   '/$lang/_misc/become-teacher': typeof LangMiscBecomeTeacherRoute;
   '/$lang/_misc/manifesto': typeof LangMiscManifestoRoute;
   '/$lang/_misc/under-construction': typeof LangMiscUnderConstructionRoute;
@@ -1004,6 +1022,7 @@ export interface FileRoutesById {
   '/$lang/dashboard/administration/bookings': typeof LangDashboardAdministrationBookingsRoute;
   '/$lang/dashboard/administration/careers': typeof LangDashboardAdministrationCareersRoute;
   '/$lang/dashboard/administration/content-reports': typeof LangDashboardAdministrationContentReportsRoute;
+  '/$lang/dashboard/administration/account-deletions': typeof LangDashboardAdministrationAccountDeletionsRoute;
   '/$lang/dashboard/administration/coupons': typeof LangDashboardAdministrationCouponsRoute;
   '/$lang/dashboard/administration/role': typeof LangDashboardAdministrationRoleRoute;
   '/$lang/dashboard/administration/translation-panel': typeof LangDashboardAdministrationTranslationPanelRouteWithChildren;
@@ -1075,6 +1094,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/$lang/'
     | '/$lang/about'
+    | '/$lang/account-deleted'
     | '/$lang/become-teacher'
     | '/$lang/manifesto'
     | '/$lang/under-construction'
@@ -1116,6 +1136,7 @@ export interface FileRouteTypes {
     | '/$lang/dashboard/administration/bookings'
     | '/$lang/dashboard/administration/careers'
     | '/$lang/dashboard/administration/content-reports'
+    | '/$lang/dashboard/administration/account-deletions'
     | '/$lang/dashboard/administration/coupons'
     | '/$lang/dashboard/administration/role'
     | '/$lang/dashboard/administration/translation-panel'
@@ -1185,6 +1206,7 @@ export interface FileRouteTypes {
   to:
     | '/$lang'
     | '/$lang/about'
+    | '/$lang/account-deleted'
     | '/$lang/become-teacher'
     | '/$lang/manifesto'
     | '/$lang/under-construction'
@@ -1226,6 +1248,7 @@ export interface FileRouteTypes {
     | '/$lang/dashboard/administration/bookings'
     | '/$lang/dashboard/administration/careers'
     | '/$lang/dashboard/administration/content-reports'
+    | '/$lang/dashboard/administration/account-deletions'
     | '/$lang/dashboard/administration/coupons'
     | '/$lang/dashboard/administration/role'
     | '/$lang/dashboard/administration/translation-panel'
@@ -1295,6 +1318,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/$lang/'
     | '/$lang/_misc/about'
+    | '/$lang/_misc/account-deleted'
     | '/$lang/_misc/become-teacher'
     | '/$lang/_misc/manifesto'
     | '/$lang/_misc/under-construction'
@@ -1336,6 +1360,7 @@ export interface FileRouteTypes {
     | '/$lang/dashboard/administration/bookings'
     | '/$lang/dashboard/administration/careers'
     | '/$lang/dashboard/administration/content-reports'
+    | '/$lang/dashboard/administration/account-deletions'
     | '/$lang/dashboard/administration/coupons'
     | '/$lang/dashboard/administration/role'
     | '/$lang/dashboard/administration/translation-panel'
@@ -1406,6 +1431,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   LangIndexRoute: typeof LangIndexRoute;
   LangMiscAboutRoute: typeof LangMiscAboutRoute;
+  LangMiscAccountDeletedRoute: typeof LangMiscAccountDeletedRoute;
   LangMiscBecomeTeacherRoute: typeof LangMiscBecomeTeacherRoute;
   LangMiscManifestoRoute: typeof LangMiscManifestoRoute;
   LangMiscUnderConstructionRoute: typeof LangMiscUnderConstructionRoute;
@@ -1447,6 +1473,7 @@ export interface RootRouteChildren {
   LangDashboardAdministrationBookingsRoute: typeof LangDashboardAdministrationBookingsRoute;
   LangDashboardAdministrationCareersRoute: typeof LangDashboardAdministrationCareersRoute;
   LangDashboardAdministrationContentReportsRoute: typeof LangDashboardAdministrationContentReportsRoute;
+  LangDashboardAdministrationAccountDeletionsRoute: typeof LangDashboardAdministrationAccountDeletionsRoute;
   LangDashboardAdministrationCouponsRoute: typeof LangDashboardAdministrationCouponsRoute;
   LangDashboardAdministrationRoleRoute: typeof LangDashboardAdministrationRoleRoute;
   LangDashboardAdministrationTranslationPanelRoute: typeof LangDashboardAdministrationTranslationPanelRouteWithChildren;
@@ -1678,6 +1705,13 @@ declare module '@tanstack/react-router' {
       path: '/$lang/about';
       fullPath: '/$lang/about';
       preLoaderRoute: typeof LangMiscAboutRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/$lang/_misc/account-deleted': {
+      id: '/$lang/_misc/account-deleted';
+      path: '/$lang/account-deleted';
+      fullPath: '/$lang/account-deleted';
+      preLoaderRoute: typeof LangMiscAccountDeletedRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/$lang/tutorials/$category/': {
@@ -1923,6 +1957,13 @@ declare module '@tanstack/react-router' {
       path: '/$lang/dashboard/administration/content-reports';
       fullPath: '/$lang/dashboard/administration/content-reports';
       preLoaderRoute: typeof LangDashboardAdministrationContentReportsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/$lang/dashboard/administration/account-deletions': {
+      id: '/$lang/dashboard/administration/account-deletions';
+      path: '/$lang/dashboard/administration/account-deletions';
+      fullPath: '/$lang/dashboard/administration/account-deletions';
+      preLoaderRoute: typeof LangDashboardAdministrationAccountDeletionsRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/$lang/dashboard/administration/coupons': {
@@ -2338,6 +2379,7 @@ const LangCourseCoursesCourseSlugCourseSlugRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   LangIndexRoute: LangIndexRoute,
   LangMiscAboutRoute: LangMiscAboutRoute,
+  LangMiscAccountDeletedRoute: LangMiscAccountDeletedRoute,
   LangMiscBecomeTeacherRoute: LangMiscBecomeTeacherRoute,
   LangMiscManifestoRoute: LangMiscManifestoRoute,
   LangMiscUnderConstructionRoute: LangMiscUnderConstructionRoute,
@@ -2388,6 +2430,8 @@ const rootRouteChildren: RootRouteChildren = {
     LangDashboardAdministrationCareersRoute,
   LangDashboardAdministrationContentReportsRoute:
     LangDashboardAdministrationContentReportsRoute,
+  LangDashboardAdministrationAccountDeletionsRoute:
+    LangDashboardAdministrationAccountDeletionsRoute,
   LangDashboardAdministrationCouponsRoute:
     LangDashboardAdministrationCouponsRoute,
   LangDashboardAdministrationRoleRoute: LangDashboardAdministrationRoleRoute,

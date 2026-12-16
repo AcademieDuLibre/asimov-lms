@@ -32,4 +32,5 @@ export const ALL_ON: Features = {
   furtherReading: true,
   glossaryBubbles: true,
   contentReports: true,
+  accountDeletion: true,
 };

@@ -28,6 +28,8 @@ export interface EmailConfig {
   /** The sender's address, and the name shown with it (SMTP only). */
   from: string | null;
   fromName: string | null;
+  /** Where answers go, and the address users are told to write to. */
+  replyTo: string | null;
   /** The language of the emails written in the repository (`fr`, `fr-FR`). */
   language: string;
 }
@@ -70,6 +72,7 @@ export interface EnvConfig {
   contentReports: boolean; // content.contentReports challenge and create served
   contentReportsSecret: string | null; // Signs content.contentReports challenges
   contentReportsProxyHops: number; // Proxies appending to X-Forwarded-For
+  accountDeletion: boolean; // user.accountDeletion.request served
 }
 
 export interface OpenTimestampsConfig {

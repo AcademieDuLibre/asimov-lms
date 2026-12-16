@@ -134,6 +134,69 @@ export const createUpdateResources = (
   };
 };
 
+/** The resource folders a sync read, and those whose files failed. */
+export interface ResourcesRead {
+  paths: string[];
+  failedPaths: string[];
+}
+
+/**
+ * Updates every resource the sync read. A folder counts as read even when its
+ * files failed: `createDeleteRemovedResources` never removes it.
+ */
+export const updateEveryResource = async (
+  resources: readonly ChangedResource[],
+  updateResource: (
+    resource: ChangedResource,
+    errors: string[],
+  ) => Promise<unknown>,
+  errors: string[],
+): Promise<ResourcesRead> => {
+  const read: ResourcesRead = { paths: [], failedPaths: [] };
+  for (const resource of resources) {
+    const errorCount = errors.length;
+    await updateResource(resource, errors);
+    read.paths.push(resource.path);
+    if (errors.length > errorCount) read.failedPaths.push(resource.path);
+  }
+  return read;
+};
+
+/**
+ * Removes the resources whose folder is gone from the repository. Runs on
+ * every sync, after the courses, events and tutorials that may point to a
+ * project: the sweep below only runs after a sync without any error, so a
+ * resource deleted from the repository stayed served while any other file
+ * failed. Only absent folders go, never a resource whose file failed to read.
+ * A failed folder the database does not know yet may be a renamed one whose
+ * row still holds its old path: its whole category is then kept until it
+ * reads again. A course still naming a removed project is a content error.
+ */
+export const createDeleteRemovedResources = ({
+  postgres,
+}: Pick<Dependencies, 'postgres'>) => {
+  return async ({ paths, failedPaths }: ResourcesRead, errors: string[]) => {
+    // nothing read: never empty the table
+    if (paths.length === 0) return;
+    try {
+      await postgres.exec(sql`
+        DELETE FROM content.resources
+        WHERE NOT (path = ANY(${paths}))
+          AND NOT (category = ANY(
+            SELECT split_part(failed.path, '/', 2)
+            FROM unnest(${failedPaths}::text[]) AS failed(path)
+            WHERE NOT EXISTS (
+              SELECT 1 FROM content.resources AS known
+              WHERE known.path = failed.path
+            )
+          ))
+      `);
+    } catch {
+      errors.push('Error deleting removed resources');
+    }
+  };
+};
+
 export const createDeleteResources = ({
   postgres,
 }: Pick<Dependencies, 'postgres'>) => {

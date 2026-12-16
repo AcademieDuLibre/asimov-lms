@@ -49,9 +49,12 @@ import {
   groupByQuizQuestion,
 } from './quizzes/questions/import/index.js';
 import {
+  createDeleteRemovedResources,
   createDeleteResources,
   createUpdateResources,
   groupByResource,
+  type ResourcesRead,
+  updateEveryResource,
 } from './resources/import/index.js';
 import { createIndexContent } from './search.js';
 import {
@@ -84,6 +87,7 @@ export const createProcessContentFiles = (
   const deleteProofreadings = createDeleteProofreadings(dependencies);
   const updateLabs = createUpdateLabs(dependencies);
   const updateResources = createUpdateResources(dependencies);
+  const deleteRemovedResources = createDeleteRemovedResources(dependencies);
   const updateCourses = createUpdateCourses(dependencies);
   const updateAssignments = createUpdateAssignments(dependencies);
   const updateTutorials = createUpdateTutorials(dependencies);
@@ -131,13 +135,16 @@ export const createProcessContentFiles = (
       time();
     }
 
-    // Sync resources
+    // Sync resources (those removed from the repository go last, below)
+    let resourcesRead: ResourcesRead = { paths: [], failedPaths: [] };
     {
       const resources = groupByResource(filteredFiles, errors);
       const time = timeLog(resources.length, 'resource');
-      for (const resource of resources) {
-        await updateResources(resource, errors);
-      }
+      resourcesRead = await updateEveryResource(
+        resources,
+        updateResources,
+        errors,
+      );
       time();
     }
 
@@ -224,6 +231,10 @@ export const createProcessContentFiles = (
       }
       time();
     }
+
+    // A resource whose folder was removed goes, whatever else failed. Last,
+    // once the courses, events and tutorials that may point to it are synced.
+    await deleteRemovedResources(resourcesRead, errors);
 
     // Index content
     console.log('[sync] Indexing search content (Typesense)');

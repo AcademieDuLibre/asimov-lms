@@ -88,8 +88,10 @@ export interface Sections {
   careerPortal: boolean;
   /** Certifications (`/certifications`). */
   certifications: boolean;
-  /** Plan ₿ Conferences replays (`/resources/conferences`). */
+  /** Conference replays (`/resources/conferences`). */
   conferences: boolean;
+  /** Seminar replays (`/resources/lectures`), and a teacher's lectures. */
+  lectures: boolean;
   /** Plan ₿ Labs (`/plan-b-labs`). */
   labs: boolean;
   /** The About page (`/about`): Plan ₿'s own team and story. */
@@ -258,6 +260,7 @@ export const DEFAULT_FEATURES: Features = {
     careerPortal: true,
     certifications: true,
     conferences: true,
+    lectures: true,
     labs: true,
     about: true,
   },

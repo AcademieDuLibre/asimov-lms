@@ -1,3 +1,7 @@
+import { isSectionOn } from '#src/brands/sections.ts';
+
+// The lecturers' tab goes with the seminar replays: an academy without them
+// has no lecturer to list
 export const professorTabs = [
   {
     href: '/professors/all',
@@ -19,4 +23,4 @@ export const professorTabs = [
     id: 'lecturers',
     label: 'professors.navigationTitles.lecturers',
   },
-];
+].filter((tab) => tab.id !== 'lecturers' || isSectionOn('lectures'));

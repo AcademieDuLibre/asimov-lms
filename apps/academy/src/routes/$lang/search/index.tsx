@@ -46,7 +46,7 @@ function SearchPage() {
     'youtube_channels',
     ...(isSectionOn('conferences') ? ['conference_replays'] : []),
     'glossary_words',
-    'lecture_replays',
+    ...(isSectionOn('lectures') ? ['lecture_replays'] : []),
   ];
 
   const [query, setQuery] = useState('');

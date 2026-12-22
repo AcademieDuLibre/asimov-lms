@@ -5,7 +5,8 @@
  * Every section is on unless the academy sets it to false. A section that is
  * off keeps its code: its links, menu entries and blocks are not rendered
  * (they ask `isSectionOn` or `isSectionHidden`), and its URLs send back to
- * the home page (`routes/__root.tsx`).
+ * the home page, or to the resources for a kind of resource
+ * (`routes/__root.tsx`).
  */
 import { academy } from './academy.ts';
 import type { Sections } from './schema.ts';
@@ -23,9 +24,17 @@ export const SECTION_PATHS: Record<keyof Sections, readonly string[]> = {
   careerPortal: ['/career-portal', '/dashboard/administration/careers'],
   certifications: ['/certifications'],
   conferences: ['/resources/conferences'],
+  lectures: ['/resources/lectures'],
   labs: ['/plan-b-labs'],
   about: ['/about'],
 };
+
+/**
+ * Where the URL of a section that is off sends its visitor: a kind of
+ * resource to the resources, anything else to the home page.
+ */
+export const hiddenSectionTarget = (path: string): '/resources' | '/' =>
+  /^(?:\/[^/]+)?\/resources\//.test(path) ? '/resources' : '/';
 
 /** True unless the academy turned the section off. */
 export const isSectionOn = (

@@ -7,7 +7,7 @@ import {
 } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import type { i18n } from 'i18next';
-import { isSectionHidden } from '#src/brands/sections.ts';
+import { hiddenSectionTarget, isSectionHidden } from '#src/brands/sections.ts';
 import { ErrorBoundary } from '#src/components/error-boundary.tsx';
 import { showDevtools } from '#src/features/devtools.ts';
 import { LANGUAGES } from '#src/utils/i18n.ts';
@@ -17,10 +17,14 @@ import { router } from './-router.tsx';
 export const Route = createRootRouteWithContext<{
   i18n?: i18n;
 }>()({
-  // A section this brand does not use sends back to the home page
+  // A section this brand does not use sends back to the home page, a kind
+  // of resource it does not list to the resources
   beforeLoad: ({ location }) => {
     if (isSectionHidden(location.pathname)) {
-      throw redirect({ replace: true, to: '/' });
+      throw redirect({
+        replace: true,
+        to: hiddenSectionTarget(location.pathname),
+      });
     }
   },
   component: () => (

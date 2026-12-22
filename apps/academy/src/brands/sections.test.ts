@@ -5,6 +5,7 @@ import assert from 'node:assert';
 import { BRANDS, brandConfig } from './registry.ts';
 import {
   hiddenPaths,
+  hiddenSectionTarget,
   isSectionHidden,
   isSectionOn,
   SECTION_PATHS,
@@ -99,4 +100,17 @@ describe('sections', () => {
       }
     });
   }
+
+  it('sends a kind of resource that is off to the resources, the rest home', () => {
+    for (const path of [
+      '/resources/lectures',
+      '/fr/resources/lectures',
+      '/zh-Hans/resources/lectures/a-lecture-42',
+    ]) {
+      assert.strictEqual(hiddenSectionTarget(path), '/resources', path);
+    }
+    for (const path of ['/events', '/fr/plan-b-labs', '/fr/resources']) {
+      assert.strictEqual(hiddenSectionTarget(path), '/', path);
+    }
+  });
 });

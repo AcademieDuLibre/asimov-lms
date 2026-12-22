@@ -9,6 +9,7 @@ import LockGif from '#src/assets/icons/lock.gif?no-inline';
 import BookOpen from '#src/assets/resources/library.svg';
 import VideoPreview from '#src/assets/resources/preview-video.webp?no-inline';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { useResourceNav } from '#src/features/resource-nav/use-resource-nav.ts';
 import { CourseCard } from '#src/patterns/course-card.tsx';
 import { AppContext } from '#src/providers/context.tsx';
 import { getNameAndIdFromUrl } from '#src/services/utils.tsx';
@@ -38,6 +39,11 @@ export const Route = createFileRoute('/$lang/resources/lectures/$lectureSlug')({
 
 function Lecture() {
   const { t, i18n } = useTranslation();
+  // the resources' tabs on a desktop (option `resourceTabs`), else the link back
+  const nav = useResourceNav({
+    href: '/resources/lectures',
+    text: t('resources.lectures.title'),
+  });
   const params = Route.useParams();
 
   const { courses, session } = useContext(AppContext);
@@ -99,10 +105,7 @@ function Lecture() {
   }, [lecture, isFetched, navigate, params.bookName]);
   return (
     <PageLayout
-      backLink={{
-        href: '/resources/lectures',
-        text: t('resources.lectures.title'),
-      }}
+      {...nav}
       layoutSize="wide"
       title={lecture?.name ?? undefined}
       hideTitle

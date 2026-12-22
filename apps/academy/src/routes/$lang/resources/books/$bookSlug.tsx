@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 import { PageLayout } from '#src/components/page-layout.tsx';
 import { BookLinks } from '#src/features/book-links/book-links.tsx';
+import { useResourceNav } from '#src/features/resource-nav/use-resource-nav.ts';
 import { getNameAndIdFromUrl } from '#src/services/utils.tsx';
 import { assetUrl, trpc } from '#src/utils/index.js';
 import { useShuffleSuggestedContent } from '#src/utils/resources-hook.ts';
@@ -35,6 +36,11 @@ export const Route = createFileRoute('/$lang/resources/books/$bookSlug')({
 function Book() {
   const params = Route.useParams();
   const { t, i18n } = useTranslation();
+  // the resources' tabs on a desktop (option `resourceTabs`), else the link back
+  const nav = useResourceNav({
+    href: '/resources/books',
+    text: t('resources.books.title'),
+  });
 
   const { data: book, isFetched } = useQuery(
     trpc.content.getBook.queryOptions({
@@ -64,7 +70,7 @@ function Book() {
 
   return (
     <PageLayout
-      backLink={{ href: '/resources/books', text: t('resources.books.title') }}
+      {...nav}
       layoutSize="wide"
       title={book?.title ?? undefined}
       hideTitle

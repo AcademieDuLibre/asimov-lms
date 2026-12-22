@@ -187,6 +187,12 @@ export interface Features {
    */
   library: boolean;
   /**
+   * A resource's page (a book, a film, a podcast…) keeps the resources' tabs
+   * on a desktop (`src/features/resource-nav/`). `false`: the single link
+   * back to its category, as upstream draws it; a phone keeps that link.
+   */
+  resourceTabs: boolean;
+  /**
    * Origins serving the simulator engine, e.g. `https://simulator.example`.
    * A mission link to one of them opens the simulator beside the course;
    * empty: every mission link stays a plain link.
@@ -276,6 +282,7 @@ export const DEFAULT_FEATURES: Features = {
   contentReports: false,
   accountDeletion: false,
   library: false,
+  resourceTabs: false,
   simulatorOrigins: [],
   mentor: true,
   teacherPage: 'planb',

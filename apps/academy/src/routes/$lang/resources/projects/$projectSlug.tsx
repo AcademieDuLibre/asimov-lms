@@ -14,6 +14,7 @@ import { z } from 'zod';
 import Nostr from '#src/assets/icons/nostr.svg?react';
 import { isSectionOn } from '#src/brands/sections.ts';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { useResourceNav } from '#src/features/resource-nav/use-resource-nav.ts';
 import { useNavigateMisc } from '#src/hooks/use-navigate-misc.ts';
 import { CourseCard } from '#src/patterns/course-card.tsx';
 import { AppContext } from '#src/providers/context.tsx';
@@ -49,6 +50,11 @@ export const Route = createFileRoute('/$lang/resources/projects/$projectSlug')({
 
 function Project() {
   const { t, i18n } = useTranslation();
+  // the resources' tabs on a desktop (option `resourceTabs`), else the link back
+  const nav = useResourceNav({
+    href: '/resources/projects',
+    text: t('words.projects'),
+  });
   const params = Route.useParams();
   const navigate = useNavigate();
   const { navigateTo404 } = useNavigateMisc();
@@ -140,7 +146,7 @@ function Project() {
 
   return (
     <PageLayout
-      backLink={{ href: '/resources/projects', text: t('words.projects') }}
+      {...nav}
       layoutSize="wide"
       title={project?.name ?? undefined}
       hideTitle

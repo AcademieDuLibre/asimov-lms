@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { TbBrandX, TbLink } from 'react-icons/tb';
 import { z } from 'zod';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { useResourceNav } from '#src/features/resource-nav/use-resource-nav.ts';
 import { useNavigateMisc } from '#src/hooks/use-navigate-misc.js';
 import { getNameAndIdFromUrl } from '#src/services/utils.tsx';
 import { resourceImgUrl, trpc } from '#src/utils/index.ts';
@@ -77,6 +78,11 @@ function Conference() {
   const navigate = useNavigate();
   const { navigateTo404 } = useNavigateMisc();
   const { t, i18n } = useTranslation();
+  // the resources' tabs on a desktop (option `resourceTabs`), else the link back
+  const nav = useResourceNav({
+    href: '/resources/conferences',
+    text: t('conferences.pageTitle'),
+  });
   const params = Route.useParams();
 
   const { data: rawConference, isFetched } = useQuery({
@@ -164,10 +170,7 @@ function Conference() {
 
   return (
     <PageLayout
-      backLink={{
-        href: '/resources/conferences',
-        text: t('conferences.pageTitle'),
-      }}
+      {...nav}
       layoutSize="wide"
       title={conference?.name ?? undefined}
       hideTitle

@@ -6,6 +6,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  cn,
   Flag,
   Image,
   TextTag,
@@ -48,6 +49,11 @@ interface ResourceDetailsProps {
   socials?: ReactNode;
   /** The resource kept by the library's bookmark (option `library`). */
   resourceId?: string;
+  /**
+   * A picture taller than wide (a book's cover, a film's poster): shown
+   * whole, where the default frame would cut its top and bottom.
+   */
+  portraitImage?: boolean;
 }
 
 export const ResourceDetails = ({
@@ -65,6 +71,7 @@ export const ResourceDetails = ({
   suggestedResources,
   socials,
   resourceId,
+  portraitImage,
 }: ResourceDetailsProps) => {
   const isMobile = useSmaller('md');
 
@@ -76,7 +83,12 @@ export const ResourceDetails = ({
         <div className="flex max-md:flex-col md:items-center gap-6 md:gap-4">
           <Image
             breakpoints={{ default: 470 }}
-            className="max-md:mx-auto max-md:aspect-auto max-md:max-w-50 md:w-58 h-auto md:max-h-54 object-cover [overflow-clip-margin:_unset] border-[0.5px] border-neutral-100 rounded-lg md:rounded-2xl"
+            className={cn(
+              'max-md:mx-auto max-md:aspect-auto max-md:max-w-50 h-auto [overflow-clip-margin:_unset] border-[0.5px] border-neutral-100 rounded-lg md:rounded-2xl',
+              portraitImage
+                ? 'md:w-auto md:max-w-58 md:max-h-80 md:shrink-0 object-contain'
+                : 'md:w-58 md:max-h-54 object-cover',
+            )}
             alt={title}
             src={imgSrc}
           />

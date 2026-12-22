@@ -23,7 +23,7 @@ import {
 } from './utils.ts';
 
 export interface BookBrand {
-  /** The academy's name: the instructor line and the closing words. */
+  /** The academy's name: the closing words, and the instructor line of a course without a teacher. */
   name: string;
   /** URL of the logo for light pages (cover, page footer, last page). */
   logo: string;
@@ -68,11 +68,17 @@ export function generateCoverHtml(options: {
   name: string;
   goal: string;
   objectives: string[];
+  /** The course's teachers, named on the instructor line. */
+  teachers?: string[];
   brand: BookBrand;
   locales: Locales;
   today?: string;
 }): string {
   const { courseCode, lang, name, goal, objectives, brand } = options;
+  // The instructor is who teaches the course; the academy only when the
+  // course names nobody.
+  const teachers = (options.teachers ?? []).filter((name) => name.trim());
+  const instructor = teachers.length > 0 ? teachers.join(', ') : brand.name;
   const locales = options.locales;
 
   const today = options.today ?? getTodayDate();
@@ -99,7 +105,7 @@ export function generateCoverHtml(options: {
     <div class="instructor-section">
       <div class="instructor-logo-wrap">${logo(brand, 'instructor-logo-svg')}</div>
       <hr class="instructor-divider" />
-      <div class="instructor-name-line">${escapeHtml(say(locales, 'book.instructor'))}: ${escapeHtml(brand.name)}</div>
+      <div class="instructor-name-line">${escapeHtml(say(locales, 'book.instructor'))}: ${escapeHtml(instructor)}</div>
       <hr class="instructor-divider" />
     </div>
   `;

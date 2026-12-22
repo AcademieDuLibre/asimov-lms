@@ -1,13 +1,15 @@
 import type {
+  CourseChapterResponse,
   CourseResponse,
   CourseSourceEntry,
   CourseSourceRef,
   CourseSources,
 } from '@blms/types';
+import { TbFileStack } from 'react-icons/tb';
 import { academy } from '../../brands/academy.ts';
 import type { Features } from '../../brands/schema.ts';
 import { placeholders, type Translate } from '../text.ts';
-import type { CourseFeatureData, Feature } from '../types.ts';
+import type { ChapterToolData, CourseFeatureData, Feature } from '../types.ts';
 import {
   courseChapters,
   isPlanbUrl,
@@ -16,6 +18,11 @@ import {
   markdownLinks,
   perCourse,
 } from './links.ts';
+import {
+  type NumberedCitation,
+  type NumberedReferences,
+  numberReferences,
+} from './references.ts';
 
 /**
  * Sources (feature `sources`): what the course
@@ -207,7 +214,7 @@ export const hasSourceFacts = (
  * outside links.
  */
 export const sourcesFeature = (
-  features: Pick<Features, 'sources'> = academy.features,
+  features: Pick<Features, 'sources' | 'sidePanel'> = academy.features,
 ): Feature => ({
   id: 'sources',
   tab: {
@@ -219,6 +226,23 @@ export const sourcesFeature = (
       features.sources &&
       (data?.hasSourceFacts === true || citedLinks(course).length > 0),
   },
+  // The chapter's references, in the side panel, when the chapter has some
+  ...(features.sources && features.sidePanel
+    ? {
+        tool: {
+          label: 'features.sources.tool',
+          icon: TbFileStack,
+          appliesTo: (chapter: CourseChapterResponse, data?: ChapterToolData) =>
+            data?.course !== undefined &&
+            chapterCitations(
+              numberReferences(bibliography(data.course, data.sources), ''),
+              data.course,
+              chapter.chapterId,
+            ).length > 0,
+          load: () => import('./chapter-sources.tsx'),
+        },
+      }
+    : {}),
 });
 
 export const sources = sourcesFeature();
@@ -355,6 +379,24 @@ export const bibliography = (
     done.add(k);
     return [{ chapter: h, citations }];
   });
+};
+
+/**
+ * The references of one chapter, numbered as on the sources page (its
+ * group of the numbered bibliography); none when it cites nothing.
+ */
+export const chapterCitations = (
+  numbered: NumberedReferences,
+  course: Pick<CourseResponse, 'parts'>,
+  chapterId: string,
+): NumberedCitation[] => {
+  const chapter = courseChapters(course).find((c) => c.chapterId === chapterId);
+  if (!chapter) return [];
+  const key = headingKey({ number: chapter.number, title: chapter.title });
+  return (
+    numbered.groups.find((group) => headingKey(group.chapter) === key)
+      ?.citations ?? []
+  );
 };
 
 /**

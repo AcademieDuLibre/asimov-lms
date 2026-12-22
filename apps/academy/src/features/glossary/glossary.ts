@@ -1,6 +1,8 @@
+import type { CourseChapterResponse } from '@blms/types';
+import { TbVocabulary } from 'react-icons/tb';
 import { academy } from '../../brands/academy.ts';
 import type { Features } from '../../brands/schema.ts';
-import type { Feature } from '../types.ts';
+import type { ChapterToolData, Feature } from '../types.ts';
 
 /**
  * Glossary bubbles (feature `glossary`, option `glossaryBubbles`): a word
@@ -96,6 +98,32 @@ export const bubbleDefinition = (word: GlossaryEntry): string => {
   return end ? full.slice(0, end.index + 1) : full;
 };
 
+/** The target of every markdown link, `[text](target)`. */
+const LINK_TARGET = /\]\(\s*<?([^)\s>]+)/g;
+
+/** The glossary words a chapter links to, once each, in order. */
+export const chapterGlossarySlugs = (markdown: string): string[] => [
+  ...new Set(
+    [...markdown.matchAll(LINK_TARGET)].flatMap((m) => {
+      const slug = glossarySlug(m[1]);
+      return slug ? [slug] : [];
+    }),
+  ),
+];
+
+/** The words of the glossary a chapter links to, once each, in order. */
+export const chapterGlossaryWords = <W extends GlossaryEntry>(
+  chapter: Pick<CourseChapterResponse, 'rawContent'>,
+  words: Iterable<W> | undefined,
+): W[] => {
+  if (!words) return [];
+  const all = [...words];
+  return chapterGlossarySlugs(chapter.rawContent ?? '').flatMap((slug) => {
+    const word = findGlossaryWord(all, slug);
+    return word ? [word] : [];
+  });
+};
+
 export const glossaryFeature = (
   features: Features = academy.features,
 ): Feature => ({
@@ -109,6 +137,20 @@ export const glossaryFeature = (
           },
           load: () => import('./glossary-word.tsx'),
         },
+        // The chapter's glossary words, in the side panel, when it has some
+        ...(features.sidePanel
+          ? {
+              tool: {
+                label: 'features.glossary.tool',
+                icon: TbVocabulary,
+                appliesTo: (
+                  chapter: CourseChapterResponse,
+                  data?: ChapterToolData,
+                ) => chapterGlossaryWords(chapter, data?.glossary).length > 0,
+                load: () => import('./chapter-glossary.tsx'),
+              },
+            }
+          : {}),
       }
     : {}),
 });

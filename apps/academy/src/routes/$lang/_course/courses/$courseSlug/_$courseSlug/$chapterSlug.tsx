@@ -32,6 +32,10 @@ import { FinalStepCard } from '#src/features/final-steps/final-step-card.tsx';
 import { finalStepOf } from '#src/features/final-steps/final-steps.ts';
 import { FeatureToolSlot } from '#src/features/hooks.tsx';
 import { ReportArea } from '#src/features/report/report-area.tsx';
+import {
+  ChapterSidePanel,
+  ChapterToolPills,
+} from '#src/features/side-panel/chapter-side-panel.tsx';
 // The sources feature's numbers in the text
 import { useSourceMarks } from '#src/features/sources/source-marks.tsx';
 import { useDisclosure } from '#src/hooks/use-disclosure.ts';
@@ -860,7 +864,9 @@ function CourseChapter() {
                     displayNext && <BottomButton chapter={chapter} />}
                 </div>
 
-                {!chapter.isCourseExam &&
+                {/* The side panel, when on, holds the plan and the tools */}
+                {!academy.features.sidePanel &&
+                  !chapter.isCourseExam &&
                   !chapter.isCourseConclusion &&
                   !chapter.isSingleTrialExam && (
                     <div className="ml-10 mt-7 shrink-0 max-2xl:hidden w-60">
@@ -875,6 +881,11 @@ function CourseChapter() {
                       <FeatureToolSlot chapter={chapter} />
                     </div>
                   )}
+                {/* On a phone the side panel's tools are pills above the
+                    chapter, the exam and the conclusion included */}
+                {academy.features.sidePanel && (
+                  <ChapterToolPills chapter={chapter} chapters={chapters} />
+                )}
               </div>
             </div>
           </div>
@@ -885,6 +896,16 @@ function CourseChapter() {
             isOpen={isAuthModalOpen}
             onClose={closeAuthModal}
             initialState={AuthModalState.SignIn}
+          />
+        )}
+
+        {/* The side panel, on every chapter, stays while the next one
+            loads, and goes when the load ends without a chapter */}
+        {academy.features.sidePanel && (
+          <ChapterSidePanel
+            chapter={chapter}
+            settled={needsAccess || isFetched}
+            chapters={chapters}
           />
         )}
 

@@ -1,5 +1,6 @@
 /** biome-ignore-all lint/correctness/useHookAtTopLevel: TODO check */
-import { NotificationType } from '@blms/constants';
+import { NotificationType, UserRole } from '@blms/constants';
+import { canAccess } from '@blms/shared';
 import type { JoinedUserNotification } from '@blms/types';
 import { Button, Checkbox, cn, Label, Loader, Switch, TextTag } from '@blms/ui';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -13,9 +14,11 @@ import { MdAccessAlarm } from 'react-icons/md';
 import { TbMailOpenedFilled, TbSpeakerphone } from 'react-icons/tb';
 import { isSectionOn } from '#src/brands/sections.ts';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { notificationsPageTabs } from '#src/features/account-notifications/account-notifications.ts';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { AppContext } from '#src/providers/context.tsx';
 import { NotificationsContext } from '#src/providers/userNotificationsContext.tsx';
+import { showEmailProfileNotificationNavbar } from '#src/routes/$lang/account/index.tsx';
 import { formatDate, formatHourRange } from '#src/utils/date.ts';
 import { isTeacherAnnouncementType } from '#src/utils/notifications.ts';
 import { trpc } from '#src/utils/trpc.ts';
@@ -26,8 +29,21 @@ export const Route = createFileRoute('/$lang/notifications/')({
 
 function NotificationsDashboard() {
   const { t } = useTranslation();
+  const { user } = useContext(AppContext);
   return (
     <PageLayout
+      // the account's tabs, when the academy shows this page as one of them
+      // (to a signed-in reader: the account's pages send the others away)
+      tabs={
+        user
+          ? notificationsPageTabs(t, {
+              teacher: Boolean(
+                user.professorId && canAccess(UserRole.Professor)(user),
+              ),
+              emailToCheck: showEmailProfileNotificationNavbar(user),
+            })
+          : []
+      }
       layoutSize="max"
       title={t('notifications.notifications')}
       description={t('notifications.dashboardDescription')}

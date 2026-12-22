@@ -13,6 +13,7 @@ import {
 } from 'react-icons/tb';
 import Nostr from '#src/assets/icons/nostr.svg?react';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { notificationsTab } from '#src/features/account-notifications/account-notifications.ts';
 import { AppContext } from '#src/providers/context.js';
 import { isUUID, resourceImgUrl, trpc } from '#src/utils/index.ts';
 import { MakeModificationBlock } from '../dashboard/professor/-components/make-modification.tsx';
@@ -88,6 +89,8 @@ function ProfessorProfile() {
           label: t('words.invoices'),
           href: '/account/invoices',
         },
+        // « Notifications », when the academy shows it as an account tab
+        ...notificationsTab(t),
       ]}
     >
       <div className="flex flex-col gap-4 lg:gap-8">

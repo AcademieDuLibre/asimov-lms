@@ -19,6 +19,7 @@ import { TbCheck } from 'react-icons/tb';
 import { z } from 'zod';
 import { PageLayout } from '#src/components/page-layout.tsx';
 import { AccountDeletionSection } from '#src/features/account-deletion/account-deletion-section.tsx';
+import { notificationsTab } from '#src/features/account-notifications/account-notifications.ts';
 import { useDisclosure } from '#src/hooks/use-disclosure.ts';
 import { AppContext } from '#src/providers/context.js';
 import { trpc } from '#src/utils/trpc.ts';
@@ -82,6 +83,8 @@ function AccountSettings() {
           label: t('words.invoices'),
           href: '/account/invoices',
         },
+        // « Notifications », when the academy shows it as an account tab
+        ...notificationsTab(t),
       ]}
     >
       <section className="flex flex-col gap-2.5 md:gap-4">

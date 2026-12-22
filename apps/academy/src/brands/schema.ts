@@ -205,6 +205,11 @@ export interface Features {
    * `teacherGuide`). `'off'`: no page, no pill, the URL sends back home.
    */
   teacherPage: 'planb' | 'guide' | 'off';
+  /**
+   * The public repository behind the footer's GitHub links (« FOSS & open
+   * content »): the academy's own, in place of Plan ₿'s content repository.
+   */
+  footerRepository: string;
   /** What the teacher guide points to, when `teacherPage` is `'guide'`. */
   teacherGuide: TeacherGuide;
 }
@@ -279,6 +284,8 @@ export const DEFAULT_FEATURES: Features = {
   simulatorOrigins: [],
   mentor: true,
   teacherPage: 'planb',
+  footerRepository:
+    'https://github.com/PlanB-Network/bitcoin-educational-content',
   teacherGuide: {
     contentRepository:
       'https://github.com/PlanB-Network/bitcoin-educational-content',

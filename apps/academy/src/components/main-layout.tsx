@@ -74,7 +74,11 @@ export const MainLayout = ({
         navbarTitle={navbarTitle}
       />
 
-      <div className="flex w-full grow overflow-hidden">
+      {/* Clipped, not hidden: `hidden` makes a scroll container, and a
+          `sticky` element of a page then never follows the window. The
+          main frame keeps `min-w-0`, which `hidden` gave it: it shrinks
+          beside the menu whatever its content's width. */}
+      <div className="flex w-full grow overflow-clip">
         {/* Sidebar */}
         <SideBarContent
           isSidebarOpen={isSidebarOpen}
@@ -130,7 +134,7 @@ export const MainLayout = ({
         {/* Main frame */}
         <div
           className={cn(
-            'flex flex-col w-full overflow-hidden transition-all ease-in-out mt-15 lg:mt-18',
+            'flex flex-col w-full min-w-0 overflow-clip transition-all ease-in-out mt-15 lg:mt-18',
             isSidebarOpen ? openMargin : closedMargin,
           )}
           style={{ willChange: 'margin-left' }}

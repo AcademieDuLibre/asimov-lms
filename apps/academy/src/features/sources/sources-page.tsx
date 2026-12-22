@@ -132,10 +132,6 @@ export const SourcesPage = () => {
     );
   };
   const shown = (wide ? pointed : null) ?? kept;
-  const order = useMemo(
-    () => [...places.keys()].sort((x, y) => x - y),
-    [places],
-  );
   const target = useHashReference();
 
   useEffect(() => {
@@ -176,7 +172,6 @@ export const SourcesPage = () => {
     },
   };
   const place = shown === null ? undefined : places.get(shown);
-  const at = shown === null ? -1 : order.indexOf(shown);
   const panel =
     shown !== null && place ? (
       <Place
@@ -188,9 +183,6 @@ export const SourcesPage = () => {
         }
         text={text}
         href={`/${uiLanguage}/courses/${course?.id}/${place.chapterId}`}
-        previous={at > 0 ? order[at - 1] : null}
-        next={at >= 0 && at < order.length - 1 ? order[at + 1] : null}
-        onGo={list.onKeep}
         onClose={() => {
           stay();
           setPointed(null);
@@ -254,16 +246,23 @@ export const SourcesPage = () => {
             )}
           </div>
           {wide && places.size > 0 && (
-            <aside
-              onPointerEnter={stay}
-              onPointerLeave={leave}
-              className="sticky top-28 flex max-h-[calc(100dvh-8rem)] w-[400px] shrink-0 flex-col gap-5 self-start overflow-y-auto border-l border-neutral-200 py-1 pl-8 xl:w-[480px] dark:border-neutral-700"
-            >
-              {panel ?? (
-                <p className="body-small text-neutral-500 dark:text-neutral-400">
-                  {text.hint}
-                </p>
-              )}
+            // as tall as the list, and a little into the page's bottom
+            // margin so the panel still stands whole beside the last
+            // references: its rule runs beside every reference, the panel
+            // itself follows the window inside it
+            <aside className="-mb-32 w-[400px] shrink-0 self-stretch border-l border-neutral-200 pl-8 xl:w-[480px] dark:border-neutral-700">
+              {/* the pointer may rest on the panel without closing it */}
+              <div
+                onPointerEnter={stay}
+                onPointerLeave={leave}
+                className="sticky top-32 flex max-h-[calc(100dvh-9rem)] flex-col gap-5 overflow-y-auto py-1"
+              >
+                {panel ?? (
+                  <p className="body-small text-neutral-500 dark:text-neutral-400">
+                    {text.hint}
+                  </p>
+                )}
+              </div>
             </aside>
           )}
           {!wide && panel && (
@@ -438,8 +437,8 @@ const References = ({
 
 /**
  * Where a reference stands in the course: the chapter, the section, the
- * paragraph with the sourced words marked, the way to that place, then the
- * reference itself and its neighbours. `sheet`: drawn over the page, in a
+ * paragraph with the sourced words marked (when the text has it), the way
+ * to that place, then the reference itself. `sheet`: drawn over the page, in a
  * dialog (a narrow screen); else beside the list.
  */
 const Place = ({
@@ -448,9 +447,6 @@ const Place = ({
   citation,
   text,
   href,
-  previous,
-  next,
-  onGo,
   onClose,
   sheet,
 }: {
@@ -459,14 +455,13 @@ const Place = ({
   citation: Citation | undefined;
   text: SourcesText;
   href: string;
-  previous: number | null;
-  next: number | null;
-  onGo: (n: number) => void;
   onClose: () => void;
   sheet: boolean;
 }) => {
   const Heading = sheet ? DialogTitle : 'h3';
   const kind = citation ? kindLabel(citation, text) : null;
+  // the paragraph was found in the text; else the chapter alone is known
+  const found = place.segments.length > 0;
   return (
     <>
       <div className="flex items-center justify-between gap-3">
@@ -505,12 +500,36 @@ const Place = ({
           {place.heading}
         </p>
       )}
-      <blockquote className="border-l-[3px] border-orange-500 pl-4 text-base leading-[1.7] [overflow-wrap:anywhere]">
-        <Excerpt segments={place.segments} n={n} />
-      </blockquote>
+      {found ? (
+        <blockquote className="border-l-[3px] border-orange-500 pl-4 text-base leading-[1.7] [overflow-wrap:anywhere]">
+          <Excerpt segments={place.segments} n={n} />
+        </blockquote>
+      ) : null}
+      {place.facts.length > 0 && (
+        <div className="flex flex-col gap-2 min-w-0">
+          <p className="text-[13px] font-semibold text-neutral-500 dark:text-neutral-400">
+            {text.supports}
+          </p>
+          {place.facts.map((fact, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list; two facts may share their claim
+            <div key={index} className="flex flex-col gap-1.5 min-w-0">
+              <p className="text-[15px] leading-[1.55] [overflow-wrap:anywhere]">
+                {fact.claim}
+              </p>
+              {/* the words of the course, as the file quotes them, when
+                  the text of this language does not have them */}
+              {!found && fact.passage && (
+                <blockquote className="border-l-[3px] border-neutral-300 pl-4 text-sm leading-[1.6] text-neutral-600 [overflow-wrap:anywhere] dark:border-neutral-600 dark:text-neutral-400">
+                  {fact.passage}
+                </blockquote>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
       <Link
         to={href}
-        hash={`src-${n}`}
+        hash={found ? `src-${n}` : undefined}
         className={cn(
           'inline-flex items-center gap-2 self-start font-semibold',
           sheet
@@ -518,7 +537,7 @@ const Place = ({
             : 'rounded-full bg-orange-500 px-[18px] py-2.5 text-[15px] text-white hover:bg-orange-600',
         )}
       >
-        {text.openChapter}
+        {found ? text.openChapter : text.openChapterOnly}
         <TbArrowRight aria-hidden />
       </Link>
       <hr className="border-neutral-200 dark:border-neutral-700" />
@@ -546,30 +565,6 @@ const Place = ({
           )}
         </div>
       )}
-      <nav className="flex items-center justify-between gap-3 text-sm">
-        {previous === null ? (
-          <span />
-        ) : (
-          <button
-            type="button"
-            onClick={() => onGo(previous)}
-            className="inline-flex items-center gap-1.5 text-neutral-500 hover:text-orange-500 dark:text-neutral-400"
-          >
-            <TbArrowLeft aria-hidden />[{previous}]
-            <span className={cn(sheet && 'sr-only')}>{text.previous}</span>
-          </button>
-        )}
-        {next !== null && (
-          <button
-            type="button"
-            onClick={() => onGo(next)}
-            className="inline-flex items-center gap-1.5 font-medium hover:text-orange-500"
-          >
-            <span className={cn(sheet && 'sr-only')}>{text.next}</span>[{next}]
-            <TbArrowRight aria-hidden />
-          </button>
-        )}
-      </nav>
     </>
   );
 };

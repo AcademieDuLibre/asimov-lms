@@ -40,6 +40,18 @@ export interface CourseReference {
   chapter: ChapterHeading;
   /** The chapter it belongs to; null for facts tied to no chapter. */
   chapterId: string | null;
+  /** What the course says on the strength of this reference. */
+  facts: SourcedFact[];
+}
+
+/**
+ * A fact of `sources.yml` a reference backs: what the course claims and,
+ * when the file quotes it, the words of the course that say so (in the
+ * language the file was written in).
+ */
+export interface SourcedFact {
+  claim: string;
+  passage: string | null;
 }
 
 /** A verified fact's passage and the numbers of the works it rests on. */
@@ -82,14 +94,20 @@ export const sourceIndex = (
     const keys = new Map<string, number>();
     const links = new Map<string, number>();
     for (const { n, citation } of group.citations) {
-      references.set(n, { n, citation, chapter: group.chapter, chapterId });
+      references.set(n, {
+        n,
+        citation,
+        chapter: group.chapter,
+        chapterId,
+        facts: [],
+      });
       keys.set(citationKey(citation), n);
       if (citation.url) links.set(urlKey(citation.url), n);
     }
     if (!chapterId) continue;
     const passages = (data?.entries ?? []).flatMap((entry) => {
       const passage = entry.passage?.trim();
-      if (entry.chapterId !== chapterId || !passage) return [];
+      if (entry.chapterId !== chapterId) return [];
       const numbers = [
         ...new Set(
           entry.sources.flatMap((s) => {
@@ -98,7 +116,13 @@ export const sourceIndex = (
           }),
         ),
       ].sort((a, b) => a - b);
-      return numbers.length > 0 ? [{ passage, numbers }] : [];
+      const claim = entry.claim.trim();
+      if (claim) {
+        for (const n of numbers) {
+          references.get(n)?.facts.push({ claim, passage: passage || null });
+        }
+      }
+      return passage && numbers.length > 0 ? [{ passage, numbers }] : [];
     });
     chapters.set(chapterId, { links, passages });
   }
@@ -616,6 +640,8 @@ export interface ReferencePlace {
   /** The section heading the paragraph stands under, when it has one. */
   heading: string | null;
   segments: Segment[];
+  /** What the course says on the strength of the reference. */
+  facts: SourcedFact[];
 }
 
 const blockText = (leaves: readonly Leaf[]) =>
@@ -639,7 +665,8 @@ export const headingAbove = (
 /**
  * The first place of each reference in the course text, by number. A
  * reference that marks no spot (a passage in another language, a link the
- * text no longer has) has none.
+ * text no longer has) stands at its chapter, without a paragraph
+ * (`segments` empty); one tied to no chapter has no place.
  */
 export const referencePlaces = (
   course: Pick<CourseResponse, 'parts'>,
@@ -660,9 +687,20 @@ export const referencePlaces = (
             chapter: { number: chapter.number, title: chapter.title },
             heading: headingAbove(blocks, b),
             segments: excerpt(leaves[b], spot),
+            facts: index.references.get(n)?.facts ?? [],
           });
         }
       }
+    });
+  }
+  for (const [n, reference] of index.references) {
+    if (places.has(n) || reference.chapterId === null) continue;
+    places.set(n, {
+      chapterId: reference.chapterId,
+      chapter: reference.chapter,
+      heading: null,
+      segments: [],
+      facts: reference.facts,
     });
   }
   return places;

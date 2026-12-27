@@ -6,6 +6,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { notificationsTab } from '#src/features/account-notifications/account-notifications.ts';
 import { AppContext } from '#src/providers/context.js';
 import { trpc } from '#src/utils/trpc.js';
 import { BillingSection } from './-components/billing-section.tsx';
@@ -70,6 +71,8 @@ function Invoices() {
           label: t('words.invoices'),
           href: '/account/invoices',
         },
+        // « Notifications », when the academy shows it as an account tab
+        ...notificationsTab(t),
       ]}
     >
       {invoices && <BillingSection invoices={invoices} />}

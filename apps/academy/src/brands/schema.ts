@@ -187,6 +187,13 @@ export interface Features {
    */
   library: boolean;
   /**
+   * The notifications page is a tab of the account
+   * (`src/features/account-notifications/`): it shows the account's tabs,
+   * and the account's pages show a « Notifications » tab. `false`: the page
+   * stands alone, reached from the bell, as upstream draws it.
+   */
+  accountNotifications: boolean;
+  /**
    * Origins serving the simulator engine, e.g. `https://simulator.example`.
    * A mission link to one of them opens the simulator beside the course;
    * empty: every mission link stays a plain link.
@@ -276,6 +283,7 @@ export const DEFAULT_FEATURES: Features = {
   contentReports: false,
   accountDeletion: false,
   library: false,
+  accountNotifications: false,
   simulatorOrigins: [],
   mentor: true,
   teacherPage: 'planb',

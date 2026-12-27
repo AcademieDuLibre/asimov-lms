@@ -14,6 +14,7 @@ import {
 import { z } from 'zod';
 import { PageLayout } from '#src/components/page-layout.tsx';
 import { WithLibraryButton } from '#src/features/library/library-button.tsx';
+import { useResourceNav } from '#src/features/resource-nav/use-resource-nav.ts';
 import { getNameAndIdFromUrl } from '#src/services/utils.tsx';
 import { trpc } from '#src/utils/index.js';
 import { ListElement2 } from '../../_course/courses/$courseSlug/_$courseSlug/summer-school.tsx';
@@ -41,6 +42,11 @@ export const Route = createFileRoute('/$lang/resources/papers/$paperSlug')({
 function Paper() {
   const params = Route.useParams();
   const { t } = useTranslation();
+  // the resources' tabs on a desktop (option `resourceTabs`), else the link back
+  const nav = useResourceNav({
+    href: '/resources/papers',
+    text: t('resources.papers.papers'),
+  });
 
   const { data: paper, isFetched } = useQuery(
     trpc.content.getResearchPaper.queryOptions({
@@ -61,10 +67,7 @@ function Paper() {
 
   return (
     <PageLayout
-      backLink={{
-        href: '/resources/papers',
-        text: t('resources.papers.papers'),
-      }}
+      {...nav}
       layoutSize="wide"
       title={paper?.title ?? undefined}
       hideTitle

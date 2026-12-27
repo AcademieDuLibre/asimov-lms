@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { useResourceNav } from '#src/features/resource-nav/use-resource-nav.ts';
 import { useNavigateMisc } from '#src/hooks/use-navigate-misc.ts';
 import { getNameAndIdFromUrl } from '#src/services/utils.tsx';
 import { resourceImgUrl, trpc } from '#src/utils/index.ts';
@@ -36,6 +37,11 @@ function Movie() {
   const navigate = useNavigate();
   const { navigateTo404 } = useNavigateMisc();
   const { t, i18n } = useTranslation();
+  // the resources' tabs on a desktop (option `resourceTabs`), else the link back
+  const nav = useResourceNav({
+    href: '/resources/movies',
+    text: t('resources.movies.title'),
+  });
   const params = Route.useParams();
 
   const { data: movie, isFetched } = useQuery(
@@ -65,10 +71,7 @@ function Movie() {
 
   return (
     <PageLayout
-      backLink={{
-        href: '/resources/movies',
-        text: t('resources.movies.title'),
-      }}
+      {...nav}
       layoutSize="wide"
       title={movie?.title ?? undefined}
       hideTitle

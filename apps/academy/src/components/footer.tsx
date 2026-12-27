@@ -29,7 +29,8 @@ const SOCIAL_LINKS = [
     label: 'YouTube',
   },
   {
-    href: 'https://github.com/PlanB-Network/bitcoin-educational-content',
+    // the academy's own repository (option `footerRepository`)
+    href: academy.features.footerRepository,
     icon: BsGithub,
     isReactIcon: true,
     label: 'Github',
@@ -108,8 +109,9 @@ export const Footer = ({
                 {SITE_NAME} • {new Date().getFullYear()} –{' '}
                 {t('footer.FOSSOpenContent')}
               </span>
+              {/* the academy's own repository (option `footerRepository`) */}
               <a
-                href="https://github.com/PlanB-Network/bitcoin-educational-content"
+                href={academy.features.footerRepository}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -156,8 +158,9 @@ export const Footer = ({
         <div className="flex items-center flex-col gap-1 text-neutral-400 text-center px-2 py-3 border-t border-t-brown-200 body-extra-small">
           <span className="flex items-center gap-1">
             {t('footer.FOSSOpenContent')}
+            {/* the academy's own repository (option `footerRepository`) */}
             <a
-              href="https://github.com/PlanB-Network/bitcoin-educational-content"
+              href={academy.features.footerRepository}
               target="_blank"
               rel="noreferrer"
             >

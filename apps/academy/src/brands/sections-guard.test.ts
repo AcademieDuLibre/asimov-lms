@@ -23,12 +23,18 @@ const GUARDED = {
     paths: ['/resources/conferences', '/conferences'],
     folder: 'routes/$lang/resources/conferences/',
   },
+  lectures: {
+    paths: ['/resources/lectures'],
+    folder: 'routes/$lang/resources/lectures/',
+  },
   labs: { paths: ['/plan-b-labs'], folder: 'routes/$lang/_misc/plan-b-labs/' },
 } as const;
 type Guarded = keyof typeof GUARDED;
 
 /** Files that use a section's code without linking to it, and why. */
 const ALLOWED: Record<string, string> = {
+  'routes/$lang/resources/-components/cards/lecture-card.tsx':
+    "a lecture's card, drawn only by the lectures' pages and by a teacher's page, which asks",
   'routes/$lang/resources/-components/lecture-buy.tsx':
     "buys a lecture replay with the events' payment modal; no link to /events",
 };

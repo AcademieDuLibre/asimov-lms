@@ -9,6 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
+import { isSectionOn } from '#src/brands/sections.ts';
 import { PageLayout } from '#src/components/page-layout.js';
 import { ProfessorCard } from '#src/components/professor-card.js';
 import { trpc } from '#src/utils/trpc.js';
@@ -55,7 +56,8 @@ export function ProfessorCategoryPage() {
         return (
           professor.coursesCount > 0 ||
           professor.tutorialsCount > 0 ||
-          professor.lecturesCount > 0
+          // A teacher known only for lectures has nothing to show without them
+          (isSectionOn('lectures') && professor.lecturesCount > 0)
         );
       }
       case 'teachers': {
@@ -65,7 +67,7 @@ export function ProfessorCategoryPage() {
         return professor.tutorialsCount && professor.tutorialsCount > 0;
       }
       case 'lecturers': {
-        return professor.lecturesCount > 0;
+        return isSectionOn('lectures') && professor.lecturesCount > 0;
       }
       default: {
         return false;

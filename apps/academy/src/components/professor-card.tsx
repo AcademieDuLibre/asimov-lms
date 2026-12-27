@@ -4,6 +4,7 @@ import { cn, Image } from '@blms/ui';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { TbBrandLinkedin } from 'react-icons/tb';
+import { isSectionOn } from '#src/brands/sections.ts';
 import { useDisclosure } from '#src/hooks/use-disclosure.ts';
 import { resourceImgUrl } from '#src/utils/index.js';
 import NostrIcon from '../assets/icons/nostr-primary.svg';
@@ -125,7 +126,8 @@ export const ProfessorCardReduced = ({
               <span className={wordCountClass}>{t('words.tutorials')}</span>
             </div>
           )}
-          {professor.lecturesCount > 0 && (
+          {/* Lectures are counted only where the seminar replays are on */}
+          {isSectionOn('lectures') && professor.lecturesCount > 0 && (
             <div
               className={cn(
                 'flex flex-col gap',
@@ -301,7 +303,8 @@ const CourseAndTutorials = ({ professor }: ProfessorCardProps) => {
           </span>
         </div>
       )}
-      {professor.lecturesCount > 0 && (
+      {/* Lectures are counted only where the seminar replays are on */}
+      {isSectionOn('lectures') && professor.lecturesCount > 0 && (
         <div className="flex flex-col items-center gap-2">
           <span className="font-normal text-2xl lg:text-6xl">
             {professor.lecturesCount}

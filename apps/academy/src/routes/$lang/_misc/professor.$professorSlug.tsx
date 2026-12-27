@@ -6,6 +6,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
+import { isSectionOn } from '#src/brands/sections.ts';
 import { PageLayout } from '#src/components/page-layout.js';
 import {
   professorHasTipsAvailable,
@@ -166,7 +167,8 @@ function ProfessorDetail() {
               </div>
             </>
           )}
-          {lectures && lectures?.length > 0 && (
+          {/* An academy without the seminar replays does not list them */}
+          {isSectionOn('lectures') && lectures && lectures?.length > 0 && (
             <>
               <div className="mt-6 lg:mt-12 title-large-24px md:display-small-32px">
                 <span>{t('words.lectures')}</span>

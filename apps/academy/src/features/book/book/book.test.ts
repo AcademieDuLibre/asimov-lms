@@ -27,6 +27,7 @@ import {
   renderMarkdown,
   wrapImages,
 } from './markdown.ts';
+import { generateCoverHtml } from './templates.ts';
 import { escapeHtml, formatCourseCode } from './utils.ts';
 
 describe('flip: facing pages', () => {
@@ -336,6 +337,35 @@ describe('generateBook', () => {
     today: '2026-12-01',
   });
 
+  it('names the academy as instructor when the course has no teacher', () => {
+    const page = generateCoverHtml({
+      courseCode: 'btc101',
+      lang: 'fr',
+      name: 'Le parcours',
+      goal: 'Comprendre',
+      objectives: [],
+      brand: {
+        name: 'Example Academy',
+        logo: 'logo.svg',
+        url: 'https://lms.example',
+        cover: {
+          background: '#000',
+          halo: '#f50',
+          accent: '#f50',
+          text: '#fff',
+          mark: 'mark.svg',
+        },
+      },
+      locales: {
+        locale: null,
+        enLocale: null,
+        lang: 'fr',
+        words: bookWords(translateIn('fr')),
+      },
+    });
+    assert.match(page, /Formateur: Example Academy/);
+  });
+
   it('lays out cover, contents, chapters, credits and footer in order', () => {
     const order = [
       'class="book-cover"',
@@ -377,7 +407,7 @@ describe('generateBook', () => {
     assert.match(book.bodyHtml, /Français \| 2026-12-01/);
     assert.match(book.bodyHtml, /Chapitre 1\.1/);
     assert.match(book.bodyHtml, /<a href="#chapter-0-0">1\.1 - Aperçu<\/a>/);
-    assert.match(book.bodyHtml, /Formateur: Example Academy/);
+    assert.match(book.bodyHtml, /Formateur: Ada Teacher/);
     assert.match(book.bodyHtml, /Partie 1/);
     assert.match(book.bodyHtml, /Ada Teacher/);
     assert.match(

@@ -62,14 +62,14 @@ export const COVER_CSS = `
 
 /** An image and its caption, one block (see `wrapImages`). */
 export const FIGURE_CSS = `
-.img-wrap { margin: 14px 0; }
+.img-wrap { margin: 28px 0; }
 .final-header .final-kicker {
   font-size: 10pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
   color: #FF5C00; margin: 0 0 8px;
 }
 .img-wrap img { margin: 0 auto; }
 .img-wrap .img-caption {
-  max-width: 80%; margin: 6px auto 0; text-align: center;
+  max-width: 80%; margin: 10px auto 0; text-align: center;
   font-size: 9pt; line-height: 1.35; font-style: italic; color: #666;
 }
 `;

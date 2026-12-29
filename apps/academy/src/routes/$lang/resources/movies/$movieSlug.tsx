@@ -96,6 +96,7 @@ function Movie() {
               : undefined
           }
           tags={movie.tags}
+          portraitImage
           imgSrc={resourceImgUrl(movie)}
           abstract={movie.description || ''}
           suggestedHeaderText="resources.pageSubtitleMovies"

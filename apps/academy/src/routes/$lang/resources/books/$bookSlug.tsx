@@ -90,6 +90,7 @@ function Book() {
               />
             }
             tags={book.tags}
+            portraitImage
             imgSrc={book.cover ? assetUrl(book.path, book.cover) : ''}
             abstract={book.description || ''}
             suggestedHeaderText={'resources.pageSubtitleBooks'}

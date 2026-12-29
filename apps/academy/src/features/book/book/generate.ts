@@ -75,6 +75,7 @@ export function generateBook(input: BookInput): Book {
       name: input.name,
       goal: input.goal,
       objectives: input.objectives,
+      teachers: input.credits.teachers,
       brand: input.brand,
       locales,
       today: input.today,

@@ -20,6 +20,7 @@ const course = { id: 'c-1', hasPodcast: true } as unknown as CourseResponse;
 const chapter = { chapterId: 'ch-1' } as unknown as CourseChapterResponse;
 
 const noComponent = () => Promise.reject(new Error('not loaded in tests'));
+const noIcon = () => null;
 
 const podcast: Feature = {
   id: 'podcast',
@@ -37,13 +38,23 @@ const podcast: Feature = {
         : null,
     load: noComponent,
   },
-  tool: { appliesTo: () => true, load: noComponent },
+  tool: {
+    label: 'features.podcast.tool',
+    icon: noIcon,
+    appliesTo: () => true,
+    load: noComponent,
+  },
 };
 
 const neverApplies: Feature = {
   id: 'never',
   tab: { id: 'never', label: 'x', path: 'never', appliesTo: () => false },
-  tool: { appliesTo: () => false, load: noComponent },
+  tool: {
+    label: 'features.never.tool',
+    icon: noIcon,
+    appliesTo: () => false,
+    load: noComponent,
+  },
 };
 
 describe('feature registry', () => {
@@ -161,10 +172,53 @@ describe('getFeatureTabs', () => {
 
 describe('getChapterTools', () => {
   it('lists only the tools that apply to the chapter', () => {
-    assert.deepStrictEqual(getChapterTools(chapter), []);
+    assert.deepStrictEqual(getChapterTools(chapter, featureList(PLANB)), []);
     assert.deepStrictEqual(getChapterTools(chapter, [neverApplies, podcast]), [
       podcast,
     ]);
+  });
+
+  it('offers a side panel tool only when it has something for the chapter', () => {
+    const raw =
+      'See [a paper](https://paper.example/x) and a [hash](https://planb.academy/resources/glossary/hash).';
+    const linked = {
+      chapterId: 'ch-2',
+      chapterIndex: 1,
+      title: 'Two',
+      rawContent: raw,
+      sections: [],
+      isCourseReview: false,
+      isCourseExam: false,
+      isSingleTrialExam: false,
+      isCourseConclusion: false,
+    };
+    const data = {
+      course: {
+        parts: [{ partId: 'p', partIndex: 1, title: 'P', chapters: [linked] }],
+      } as unknown as CourseResponse,
+      sources: null,
+      glossary: [
+        {
+          fileName: 'hash',
+          term: 'Hash',
+          definition: 'D.',
+          shortDefinition: null,
+        },
+      ],
+    };
+    const ids = (
+      c: CourseChapterResponse,
+      d?: typeof data,
+      features = ALL_ON,
+    ) => getChapterTools(c, featureList(features), d).map((f) => f.id);
+    const two = linked as unknown as CourseChapterResponse;
+    assert.deepStrictEqual(ids(two, data), ['sources', 'glossary']);
+    // nothing loaded yet, or nothing in this chapter: no tool
+    assert.deepStrictEqual(ids(two), []);
+    assert.deepStrictEqual(ids(chapter, data), []);
+    assert.deepStrictEqual(ids(two, { ...data, glossary: [] }), ['sources']);
+    // the side panel off: no tool, whatever the other options
+    assert.deepStrictEqual(ids(two, data, { ...ALL_ON, sidePanel: false }), []);
   });
 });
 

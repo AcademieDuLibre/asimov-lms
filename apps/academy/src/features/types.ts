@@ -1,4 +1,8 @@
-import type { CourseChapterResponse, CourseResponse } from '@blms/types';
+import type {
+  CourseChapterResponse,
+  CourseResponse,
+  CourseSources,
+} from '@blms/types';
 import type { ComponentType, ReactNode } from 'react';
 
 /**
@@ -37,6 +41,24 @@ export interface CourseFeatureData {
   hasSourceFacts?: boolean;
 }
 
+/**
+ * What the side panel has loaded for its tools to know whether they have
+ * something to show for a chapter. Absent while unknown.
+ */
+export interface ChapterToolData {
+  /** The course, with its chapters' markdown. */
+  course?: Pick<CourseResponse, 'parts'>;
+  /** The course's verified facts (`sources.yml`); null: none. */
+  sources?: CourseSources | null;
+  /** The glossary's words. */
+  glossary?: Iterable<{
+    fileName: string;
+    term: string;
+    definition: string;
+    shortDefinition: string | null;
+  }>;
+}
+
 /** (a) A course tab, shown when the course has the data it needs. */
 export interface FeatureTab {
   /** Unique among the course tabs (upstream ones included). */
@@ -66,9 +88,20 @@ export interface FeatureLink {
   load: LazyComponent<LinkUpgradeProps>;
 }
 
-/** (c) A tool in the right column of the chapter page. */
+/**
+ * (c) A tool of the chapter page: in the side panel (option `sidePanel`),
+ * else in the right column.
+ */
 export interface FeatureTool {
-  appliesTo: (chapter: CourseChapterResponse) => boolean;
+  /** Locale key of the tool's name (`features.<feature>.tool`). */
+  label: string;
+  /** Its icon in the side panel's rail and on its phone pill. */
+  icon: ComponentType<{ className?: string }>;
+  /** True when the tool has something to show for this chapter. */
+  appliesTo: (
+    chapter: CourseChapterResponse,
+    data?: ChapterToolData,
+  ) => boolean;
   load: LazyComponent<ChapterToolProps>;
 }
 

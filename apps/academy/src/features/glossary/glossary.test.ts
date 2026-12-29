@@ -5,6 +5,7 @@ import { ALL_ON, PLANB } from '../features.fixture.ts';
 import { findLinkUpgrade } from '../registry.ts';
 import {
   bubbleDefinition,
+  chapterGlossarySlugs,
   findGlossaryWord,
   type GlossaryEntry,
   glossaryFeature,
@@ -138,5 +139,21 @@ describe('glossary feature', () => {
     );
     assert.strictEqual(glossaryFeature(PLANB).link, undefined);
     assert.strictEqual(findLinkUpgrade(link, [glossaryFeature(PLANB)]), null);
+  });
+});
+
+describe('chapterGlossarySlugs', () => {
+  it('lists the glossary words a chapter links to, once each, in order', () => {
+    const md = [
+      'A [hash](https://planb.academy/resources/glossary/hash-function) and',
+      'a [key](/fr/resources/glossary/Private-Key), again',
+      '[the hash](<https://planb.academy/en/resources/glossary/hash-function>),',
+      'a [course](https://planb.academy/courses/btc101) and ![a](x.webp).',
+    ].join('\n');
+    assert.deepStrictEqual(chapterGlossarySlugs(md), [
+      'hash-function',
+      'private-key',
+    ]);
+    assert.deepStrictEqual(chapterGlossarySlugs('No link here.'), []);
   });
 });

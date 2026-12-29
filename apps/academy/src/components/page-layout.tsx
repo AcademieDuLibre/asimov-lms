@@ -169,7 +169,11 @@ export const PageLayout = ({
                 : 'left-[86px] right-0 transition-all',
           )}
           id="navbar-mainframe"
-          style={{ willChange: 'left, right' }}
+          // a side panel on the right takes its room from the tabs' bar too
+          style={{
+            willChange: 'left, right',
+            right: isMobile ? 0 : 'var(--side-panel-room, 0px)',
+          }}
         >
           {tabs.length > 0 && <SecondaryNavbar tabs={tabs} />}
           {subNav && (

@@ -187,6 +187,14 @@ export interface Features {
    */
   library: boolean;
   /**
+   * The chapter's side panel (`src/features/side-panel/`): a rail of tools
+   * on the right (icon and name) and, beside the page's frame, the panel of
+   * the tool chosen (the course plan, the chapter's tools); a pill per tool
+   * on a phone. `false`:
+   * upstream's right column, shown from 1536 px.
+   */
+  sidePanel: boolean;
+  /**
    * Origins serving the simulator engine, e.g. `https://simulator.example`.
    * A mission link to one of them opens the simulator beside the course;
    * empty: every mission link stays a plain link.
@@ -276,6 +284,7 @@ export const DEFAULT_FEATURES: Features = {
   contentReports: false,
   accountDeletion: false,
   library: false,
+  sidePanel: false,
   simulatorOrigins: [],
   mentor: true,
   teacherPage: 'planb',

@@ -41,7 +41,10 @@ const ScrollToTopButton = () => {
 
   return (
     <div
-      className="fixed bottom-10 min-[1440px]:right-[calc((100vw-1440px)/2+40px)] right-10 z-50 transition-opacity duration-1000 ease-in-out"
+      // a page that gives up room on its right for a side panel says how
+      // much in `--side-panel-room` (0 when there is none): the button
+      // stands left of that room, not over what fills it
+      className="fixed bottom-10 min-[1440px]:right-[calc((100vw-1440px)/2+40px+var(--side-panel-room,0px))] right-[calc(40px+var(--side-panel-room,0px))] z-50 transition-opacity duration-1000 ease-in-out"
       style={{
         opacity: isVisible ? 1 : 0,
         visibility: isVisible ? 'visible' : 'hidden',

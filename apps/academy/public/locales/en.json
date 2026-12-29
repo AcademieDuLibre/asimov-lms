@@ -324,7 +324,9 @@
     "glossary": {
       "label": "Glossary",
       "word": "{{term}} in the glossary",
-      "see": "See in the glossary"
+      "see": "See in the glossary",
+      "tool": "Glossary words",
+      "toolEmpty": "This chapter links no glossary word."
     },
     "sources": {
       "checkedOn": "Links consulted on {{date}}.",
@@ -347,7 +349,9 @@
       "seeAll": "See all sources",
       "seeInCourse": "Reference {{n}}: see it in the course",
       "tab": "Sources",
-      "title": "Sources and references"
+      "title": "Sources and references",
+      "tool": "Chapter sources",
+      "toolEmpty": "This chapter cites no source."
     },
     "report": {
       "flag": "Report a problem",
@@ -521,6 +525,12 @@
         "podcasts": "Podcast",
         "projects": "Project"
       }
+    },
+    "sidePanel": {
+      "label": "Chapter tools",
+      "completed": "completed",
+      "close": "Close the panel",
+      "back": "Back to the course"
     }
   },
   "auth": {

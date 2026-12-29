@@ -30,6 +30,7 @@ import {
   bibliography,
   type Citation,
   type CourseSourcesData,
+  chapterCitations,
   citedLinks,
   factsByChapter,
   hasSourceFacts,
@@ -651,5 +652,24 @@ describe('sources: the tab route and the page', () => {
     assert.equal(kindLabel({}, text), null);
     assert.equal(headingKey({ number: '2.1', title: 'Keys' }), '2.1|Keys');
     assert.equal(headingKey({ number: null, title: 'Keys' }), '|Keys');
+  });
+});
+
+describe('sources: the references of one chapter', () => {
+  it('gives the chapter its group, numbered as on the sources page', () => {
+    const numbered = numberReferences(bibliography(small, null), 'Other');
+    const urls = (chapterId: string) =>
+      chapterCitations(numbered, small, chapterId).map((c) => [
+        c.n,
+        c.citation.url,
+      ]);
+    assert.deepStrictEqual(urls('c11'), [
+      [1, 'https://bitnodes.io/nodes/all/'],
+    ]);
+    assert.deepStrictEqual(urls('c21'), [
+      [2, 'https://en.wikipedia.org/wiki/Foo_(bar)'],
+    ]);
+    assert.deepStrictEqual(urls('c12'), []);
+    assert.deepStrictEqual(urls('nope'), []);
   });
 });

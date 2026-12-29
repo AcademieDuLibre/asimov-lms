@@ -9,7 +9,12 @@ import { furtherFeature } from './further/further.ts';
 import { glossaryFeature } from './glossary/glossary.ts';
 import { simulatorFeature } from './simulator/simulator.ts';
 import { sourcesFeature } from './sources/sources.ts';
-import type { CourseFeatureData, Feature, LinkParams } from './types.ts';
+import type {
+  ChapterToolData,
+  CourseFeatureData,
+  Feature,
+  LinkParams,
+} from './types.ts';
 
 /**
  * The added features, for an academy's feature set (each one off unless
@@ -88,5 +93,7 @@ export const getFeatureTabs = (
 export const getChapterTools = (
   chapter: CourseChapterResponse,
   features: readonly Feature[] = FEATURES,
+  /** What the side panel loaded for the tools (`ChapterToolData`). */
+  data?: ChapterToolData,
 ): Feature[] =>
-  features.filter((feature) => feature.tool?.appliesTo(chapter) ?? false);
+  features.filter((feature) => feature.tool?.appliesTo(chapter, data) ?? false);

@@ -111,6 +111,8 @@ export const MainLayout = ({
           )}
           style={{
             willChange: 'right',
+            // a side panel beside the frame moves its right corner with it
+            right: 'var(--side-panel-room, 0px)',
           }}
         >
           <svg
@@ -133,7 +135,8 @@ export const MainLayout = ({
           )}
           style={{ willChange: 'margin-left' }}
         >
-          <main className="mt-if-pear flex grow flex-col bg-white min-h-[calc(100vh-64px)] lg:min-h-[calc(100vh-72px)] w-full relative">
+          {/* a side panel on the right takes its room from the frame (0 without one) */}
+          <main className="mt-if-pear flex grow flex-col bg-white min-h-[calc(100vh-64px)] lg:min-h-[calc(100vh-72px)] w-full relative lg:w-[calc(100%-var(--side-panel-room,0px))]">
             {children}
           </main>
           {showFooter && (

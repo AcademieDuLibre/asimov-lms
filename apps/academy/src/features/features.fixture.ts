@@ -35,4 +35,5 @@ export const ALL_ON: Features = {
   contentReports: true,
   accountDeletion: true,
   library: true,
+  sidePanel: true,
 };

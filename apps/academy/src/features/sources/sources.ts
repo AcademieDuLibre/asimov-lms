@@ -52,13 +52,13 @@ export interface SourcesText {
   seeInCourse: string;
   inCourse: string;
   hint: string;
+  supports: string;
+  openChapterOnly: string;
   openChapter: string;
   /** `{n}` filled in by the view. */
   reference: string;
   primary: string;
   secondary: string;
-  previous: string;
-  next: string;
   close: string;
 }
 
@@ -78,12 +78,12 @@ export const sourcesText = (t: Translate): SourcesText => ({
   seeInCourse: placeholders(t, 'features.sources.seeInCourse', 'n'),
   inCourse: t('features.sources.inCourse'),
   hint: t('features.sources.hint'),
+  supports: t('features.sources.supports'),
+  openChapterOnly: t('features.sources.openChapterOnly'),
   openChapter: t('features.sources.openChapter'),
   reference: placeholders(t, 'features.sources.reference', 'n'),
   primary: t('features.sources.primary'),
   secondary: t('features.sources.secondary'),
-  previous: t('features.sources.previous'),
-  next: t('features.sources.next'),
   close: t('features.sources.close'),
 });
 
@@ -253,8 +253,9 @@ export const sources = sourcesFeature();
  * The point is to put every source forward, academically, not to say what
  * is verified. One numbered reference list, chapter by chapter in the
  * course's order: the works of `sources.yml` (author, date, title,
- * reference, link) and the outside links the chapter cites, once each. Claims, statuses and notes stay in
- * the file; they are not shown.
+ * reference, link) and the outside links the chapter cites, once each. A
+ * reference's panel says what the course claims on its strength; statuses
+ * and notes stay in the file.
  */
 export interface Citation {
   author: string | null;

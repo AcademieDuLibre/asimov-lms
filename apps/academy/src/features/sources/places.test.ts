@@ -344,9 +344,15 @@ describe('sources in the text: one numbering with the Sources tab', () => {
     const places = referencePlaces(sample, index);
     assert.deepStrictEqual(
       [...places.keys()].sort((a, b) => a - b),
-      [1, 2, 4, 5],
-      'not the passage the chapter does not have (3)',
+      [1, 2, 3, 4, 5],
     );
+    // the passage the chapter does not have: its chapter, no paragraph
+    assert.deepStrictEqual(places.get(3)?.segments, []);
+    assert.strictEqual(places.get(3)?.chapterId, 'c1');
+    // what the course claims from it, and the words the file quotes
+    assert.strictEqual(places.get(3)?.facts[0]?.claim, 'A claim.');
+    assert.ok(places.get(3)?.facts[0]?.passage);
+    assert.strictEqual(places.get(1)?.facts[0]?.claim, 'A claim.');
     assert.deepStrictEqual(places.get(1)?.segments, [
       { text: 'The coinbase is ', mark: false },
       {
